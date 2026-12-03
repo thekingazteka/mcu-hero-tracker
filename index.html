@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCU Hero Tracker</title>
+<meta name="description" content="An interactive map of the MCU: who has met whom on screen, who has never met, who has been to space, and who is in Avengers: Doomsday.">
+<meta property="og:title" content="MCU Hero Tracker">
+<meta property="og:description" content="Who has met whom in the MCU, who has never met, and who is in Avengers: Doomsday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday fan tool, loud but tidy
+   IDEA a printed comic page: flat CMYK fields, halftone dots, inked panel borders
+   PICTURE the map of real on-screen interactions, switchable to show who has never met
+   COLOUR white newsprint, black ink, process yellow header, red accent, team colours on emblems
+   TYPE Bangers for titles, Archivo for text
+   LAYOUT laptop: map left, hero file and checker right; phone: title, map, hero file, ideas, roster */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#121212,#f3f1ea);--muted:light-dark(#555249,#aaa79f);--soft:light-dark(#f5f2e9,#1d2029);--hdr:light-dark(#ffd23f,#8f1520);--hdrink:light-dark(#121212,#ffffff);--dot:light-dark(rgba(0,0,0,.09),rgba(0,0,0,.28));--red:#e4202f;--edge:light-dark(#cfc9b8,#3b404d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:32px}
+h3{font-size:16px;margin:0}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--hdr);color:var(--hdrink);background-image:radial-gradient(var(--dot) 1.6px,transparent 1.8px);background-size:10px 10px;border-bottom:3px solid var(--ink);padding-bottom:22px}
+.top p{margin:8px 0 16px;max-width:64ch;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chip b{font-size:18px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,.node:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--bg)}
+.fig{position:relative;min-height:620px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 16px;border-bottom:3px solid var(--ink)}
+.seg{display:inline-flex;border:2px solid var(--ink)}
+.seg button{min-height:40px;padding:4px 14px;border:0;background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 16px;border-bottom:2px solid var(--edge);font-size:14px;color:var(--muted)}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 6px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer;flex:none}
+.sw .trk{position:relative;width:40px;height:22px;border-radius:999px;background:var(--edge);border:2px solid var(--ink)}
+.sw .knob{position:absolute;top:1px;left:1px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);transition:left .15s}
+.sw[aria-checked=true]{background:var(--ink);color:var(--bg)}
+.sw[aria-checked=true] .trk{background:var(--red);border-color:var(--bg)}
+.sw[aria-checked=true] .knob{left:19px;border-color:var(--bg)}
+.fig>svg{touch-action:none;cursor:grab;user-select:none}
+.fig>svg.grab{cursor:grabbing}
+.zoom{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}
+.zoom button{min-width:40px;min-height:40px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:800 16px Archivo,sans-serif;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.mapP.full{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;box-shadow:none;border:0}
+.mapP.full .fig{flex:1;min-height:0}
+body.lock{overflow:hidden}
+.doom{background:var(--ink);color:var(--bg);border-top:3px solid var(--ink)}
+.doom>.wrap>p{margin:6px 0 18px;max-width:70ch}
+.doom .small{color:color-mix(in srgb,var(--bg) 75%,var(--ink));margin:4px 0 12px}
+.doom h3.sub{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;margin:26px 0 0}
+.dgrp{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.dbox{border:2px solid var(--bg);padding:12px 14px}
+.dbox h3{font-size:16px;margin:0 0 8px}
+.dbox p{margin:0;font-size:14px;color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.dlist{display:flex;flex-wrap:wrap;gap:6px}
+.dh{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 10px 3px 3px;border:1.5px solid var(--bg);border-radius:999px;background:none;color:var(--bg);font:600 14px Archivo,sans-serif;cursor:pointer}
+.dh .emb{width:28px;height:28px;border-width:1.5px}
+.dh.t{border-style:dashed}
+.dnew{display:flex;flex-wrap:wrap;gap:8px}
+.mxwrap{margin-top:12px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--bg) 40%,var(--ink))}
+.mxsum{margin:0 0 6px!important;color:var(--bg)!important;font-size:14px!important}
+.mxt{border-collapse:collapse}
+.dbox:has(.pl){grid-column:1/-1}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px;margin-top:12px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--bg) 40%,var(--ink))}
+.pl h4{margin:0 0 6px;font-size:15px}
+.pl ul{margin:0;padding:0;list-style:none;font-size:14px}
+.pl li{padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,var(--ink))}
+.pl li small{display:block;font-size:13px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.mxnl{margin:8px 0 0!important;font-size:14px!important;color:var(--bg)!important;line-height:1.5}
+.mxn{display:inline;padding:0;border:0;background:none;color:var(--bg);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mxt th,.mxt td{padding:2px}
+.mxt th .emb{width:26px;height:26px;border-width:1.5px}
+.mx{display:inline-block;width:26px;height:26px;padding:0;border:2px solid var(--bg);background:none;cursor:pointer;vertical-align:middle}
+.mx.y{background:var(--red);border-color:var(--red)}
+.mx.f{background:repeating-linear-gradient(45deg,var(--red) 0 4px,transparent 4px 8px);border-color:var(--red)}
+.mx.n{border-style:dashed}
+.mxkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0!important;font-size:13px!important}
+.mxkey .mx{width:14px;height:14px;cursor:default;margin-left:6px}
+.mxkey .mx:first-child{margin-left:0}
+.dpair{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border:1.5px solid var(--bg);background:none;color:var(--bg);font:14px Archivo,sans-serif;cursor:pointer}
+.dpair .emb{width:28px;height:28px;border-width:1.5px}
+.dpair .emb+.emb{margin-left:-10px}
+.now{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);font-size:15px}
+.now b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.ddtag{display:inline-block;margin:0 0 10px;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800}
+.ddtag.t{border-style:dashed}
+.emb.pic{border-color:var(--ink)}
+.picbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pbtn{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.pbtn.ghost{border-style:dashed}
+.pbtn:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.picmsg{font-size:13px;color:var(--muted)}
+.crop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}
+.crop[hidden]{display:none}
+.cropIn{width:min(360px,100%);padding:20px}
+.cropIn h2{font-size:28px}
+.cropIn .note{margin:6px 0 14px;font-size:14px}
+.cropBox{position:relative;width:240px;height:240px;margin:0 auto;overflow:hidden;border-radius:50%;border:3px solid var(--ink);background:var(--soft);touch-action:none;cursor:grab}
+.cropBox img{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none}
+.zl{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-weight:600}
+.zl input{flex:1;min-height:auto;padding:0;border:0;accent-color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 16px;border-top:3px solid var(--ink);font-size:14px}
+.legend button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:14px Archivo,sans-serif;cursor:pointer;min-height:32px;padding:0}
+.legend i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}
+.legend button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px;font-weight:800}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.node{cursor:pointer}
+.side{display:grid;gap:24px}
+.hero{padding:18px}
+.who{display:flex;gap:14px;align-items:center}
+.emb{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink)}
+.emb svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.who .emb{width:76px;height:76px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+.who h2{font-size:34px}
+.who p{margin:2px 0 0;color:var(--muted)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:14px 0;font-size:15px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.flags li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--soft);border-radius:999px;font-size:14px}
+.note{margin:0 0 14px}
+.tabs{display:flex;margin:0 -18px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tabs button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tabs button+button{border-left:2px solid var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{max-height:340px;overflow-y:auto;margin:0 -18px -18px;padding:4px 18px 12px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;width:100%;padding:9px 0;border:0;border-bottom:1px solid var(--edge);background:none;color:var(--ink);font:15px/1.4 Archivo,sans-serif;text-align:left;cursor:pointer}
+.row .emb{width:32px;height:32px;border-width:1.5px}
+.row b{display:block}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row:hover b{text-decoration:underline}
+.mrow .row{grid-template-columns:auto minmax(0,1fr) auto}
+.chev{font:800 20px/1 Archivo,sans-serif;padding:4px 2px;color:var(--muted)}
+.mrow.open{background:var(--soft);margin:0 -18px;padding:0 18px}
+.mrow.open .row{border-bottom:0}
+.mdet{padding:0 0 12px 42px;border-bottom:1px solid var(--edge)}
+.mdet ol{margin:0 0 10px;padding-left:18px;font-size:14px}
+.mdet li{margin:0 0 6px}
+.mdet li b{display:block;font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{padding:1px 8px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--ink)}
+.check{padding:18px}
+.check h2{margin-bottom:10px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.pick span{font-weight:800}
+select,input{font:16px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);width:100%}
+.btn{min-height:44px;padding:6px 16px;border:2px solid var(--ink);background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.answer{margin:14px 0 0;padding:12px 14px;background:var(--soft);font-size:16px}
+.answer strong{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;display:block;line-height:1.1;margin-bottom:4px}
+.answer .yes{color:var(--red)}
+.answer p{margin:6px 0 0}
+.ideas{border-top:3px solid var(--ink)}
+.ideas>.wrap>p{margin:6px 0 18px;max-width:64ch}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.idea{display:grid;gap:8px;padding:14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,sans-serif;text-align:left;cursor:pointer}
+.idea .pair{display:flex;align-items:center;gap:8px}
+.idea .pair .emb{width:40px;height:40px}
+.idea .pair .emb+.emb{margin-left:-14px}
+.idea h3{font-size:17px;line-height:1.25}
+.idea p{margin:0}
+.roster{background:var(--soft);border-top:3px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.tools input{max-width:240px}
+.tools select{max-width:230px;width:auto}
+.tools .chip{min-height:40px;font-size:14px;padding:4px 12px}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px;border:2px solid var(--ink);background:var(--bg);box-shadow:3px 3px 0 var(--ink);color:var(--ink);font:15px Archivo,sans-serif;text-align:left;cursor:pointer}
+.card b{display:block;font-size:16px}
+.card small{display:block;color:var(--muted);font-size:13px}
+.card .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.card .ic{display:flex;gap:4px;color:var(--ink)}
+.empty{padding:24px;border:2px dashed var(--ink);text-align:center}
+.plegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 16px;margin:0 0 22px;padding:0;list-style:none;font-size:14px}
+.plegend li{display:flex;align-items:center;gap:8px}
+.plegend .emb{width:30px;height:30px;border-width:1.5px;background:var(--ink);color:var(--bg)}
+footer{font-size:14px;color:var(--muted)}
+footer p{max-width:80ch;margin:0 0 8px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.fig{min-height:500px}}
+@media(max-width:600px){.fig{min-height:420px}.pick{grid-template-columns:minmax(0,1fr)}.pick span{text-align:center}.count{margin-left:0;width:100%}.tools input,.tools select{max-width:none}}
+@media(prefers-reduced-motion:no-preference){.card,.idea{transition:transform .12s}.card:hover,.idea:hover{transform:translate(-1px,-1px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="p-tech" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
+<symbol id="p-size" viewBox="0 0 24 24"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/><rect x="9" y="9" width="6" height="6"/></symbol>
+<symbol id="p-soldier" viewBox="0 0 24 24"><path d="M4 4l8 5 8-5M4 10l8 5 8-5M4 16l8 5 8-5"/></symbol>
+<symbol id="p-wings" viewBox="0 0 24 24"><path d="M2 15c6 1 10-3 12-10 1.5 4 .5 8-2 11 3 .5 6-.5 10-3-2 5-7 8-13 8-3 0-5-2-7-6z"/></symbol>
+<symbol id="p-strength" viewBox="0 0 24 24"><path d="M12 2l2.4 5.6 5.8-1.9-3.3 5.3 4.6 3.6-6 .7.8 6.2-4.3-4.4-4.3 4.4.8-6.2-6-.7 4.6-3.6-3.3-5.3 5.8 1.9z"/></symbol>
+<symbol id="p-magic" viewBox="0 0 24 24"><path d="M11 4c.8 4.3 2.7 6.2 7 7-4.3.8-6.2 2.7-7 7-.8-4.3-2.7-6.2-7-7 4.3-.8 6.2-2.7 7-7z"/><path d="M19 2v4M17 4h4M18 17v4M16 19h4"/></symbol>
+<symbol id="p-asgard" viewBox="0 0 24 24"><path d="M3 19h18M4.5 19 3 7l5 4.5L12 4l4 7.5L21 7l-1.5 12"/></symbol>
+<symbol id="p-mystic" viewBox="0 0 24 24"><path d="M12 2.5c3.2 4 6.5 6.3 6.5 11.2a6.5 6.5 0 0 1-13 0c0-3.2 2-4.4 3.2-7.4 1 2.1 2 3.2 3.3 3.4.2-2.4-.9-4.6 0-7.2z"/><path d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-1.8 1.6-2.6 2.8-4.7 1.2 2.1 2.8 2.9 2.8 4.7A2.8 2.8 0 0 1 12 21z"/></symbol>
+<symbol id="p-skill" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6"/></symbol>
+<symbol id="p-heal" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="p-energy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M4.6 19.4l2.8-2.8M16.6 7.4l2.8-2.8"/></symbol>
+<symbol id="p-speed" viewBox="0 0 24 24"><path d="M14 2 4.5 13.5h6.5L10 22l9.5-11.5H13z"/></symbol>
+<symbol id="p-mind" viewBox="0 0 24 24"><path d="M12 12a1.5 1.5 0 0 1 3 0 3 3 0 0 1-6 0 4.5 4.5 0 0 1 9 0 6 6 0 0 1-12 0 7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="p-synth" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/><rect x="10" y="10" width="4" height="4"/><path d="M10 2.5V7M14 2.5V7M10 17v4.5M14 17v4.5M2.5 10H7M2.5 14H7M17 10h4.5M17 14h4.5"/></symbol>
+<symbol id="p-senses" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5 19a9.9 9.9 0 0 1 0-14M19 5a9.9 9.9 0 0 1 0 14"/></symbol>
+<symbol id="p-teleport" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="7" r="3"/><path d="M8.5 14.5c1-4 4-7 7-8" stroke-dasharray="2 2.5"/><path d="M13 5.5l2.7 1-1 2.7"/></symbol>
+<symbol id="p-shift" viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="3"/><rect x="10" y="10" width="11" height="11" rx="5.5"/></symbol>
+</defs></svg>
+
+<header class="band top"><div class="wrap">
+  <h1>MCU Hero Tracker</h1>
+  <p>Every hero from the live-action MCU movies and series, up to the VisionQuest finale (November 2026), plus the X-Men coming in Avengers: Doomsday. See who has really talked, fought or teamed up on screen, who has never met, and who has been to space or back from the dead.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band"><div class="wrap main">
+  <div class="panel mapP" id="mapP">
+    <div class="maphead"><h2>Who has met whom</h2>
+      <div class="seg" role="group" aria-label="Map mode"><button id="mMet" aria-pressed="true">Has met</button><button id="mNever" aria-pressed="false">Never met</button><button id="mDoom" aria-pressed="false">Doomsday</button></div></div>
+    <div class="hint"><span id="hint"></span><button id="deadT" class="sw" role="switch" aria-checked="false"><span class="trk"><span class="knob"></span></span><span>Hide the fallen (<b id="deadN"></b>)</span></button></div>
+    <div class="fig" id="fig"><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zReset">Reset</button><button id="zFull">Expand</button></div><svg id="map" role="img" aria-label="Network of MCU heroes connected by real on-screen interactions"></svg></div>
+    <div class="legend"><span id="legend" style="display:contents"></span></div>
+  </div>
+  <div class="side">
+    <div class="panel hero" id="hero" aria-live="polite"></div>
+    <div class="panel check">
+      <h2>Have they met?</h2>
+      <div class="pick">
+        <select id="pa" aria-label="First hero"></select><span>and</span><select id="pb" aria-label="Second hero"></select>
+      </div>
+      <p style="margin:12px 0 0"><button class="btn" id="rand">Surprise me with two who never met</button></p>
+      <div class="answer" id="ans"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band doom" id="doomsday"><div class="wrap">
+  <h2>Who's in Avengers: Doomsday?</h2>
+  <p>In cinemas December 18, 2026. Based on Marvel's cast announcements, the trailer and later confirmations, as of early December 2026. Click a hero to open their file, or use the Doomsday button on the map.</p>
+  <div id="doomGroups"></div>
+  <h3 class="sub">First meetings it could bring</h3>
+  <p id="doomNew" class="small"></p>
+  <div class="dnew" id="doomPairs"></div>
+</div></section>
+
+<section class="band ideas"><div class="wrap">
+  <h2>Dream meetups</h2>
+  <p>Pairs who have never shared a scene, with an idea for how it could happen. Click one to see what they have in common and how they are linked.</p>
+  <div class="igrid" id="ideas"></div>
+</div></section>
+
+<section class="band roster"><div class="wrap">
+  <h2>All heroes</h2>
+  <p style="margin:6px 0 12px">Each emblem shows the hero's team colour and their kind of power.</p>
+  <ul class="plegend" id="plegend"></ul>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search a name" aria-label="Search heroes">
+    <select id="team" aria-label="Team"></select>
+    <select id="power" aria-label="Power type"></select>
+    <select id="sort" aria-label="Sort by"><option value="first">Sort: first appearance</option><option value="most">Sort: most links</option><option value="least">Sort: fewest links</option><option value="az">Sort: name A to Z</option></select>
+    <button class="chip" id="ddChip" aria-pressed="false">In Doomsday</button>
+    <span id="fchips" style="display:contents"></span>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<div class="crop" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle"><div class="cropIn panel">
+  <h2 id="cropTitle">Position the picture</h2>
+  <p class="note">Drag the picture to move it, and use the slider (or scroll) to zoom. The circle shows what will be visible.</p>
+  <div class="cropBox" id="cropBox" tabindex="0" aria-label="Picture position. Use arrow keys to move."><img id="cropImg" alt="" draggable="false"></div>
+  <label class="zl">Zoom <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1"></label>
+  <div class="picbar"><button class="btn" id="cropSave">Save</button><button class="pbtn" id="cropCancel">Cancel</button></div>
+</div></div>
+<footer class="band"><div class="wrap">
+  <p>A meeting counts when two heroes really interact on screen: they talk, fight each other, or are on the same team working together (like the Avengers during the whole Time Heist in Endgame). Just being in the same movie, or somewhere in the same huge battle, does not count. Each meeting lists every title where it happened, with the first one on top.</p>
+  <p>Counted: Marvel Studios movies and Disney+ series, plus the Netflix Defenders shows, which Marvel now treats as part of the timeline. Not counted: animated shows set in other realities (What If...?, Marvel Zombies, Eyes of Wakanda, Your Friendly Neighborhood Spider-Man) and the older ABC shows. Skrulls pretending to be a hero don't count either. One exception: the X-Men coming in Doomsday are played by the same actors as in Fox's X-Men movies (2000 to 2006), so their meetings from those movies are included, marked "Fox" and drawn as dashed lines. The Wolverine in Deadpool & Wolverine is a different Logan, so he doesn't share those meetings. The Fantastic Four live in a separate universe, so they only connect to each other so far.</p>
+  <p>Emblems are original icons for each kind of power, not character art. Made with help from Claude. Spotted a wrong or missing meeting? Leave a comment on the Reddit post and it will get fixed. Pictures you add here are saved only in your own browser.</p>
+</div></footer>
+
+<script>
+{
+const T={A:["Avengers","#e4202f","#fff"],G:["Guardians","#ff7a00","#121212"],W:["Wakanda and Talokan","#7b3fe4","#fff"],M:["Magic and mystic","#00a99d","#fff"],S:["Street level","#5f5f5f","#fff"],N:["Next generation","#ff4fa3","#121212"],T:["Thunderbolts","#2b59ff","#fff"],C:["Cosmic and Eternals","#d4a100","#121212"],X:["Multiverse and TVA","#8d5524","#fff"],F:["Fantastic Four","#29b6f6","#121212"],Z:["Newcomers","#222222","#fff"],P:["Allies","#1a2a6c","#fff"],Y:["X-Men","#7cb518","#121212"]};
+const PW={tech:["Armor and tech","Both rely on armor and tech"],size:["Shrinking and growing","Both shrink and grow"],soldier:["Enhanced fighters","Both are enhanced super-fighters"],wings:["Flight suits","Both fly with wing suits"],strength:["Super strength","Both have super strength"],magic:["Magic","Both use magic"],asgard:["Asgardians","Both are Asgardians"],mystic:["Mystic warriors","Both draw on mystic power"],skill:["Fighters and marksmen","Both are trained fighters"],heal:["Healing factor","Both heal from almost anything"],energy:["Energy powers","Both have energy powers"],speed:["Super speed","Both have super speed"],mind:["Mind powers","Both have mind powers"],synth:["Synthetic bodies","Both have synthetic bodies"],senses:["Super senses","Both have super senses"],teleport:["Teleporting","Both can teleport"],shift:["Shape-shifting","Both can change their shape"]};
+const F={S:["Been to space","Space","Both have been to space"],R:["Time travel, multiverse or other realms","Other realms","Both have crossed time or other realms"],B:["Blipped in the Snap","Blipped","Both were blipped"],I:["Held or used an Infinity Stone","Infinity Stone","Both have held an Infinity Stone"],C:["Died and came back","Came back","Both came back from the dead"],D:["Fallen: died and hasn't come back","Fallen",""]};
+const ICO={S:'<path d="M12 2c3 2.2 5 6 5 10l-2 4H9l-2-4c0-4 2-7.8 5-10z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M9 16l-3 3.5M15 16l3 3.5M12 17v5"/>',R:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5"/>',B:'<circle cx="6" cy="16" r="1.4"/><circle cx="10" cy="11" r="1.4"/><circle cx="15" cy="7" r="1.4"/><circle cx="18" cy="13" r="1.4"/><circle cx="12" cy="17" r="1.4"/><circle cx="19" cy="4" r="1"/>',I:'<path d="M7 3h10l4.5 6L12 21 2.5 9z"/><path d="M2.5 9h19M9.5 3 8 9l4 12 4-12-1.5-6"/>',C:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5V8h-4.5"/>',D:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+
+/* id, hero name, real name, team, power, first title, year, latest title, year, flags, note */
+const RAW=[
+["tony","Iron Man","Tony Stark","A","tech","Iron Man",2008,"Avengers: Endgame",2019,"SRID","Flew a nuke through the wormhole over New York, fought Thanos on Titan and used all six stones for the final snap."],
+["steve","Captain America","Steve Rogers","A","soldier","Captain America: The First Avenger",2011,"Avengers: Endgame",2019,"SRI","Went on the Time Heist, returned the stones, then stayed in the past and passed the shield to Sam."],
+["thor","Thor","Thor Odinson","A","asgard","Thor",2011,"Thor: Love and Thunder",2022,"SRI","Grew up on Asgard; brought back the Reality Stone from 2013 during the Time Heist."],
+["bruce","Hulk","Bruce Banner","A","strength","The Incredible Hulk",2008,"Spider-Man: Brand New Day",2026,"SRI","Spent two years as a gladiator on Sakaar and did the snap that brought everyone back."],
+["nat","Black Widow","Natasha Romanoff","A","skill","Iron Man 2",2010,"Black Widow",2021,"SRID","Closed the portal over New York with Loki's scepter, then gave her life on Vormir for the Soul Stone."],
+["clint","Hawkeye","Clint Barton","A","skill","Thor",2011,"Hawkeye",2021,"SRI","Came back from Vormir with the Soul Stone."],
+["rhodey","War Machine","James Rhodes","A","tech","Iron Man",2008,"Secret Invasion",2023,"SR","Flew to the planet Morag with Nebula during the Time Heist."],
+["vision","Vision","Vision","A","synth","Avengers: Age of Ultron",2015,"VisionQuest",2026,"IC","Had the Mind Stone in his forehead. Killed by Thanos, rebuilt as White Vision, and fully himself again in VisionQuest."],
+["wanda","Scarlet Witch","Wanda Maximoff","A","magic","Captain America: The Winter Soldier",2014,"Doctor Strange in the Multiverse of Madness",2022,"RBI","Got her powers from the Mind Stone and dreamwalked into another universe."],
+["sam","Captain America","Sam Wilson","A","wings","Captain America: The Winter Soldier",2014,"Captain America: Brave New World",2025,"B","Was the Falcon before taking the shield."],
+["bucky","Winter Soldier","Bucky Barnes","A","soldier","Captain America: The First Avenger",2011,"Thunderbolts*",2025,"B","Steve's oldest friend. Later joined the Thunderbolts."],
+["scott","Ant-Man","Scott Lang","A","size","Ant-Man",2015,"Ant-Man and the Wasp: Quantumania",2023,"R","Stuck in the Quantum Realm during the Blip, which gave the Avengers the idea for time travel."],
+["hope","Wasp","Hope van Dyne","A","size","Ant-Man",2015,"Ant-Man and the Wasp: Quantumania",2023,"RB","Hank and Janet's daughter."],
+["hank","Ant-Man","Hank Pym","P","size","Ant-Man",2015,"Ant-Man and the Wasp: Quantumania",2023,"RB","The first Ant-Man. Went into the Quantum Realm to bring Janet home."],
+["janet","Wasp","Janet van Dyne","P","size","Ant-Man and the Wasp",2018,"Ant-Man and the Wasp: Quantumania",2023,"RB","Lived 30 years in the Quantum Realm."],
+["tchalla","Black Panther","T'Challa","A","soldier","Captain America: Civil War",2016,"Avengers: Endgame",2019,"RBD","Visited his father in the Ancestral Plane, was blipped and returned, then died of an illness before Wakanda Forever."],
+["peter","Spider-Man","Peter Parker","A","senses","Captain America: Civil War",2016,"Spider-Man: Brand New Day",2026,"SRBI","Fought Thanos on Titan, carried the Gauntlet in Endgame, and teamed up with two Spider-Men from other universes."],
+["strange","Doctor Strange","Stephen Strange","A","magic","Doctor Strange",2016,"Doctor Strange in the Multiverse of Madness",2022,"SRBI","Kept the Time Stone and looked through 14,000,605 possible futures."],
+["carol","Captain Marvel","Carol Danvers","A","energy","Captain Marvel",2019,"The Marvels",2023,"SI","Got her powers from the Space Stone's energy, spent decades in space, and carried the Gauntlet in Endgame."],
+["fury","Nick Fury","Nick Fury","A","skill","Iron Man",2008,"The Marvels",2023,"SB","Now runs the S.A.B.E.R. space station."],
+["quill","Star-Lord","Peter Quill","G","skill","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SBI","Held the Power Stone together with the Guardians and lived."],
+["gamora","Gamora","Gamora","G","skill","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SRCI","Killed on Vormir; a 2014 version of her came to the present in Endgame."],
+["drax","Drax","Drax","G","strength","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SBI","Held the Power Stone with the Guardians."],
+["rocket","Rocket","Rocket","G","tech","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SRI","Survived the Snap and helped take the Reality Stone during the Time Heist."],
+["groot","Groot","Groot","G","strength","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SBC","Died saving the Guardians, then grew back from a twig."],
+["mantis","Mantis","Mantis","G","mind","Guardians of the Galaxy Vol. 2",2017,"Guardians of the Galaxy Vol. 3",2023,"SB","Can sense and calm other people's feelings."],
+["nebula","Nebula","Nebula","G","synth","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"SRI","Took the Power Stone on Morag during the Time Heist."],
+["shuri","Black Panther","Shuri","W","tech","Black Panther",2018,"Black Panther: Wakanda Forever",2022,"RB","Visited the Ancestral Plane and became Black Panther after T'Challa."],
+["okoye","Okoye","Okoye","W","skill","Black Panther",2018,"Black Panther: Wakanda Forever",2022,"","General of the Dora Milaje."],
+["mbaku","M'Baku","M'Baku","W","strength","Black Panther",2018,"Black Panther: Wakanda Forever",2022,"","Leader of the Jabari tribe. Fought T'Challa for the throne, then became his ally."],
+["namor","Namor","K'uk'ulkan","W","strength","Black Panther: Wakanda Forever",2022,"Black Panther: Wakanda Forever",2022,"","King of the underwater nation of Talokan. Flies with small wings on his ankles."],
+["wong","Wong","Wong","M","magic","Doctor Strange",2016,"She-Hulk: Attorney at Law",2022,"R","Became Sorcerer Supreme while Strange was blipped."],
+["loki","Loki","Loki","M","asgard","Thor",2011,"Loki (season 2)",2023,"SRIC","Carried the Tesseract and the Mind Stone scepter. Killed by Thanos; a variant from 2012 escaped and ended up holding time together."],
+["sylvie","Sylvie","Sylvie","M","asgard","Loki",2021,"Loki (season 2)",2023,"SR","A Loki variant who grew up hiding from the TVA, including on the doomed moon Lamentis-1."],
+["agatha","Agatha Harkness","Agatha Harkness","M","magic","WandaVision",2021,"Agatha All Along",2024,"RC","Died on the Witches' Road and came back as a ghost."],
+["shang","Shang-Chi","Shang-Chi","M","mystic","Shang-Chi and the Legend of the Ten Rings",2021,"Shang-Chi and the Legend of the Ten Rings",2021,"R","Fought in the hidden realm of Ta Lo."],
+["moon","Moon Knight","Marc Spector","M","mystic","Moon Knight",2022,"Moon Knight",2022,"RC","Died and came back from the Egyptian afterlife."],
+["layla","Scarlet Scarab","Layla El-Faouly","M","mystic","Moon Knight",2022,"Moon Knight",2022,"R","Became the avatar of the goddess Taweret."],
+["jack","Werewolf by Night","Jack Russell","M","mystic","Werewolf by Night",2022,"Werewolf by Night",2022,"","A monster hunter who is secretly a monster."],
+["elsa","Elsa Bloodstone","Elsa Bloodstone","M","skill","Werewolf by Night",2022,"Werewolf by Night",2022,"","Won the Bloodstone hunt and the family stone."],
+["matt","Daredevil","Matt Murdock","S","senses","Daredevil",2015,"Daredevil: Born Again (season 2)",2026,"","Revealed he is Daredevil at the end of Born Again season 2."],
+["jess","Jessica Jones","Jessica Jones","S","strength","Jessica Jones",2015,"Daredevil: Born Again (season 2)",2026,"","Back in action alongside Daredevil in Born Again season 2."],
+["luke","Luke Cage","Luke Cage","S","strength","Jessica Jones",2015,"Daredevil: Born Again (season 2)",2026,"","Returned in the Born Again season 2 finale."],
+["danny","Iron Fist","Danny Rand","S","mystic","Iron Fist",2017,"Luke Cage (season 2)",2018,"R","Trained in the mystical city of K'un-Lun."],
+["frank","Punisher","Frank Castle","S","skill","Daredevil (season 2)",2016,"Spider-Man: Brand New Day",2026,"","Got his own special, One Last Kill, then helped save Peter in Brand New Day."],
+["echo","Echo","Maya Lopez","S","skill","Hawkeye",2021,"Echo",2024,"","Fought Clint and Kate before getting her own series."],
+["jen","She-Hulk","Jennifer Walters","S","strength","She-Hulk: Attorney at Law",2022,"She-Hulk: Attorney at Law",2022,"","Bruce's cousin, and a lawyer for superhumans."],
+["kate","Hawkeye","Kate Bishop","N","skill","Hawkeye",2021,"The Marvels",2023,"","Clint's student; recruited by Kamala at the end of The Marvels."],
+["cassie","Stature","Cassie Lang","N","size","Ant-Man",2015,"Ant-Man and the Wasp: Quantumania",2023,"R","Scott's daughter; fought in the Quantum Realm."],
+["kamala","Ms. Marvel","Kamala Khan","N","energy","Ms. Marvel",2022,"The Marvels",2023,"SR","Pulled back in time to 1947, found out she is a mutant, then kept swapping places with Carol and Monica across space."],
+["america","America Chavez","America Chavez","N","magic","Doctor Strange in the Multiverse of Madness",2022,"Doctor Strange in the Multiverse of Madness",2022,"R","Can punch star-shaped holes between universes."],
+["billy","Wiccan","Billy Maximoff","N","magic","WandaVision",2021,"VisionQuest",2026,"RC","Wanda's son, reborn in another boy's body; walked the Witches' Road."],
+["tommy","Speed","Tommy Maximoff","N","speed","WandaVision",2021,"VisionQuest",2026,"C","Wanda's son, returned as Thomas Shepherd and reunited with Billy."],
+["joaquin","Falcon","Joaquin Torres","N","wings","The Falcon and the Winter Soldier",2021,"Captain America: Brave New World",2025,"","The new Falcon, flying with Sam."],
+["monica","Photon","Monica Rambeau","N","energy","Captain Marvel",2019,"The Marvels",2023,"SRB","Ended The Marvels stuck in another universe."],
+["riri","Ironheart","Riri Williams","N","tech","Black Panther: Wakanda Forever",2022,"Ironheart",2025,"","Built her own armour as an MIT student."],
+["yelena","Yelena Belova","Yelena Belova","T","skill","Black Widow",2021,"Thunderbolts*",2025,"B","Natasha's sister and leader of the Thunderbolts."],
+["alexei","Red Guardian","Alexei Shostakov","T","soldier","Black Widow",2021,"Thunderbolts*",2025,"","The Soviet answer to Captain America."],
+["walker","U.S. Agent","John Walker","T","soldier","The Falcon and the Winter Soldier",2021,"Thunderbolts*",2025,"","Briefly the government's Captain America."],
+["ghost","Ghost","Ava Starr","T","tech","Ant-Man and the Wasp",2018,"Thunderbolts*",2025,"","Phases through things because of a Quantum Realm accident."],
+["sentry","Sentry","Bob Reynolds","T","energy","Thunderbolts*",2025,"Thunderbolts*",2025,"","Enormously powerful, with a dark side called the Void."],
+["valk","Valkyrie","Brunnhilde","C","asgard","Thor: Ragnarok",2017,"The Marvels",2023,"S","King of New Asgard."],
+["sersi","Sersi","Sersi","C","energy","Eternals",2021,"Eternals",2021,"S","Came to Earth on the Domo; taken into space by Arishem at the end."],
+["thena","Thena","Thena","C","skill","Eternals",2021,"Eternals",2021,"S","Left Earth on the Domo to find other Eternals."],
+["kingo","Kingo","Kingo","C","energy","Eternals",2021,"Eternals",2021,"S","Hid as a Bollywood star; taken by Arishem."],
+["makkari","Makkari","Makkari","C","speed","Eternals",2021,"Eternals",2021,"S","The fastest Eternal; left Earth on the Domo."],
+["phastos","Phastos","Phastos","C","tech","Eternals",2021,"Eternals",2021,"S","Inventor of the group; taken by Arishem."],
+["druig","Druig","Druig","C","mind","Eternals",2021,"Eternals",2021,"S","Controls minds; left Earth on the Domo."],
+["deadpool","Deadpool","Wade Wilson","X","heal","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","Came from his own universe and fought through the Void."],
+["wolverine","Wolverine","Logan","Y","heal","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","A Logan pulled in from another universe."],
+["reed","Mister Fantastic","Reed Richards","F","tech","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Lives on Earth-828, a different universe, so has not met the main heroes yet."],
+["sue","Invisible Woman","Sue Storm","F","energy","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Gave birth to Franklin in space."],
+["johnny","Human Torch","Johnny Storm","F","energy","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Flew out to face Galactus."],
+["ben","The Thing","Ben Grimm","F","strength","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Went to space with the team."],
+["simon","Wonder Man","Simon Williams","Z","energy","Wonder Man",2026,"Wonder Man",2026,"","An actor hiding his powers. Has not met another hero on screen yet."],
+["jean","Jean Grey","Jean Grey","Y","mind","Spider-Man: Brand New Day",2026,"Spider-Man: Brand New Day",2026,"","A powerful mutant; Peter saves her from Damage Control."],
+["laura","X-23","Laura","Y","heal","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","A young Wolverine with the same claws and healing, found in the Void."],
+["gambit","Gambit","Remy LeBeau","Y","energy","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","Charges playing cards with explosive energy. First turned up in the Void."],
+["xavier","Professor X","Charles Xavier","Y","mind","Doctor Strange in the Multiverse of Madness",2022,"Doctor Strange in the Multiverse of Madness",2022,"","The strongest telepath alive. The MCU so far has only shown another universe's version of him."],
+["beast","Beast","Hank McCoy","Y","strength","The Marvels",2023,"The Marvels",2023,"","A genius with super strength, seen so far only in another universe."],
+["magneto","Magneto","Erik Lehnsherr","Y","energy","Avengers: Doomsday (December 2026)",2026,"Avengers: Doomsday (December 2026)",2026,"","Controls metal and magnetism. Not in the MCU yet; comes from the Fox X-Men movies."],
+["cyclops","Cyclops","Scott Summers","Y","energy","Avengers: Doomsday (December 2026)",2026,"Avengers: Doomsday (December 2026)",2026,"","Fires energy beams from his eyes. Not in the MCU yet; comes from the Fox X-Men movies."],
+["nightcrawler","Nightcrawler","Kurt Wagner","Y","teleport","Avengers: Doomsday (December 2026)",2026,"Avengers: Doomsday (December 2026)",2026,"","Teleports in a puff of smoke. Not in the MCU yet; comes from the Fox X-Men movies."],
+["mystique","Mystique","Raven Darkhölme","Y","shift","Avengers: Doomsday (December 2026)",2026,"Avengers: Doomsday (December 2026)",2026,"","Can look like anyone. Not in the MCU yet; comes from the Fox X-Men movies."],
+["tobey","Tobey's Spider-Man","Peter Parker","X","senses","Spider-Man: No Way Home",2021,"Spider-Man: No Way Home",2021,"R","A Peter Parker from another universe, pulled in by Strange's broken spell. Has organic webs."],
+["andrew","Andrew's Spider-Man","Peter Parker","X","senses","Spider-Man: No Way Home",2021,"Spider-Man: No Way Home",2021,"R","A Peter Parker from another universe, pulled in by Strange's broken spell. Saves MJ the way he couldn't save Gwen."],
+["pietro","Quicksilver","Pietro Maximoff","A","speed","Captain America: The Winter Soldier",2014,"Avengers: Age of Ultron",2015,"D","Wanda's twin brother. Got his speed from the Mind Stone. (The 'Pietro' in WandaVision was a fake.)"],
+["hill","Maria Hill","Maria Hill","A","skill","The Avengers",2012,"Secret Invasion",2023,"BD","Fury's right hand at S.H.I.E.L.D. and later for the Avengers."],
+["coulson","Phil Coulson","Phil Coulson","A","skill","Iron Man",2008,"Captain Marvel",2019,"D","The S.H.I.E.L.D. agent who brought the Avengers together. His death gave them a reason to unite."],
+["mobius","Mobius","Mobius M. Mobius","X","skill","Loki",2021,"Loki (season 2)",2023,"R","A TVA agent who becomes Loki's best friend. Loves jet skis."],
+["warlock","Adam Warlock","Adam Warlock","G","energy","Guardians of the Galaxy Vol. 3",2023,"Guardians of the Galaxy Vol. 3",2023,"S","A golden super-being made by the Sovereign to destroy the Guardians, who ends up joining them."],
+["kraglin","Kraglin","Kraglin Obfonteri","G","skill","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"S","Yondu's old first mate. Learned to use Yondu's whistle arrow."],
+["cosmo","Cosmo","Cosmo","G","mind","Guardians of the Galaxy",2014,"Guardians of the Galaxy Vol. 3",2023,"S","A telepathic Soviet space dog and Knowhere's security chief."],
+["ikaris","Ikaris","Ikaris","C","energy","Eternals",2021,"Eternals",2021,"SD","The strongest Eternal, who sided with Arishem against his family."],
+["sprite","Sprite","Sprite","C","magic","Eternals",2021,"Eternals",2021,"S","An Eternal stuck looking like a child for 7,000 years. Makes illusions."],
+["ajak","Ajak","Ajak","C","heal","Eternals",2021,"Eternals",2021,"SD","Leader of the Eternals and the only one who could talk to Arishem."],
+["gilgamesh","Gilgamesh","Gilgamesh","C","strength","Eternals",2021,"Eternals",2021,"SD","The Eternals' strongest fighter, who looked after Thena."],
+["surfer","Silver Surfer","Shalla-Bal","F","energy","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Galactus's herald, who travels the cosmos warning worlds he is coming."],
+["misty","Misty Knight","Misty Knight","S","tech","Luke Cage",2016,"Luke Cage (season 2)",2018,"","A Harlem detective who got a bionic arm after losing hers fighting the Hand."],
+["colleen","Colleen Wing","Colleen Wing","S","mystic","Iron Fist",2017,"Iron Fist (season 2)",2018,"","A sword fighter and Danny's partner, who ended up holding the Iron Fist power."],
+["trish","Hellcat","Trish Walker","S","skill","Jessica Jones",2015,"Jessica Jones (season 3)",2019,"","Jessica's adoptive sister, who got powers and became a vigilante."],
+["angela","Angela del Toro","Angela del Toro","S","mystic","Daredevil: Born Again",2025,"Daredevil: Born Again (season 2)",2026,"","Niece of Hector Ayala, the White Tiger, and keeper of his tiger amulet."],
+["love","Love","Love","C","energy","Thor: Love and Thunder",2022,"Thor: Love and Thunder",2022,"SC","Gorr's daughter, brought back to life by Eternity and adopted by Thor."],
+["skaar","Skaar","Skaar","C","strength","She-Hulk: Attorney at Law",2022,"She-Hulk: Attorney at Law",2022,"S","Bruce's son from Sakaar."],
+["clea","Clea","Clea","M","magic","Doctor Strange in the Multiverse of Madness",2022,"Doctor Strange in the Multiverse of Madness",2022,"R","A sorcerer from the Dark Dimension."],
+["franklin","Franklin Richards","Franklin Richards","F","energy","The Fantastic Four: First Steps",2025,"The Fantastic Four: First Steps",2025,"S","Reed and Sue's baby son, born in space, with powers strong enough to worry Galactus."],
+["blade","Blade","Eric Brooks","X","strength","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","A half-vampire vampire hunter from another universe, found in the Void."],
+["elektra","Garner's Elektra","Elektra Natchios","X","skill","Deadpool & Wolverine",2024,"Deadpool & Wolverine",2024,"R","A deadly fighter with twin sai, from another universe and found in the Void. Not the same Elektra as the one from the Netflix shows."],
+["elektradd","Elektra","Elektra Natchios","S","skill","Daredevil (season 2)",2016,"The Defenders",2017,"C","Matt's old love, a trained assassin. She died, and the Hand brought her back as their weapon, the Black Sky."]
+];
+
+/* real interactions: title, year, what happened, pairs */
+const MEET=[
+["Iron Man",2008,"Best friends; Rhodey is Tony's Air Force contact","tony-rhodey"],
+["Iron Man",2008,"Fury recruits Tony in the after-credits scene","tony-fury"],
+["Iron Man 2",2010,"Natasha goes undercover as Tony's new assistant","tony-nat"],
+["Iron Man 2",2010,"Natasha works for Fury, who checks in on Tony","nat-fury"],
+["Iron Man 2",2010,"Rhodey takes the War Machine suit and they fight","tony-rhodey"],
+["Thor",2011,"Brothers, and rivals for the throne","thor-loki"],
+["Captain America: The First Avenger",2011,"Childhood best friends who fight Hydra together","steve-bucky"],
+["Captain America: The First Avenger",2011,"Fury tells Steve he slept for 70 years","steve-fury"],
+["The Avengers",2012,"Argue on the Helicarrier, then fight side by side in New York","tony-steve"],
+["The Avengers",2012,"Fight each other in the forest, then team up","tony-thor steve-thor"],
+["The Avengers",2012,"Science buddies in the Helicarrier lab","tony-bruce"],
+["The Avengers",2012,"Natasha recruits Bruce in Kolkata","nat-bruce"],
+["The Avengers",2012,"Natasha brings Clint back from Loki's control","nat-clint"],
+["The Avengers",2012,"Cap gives the orders in the Battle of New York","steve-bruce steve-clint steve-nat"],
+["The Avengers",2012,"Tony and Clint trade jokes while fighting the invasion","tony-clint"],
+["The Avengers",2012,"Hulk punches Thor right after they win a fight","thor-bruce"],
+["The Avengers",2012,"Fury assembles the team on the Helicarrier","fury-steve fury-thor fury-bruce fury-clint"],
+["The Avengers",2012,"Loki faces off against them before and during the invasion","loki-tony loki-steve loki-nat loki-bruce loki-fury"],
+["The Avengers",2012,"Loki takes control of Clint's mind","loki-clint"],
+["Thor: The Dark World",2013,"Team up to stop Malekith","thor-loki"],
+["Iron Man 3",2013,"Tony tells his story to Bruce in the after-credits scene","tony-bruce"],
+["Captain America: The Winter Soldier",2014,"Meet while jogging in Washington, D.C.","steve-sam"],
+["Captain America: The Winter Soldier",2014,"On the run from S.H.I.E.L.D. together","nat-sam"],
+["Captain America: The Winter Soldier",2014,"Hide out together after Fury fakes his death","sam-fury"],
+["Captain America: The Winter Soldier",2014,"The Winter Soldier shoots Natasha; they fight on the highway","nat-bucky"],
+["Captain America: The Winter Soldier",2014,"Bucky tears off one of Sam's wings","sam-bucky"],
+["Captain America: The Winter Soldier",2014,"Steve and Bucky fight on the Helicarrier","steve-bucky"],
+["Guardians of the Galaxy",2014,"Break out of prison and become the Guardians","quill-gamora quill-drax quill-rocket quill-groot gamora-drax gamora-rocket gamora-groot drax-rocket drax-groot rocket-groot"],
+["Guardians of the Galaxy",2014,"Sisters raised by Thanos, and bitter rivals","gamora-nebula"],
+["Avengers: Age of Ultron",2015,"Wanda puts nightmare visions in their heads","wanda-tony wanda-steve wanda-thor wanda-nat"],
+["Avengers: Age of Ultron",2015,"Wanda's mind trick sets the Hulk loose","wanda-bruce"],
+["Avengers: Age of Ultron",2015,"Tony's Hulkbuster armour fights the Hulk","tony-bruce"],
+["Avengers: Age of Ultron",2015,"Clint gives Wanda a pep talk in Sokovia","clint-wanda"],
+["Avengers: Age of Ultron",2015,"Tony and Bruce build Vision","vision-tony vision-bruce"],
+["Avengers: Age of Ultron",2015,"Thor's lightning brings Vision to life","vision-thor"],
+["Avengers: Age of Ultron",2015,"Vision joins the team and fights Ultron","vision-steve vision-wanda"],
+["Avengers: Age of Ultron",2015,"Fight Ultron as a team","clint-thor nat-thor clint-bruce"],
+["Avengers: Age of Ultron",2015,"Try to lift Thor's hammer at the party","rhodey-steve rhodey-thor"],
+["Ant-Man",2015,"Hank picks Scott as the new Ant-Man","scott-hank"],
+["Ant-Man",2015,"Hope trains Scott, then they fall for each other","scott-hope"],
+["Ant-Man",2015,"Father and daughter","hank-hope scott-cassie"],
+["Ant-Man",2015,"Scott breaks into the Avengers base and fights Sam","scott-sam"],
+["Jessica Jones",2015,"A complicated romance in Hell's Kitchen","jess-luke"],
+["Daredevil (season 2)",2016,"Fight on a rooftop, then grudgingly team up","matt-frank"],
+["Daredevil (season 2)",2016,"Old lovers who fight the Hand together; she dies saving Matt","elektradd-matt"],
+["The Defenders",2017,"Brought back by the Hand as the Black Sky, she fights the Defenders","elektradd-jess elektradd-luke elektradd-danny elektradd-colleen"],
+["The Defenders",2017,"Matt tries to bring the old Elektra back","elektradd-matt"],
+["Captain America: Civil War",2016,"Fight on opposite sides at the airport","tony-clint rhodey-sam nat-clint"],
+["Captain America: Civil War",2016,"Fight in Siberia after Tony learns the truth","tony-bucky tony-steve"],
+["Captain America: Civil War",2016,"Teammates on Tony's side","tony-tchalla"],
+["Captain America: Civil War",2016,"T'Challa hunts Bucky for his father's death","tchalla-bucky"],
+["Captain America: Civil War",2016,"T'Challa chases and fights them","tchalla-steve tchalla-sam"],
+["Captain America: Civil War",2016,"Meet at the U.N. meeting in Vienna","tchalla-nat"],
+["Captain America: Civil War",2016,"Tony recruits Peter in Queens","peter-tony"],
+["Captain America: Civil War",2016,"Peter steals Cap's shield at the airport","peter-steve"],
+["Captain America: Civil War",2016,"Fight at the airport; Peter grabs Bucky's metal arm","peter-sam peter-bucky"],
+["Captain America: Civil War",2016,"Peter trips up the giant-sized Scott","peter-scott"],
+["Captain America: Civil War",2016,"Cap recruits Scott, who then fights Tony from inside his suit","scott-steve scott-tony"],
+["Captain America: Civil War",2016,"Clint fires Scott on an arrow","scott-clint"],
+["Captain America: Civil War",2016,"Clint breaks Wanda out and fights Vision","clint-vision"],
+["Captain America: Civil War",2016,"Vision accidentally shoots Rhodey out of the sky","vision-rhodey"],
+["Captain America: Civil War",2016,"On Team Cap together","sam-wanda sam-clint"],
+["Doctor Strange",2016,"Wong guards the library at Kamar-Taj","strange-wong"],
+["Guardians of the Galaxy Vol. 2",2017,"Mantis joins the Guardians on Ego's planet","mantis-quill mantis-gamora mantis-drax mantis-rocket mantis-groot"],
+["Guardians of the Galaxy Vol. 2",2017,"Fight, then make peace as sisters","gamora-nebula"],
+["Spider-Man: Homecoming",2017,"Tony mentors Peter and takes the suit away","peter-tony"],
+["The Defenders",2017,"Team up as the Defenders","matt-jess matt-luke matt-danny jess-danny luke-danny"],
+["Thor: Ragnarok",2017,"Valkyrie captures Thor for the Grandmaster","thor-valk"],
+["Thor: Ragnarok",2017,"Friends on Sakaar","bruce-valk"],
+["Thor: Ragnarok",2017,"Fight each other, then team up to save Asgard","loki-valk"],
+["Thor: Ragnarok",2017,"Hulk fights Thor in the arena, then they team up","thor-bruce"],
+["Thor: Ragnarok",2017,"Strange helps Thor find Odin and drops Loki into a long fall","thor-strange loki-strange"],
+["Black Panther",2018,"Siblings, and Wakanda's king and lead scientist","tchalla-shuri"],
+["Black Panther",2018,"Okoye is the king's general","tchalla-okoye shuri-okoye"],
+["Black Panther",2018,"Shuri heals Bucky's mind in the after-credits scene","shuri-bucky"],
+["Black Panther",2018,"M'Baku fights T'Challa for the throne, then saves him and joins the final battle","mbaku-tchalla mbaku-okoye mbaku-shuri"],
+["Avengers: Infinity War",2018,"M'Baku's Jabari fight beside the Avengers in Wakanda","mbaku-steve mbaku-bucky"],
+["Black Panther: Wakanda Forever",2022,"Namor takes Shuri to Talokan, then they fight a duel and make peace","namor-shuri"],
+["Black Panther: Wakanda Forever",2022,"Namor wants Riri dead to keep Talokan secret","namor-riri"],
+["Black Panther: Wakanda Forever",2022,"Fight on the sea during the final battle","namor-okoye namor-mbaku"],
+["Black Panther: Wakanda Forever",2022,"M'Baku helps hide and protect Riri in Wakanda","mbaku-riri"],
+["Avengers: Infinity War",2018,"Thanos attacks their ship","thor-loki thor-bruce loki-bruce"],
+["Avengers: Infinity War",2018,"Team up against Thanos's crew in New York","tony-strange tony-wong"],
+["Avengers: Infinity War",2018,"Bruce crashes into the Sanctum to warn them","strange-bruce wong-bruce"],
+["Avengers: Infinity War",2018,"Fight Thanos together on Titan","peter-strange tony-quill tony-drax tony-mantis tony-nebula strange-quill strange-drax strange-mantis strange-nebula peter-quill peter-drax peter-mantis peter-nebula quill-nebula drax-nebula mantis-nebula"],
+["Avengers: Infinity War",2018,"The Guardians rescue Thor from space","thor-quill thor-gamora thor-drax thor-rocket thor-groot thor-mantis"],
+["Avengers: Infinity War",2018,"Rescue Wanda and Vision in Scotland, then defend Wakanda","steve-wanda nat-wanda steve-sam steve-nat"],
+["Avengers: Infinity War",2018,"Shuri tries to remove the Mind Stone while Wanda guards her","vision-shuri wanda-shuri"],
+["Avengers: Infinity War",2018,"Fight side by side in Wakanda","nat-okoye bruce-okoye steve-tchalla steve-okoye"],
+["Avengers: Infinity War",2018,"Thor arrives in Wakanda and greets Steve","thor-steve"],
+["Avengers: Infinity War",2018,"Rocket asks to buy Bucky's metal arm","rocket-bucky"],
+["Ant-Man and the Wasp",2018,"Hank and Hope bring Janet back from the Quantum Realm","janet-hank janet-hope"],
+["Ant-Man and the Wasp",2018,"Janet speaks through Scott's body","janet-scott"],
+["Ant-Man and the Wasp",2018,"Ava steals Hank's lab and fights them","ghost-scott ghost-hope ghost-hank"],
+["Ant-Man and the Wasp",2018,"Janet heals Ava's phasing","ghost-janet"],
+["Captain Marvel",2019,"Partners on a 1995 mission","carol-fury"],
+["Captain Marvel",2019,"Monica is the kid who calls her Auntie Carol","carol-monica fury-monica"],
+["Captain Marvel",2019,"Carol shows up at Avengers HQ in the after-credits scene","carol-steve carol-nat carol-bruce carol-rhodey"],
+["Avengers: Endgame",2019,"Stranded in space together after the Snap","tony-nebula"],
+["Avengers: Endgame",2019,"Carol carries Tony's ship back to Earth","carol-tony"],
+["Avengers: Endgame",2019,"Ambush Thanos in the Garden","carol-thor carol-rocket carol-nebula rhodey-nebula steve-rocket nat-rocket bruce-rocket"],
+["Avengers: Endgame",2019,"Five years running the Avengers together after the Snap","nat-nebula rocket-nebula rhodey-nat"],
+["Avengers: Endgame",2019,"Plan the Time Heist together","scott-nat scott-bruce tony-rocket rhodey-bruce steve-nebula"],
+["Avengers: Endgame",2019,"Travel to Morag together in 2014","rhodey-nebula"],
+["Avengers: Endgame",2019,"Fight past selves in 2012 New York","tony-scott"],
+["Avengers: Endgame",2019,"Steve lifts Thor's hammer in the final battle","steve-thor"],
+["Avengers: Endgame",2019,"Pass the Gauntlet down the line in the final battle","clint-tchalla tchalla-peter peter-carol"],
+["Avengers: Endgame",2019,"Steve passes the shield to Sam","steve-sam sam-bucky"],
+["Avengers: Endgame",2019,"Thor makes Valkyrie king of New Asgard","thor-valk"],
+["WandaVision",2021,"Monica gets pulled into Westview","wanda-monica"],
+["WandaVision",2021,"Agatha poses as their nosy neighbor Agnes","wanda-agatha vision-agatha"],
+["WandaVision",2021,"Wanda's magic creates their twin sons","wanda-billy wanda-tommy vision-billy vision-tommy billy-tommy"],
+["WandaVision",2021,"Agatha babysits the twins","agatha-billy agatha-tommy"],
+["The Falcon and the Winter Soldier",2021,"Butt heads with the new Captain America","sam-walker bucky-walker"],
+["The Falcon and the Winter Soldier",2021,"Joaquin helps them track the Flag Smashers","sam-joaquin bucky-joaquin"],
+["The Falcon and the Winter Soldier",2021,"Rhodey warns Sam about giving up the shield","sam-rhodey"],
+["Loki",2021,"Two Loki variants on the run from the TVA","loki-sylvie"],
+["Black Widow",2021,"Grew up as a fake family in Ohio","nat-yelena nat-alexei yelena-alexei"],
+["Shang-Chi and the Legend of the Ten Rings",2021,"Wong brings Shang-Chi to Kamar-Taj","shang-wong"],
+["Shang-Chi and the Legend of the Ten Rings",2021,"Video call about the Ten Rings after the credits","shang-bruce shang-carol wong-carol"],
+["Eternals",2021,"An Eternal family for 7,000 years","sersi-thena sersi-kingo sersi-makkari sersi-phastos sersi-druig thena-kingo thena-makkari thena-phastos thena-druig kingo-makkari kingo-phastos kingo-druig makkari-phastos makkari-druig phastos-druig"],
+["Hawkeye",2021,"Kate becomes Clint's partner","clint-kate"],
+["Hawkeye",2021,"Maya hunts Ronin and fights them","clint-echo kate-echo"],
+["Hawkeye",2021,"Yelena hunts Clint for Natasha's death","clint-yelena kate-yelena"],
+["Spider-Man: No Way Home",2021,"Peter asks Strange to make everyone forget","peter-strange"],
+["Spider-Man: No Way Home",2021,"Wong runs the Sanctum while Peter visits","peter-wong"],
+["Spider-Man: No Way Home",2021,"Matt is Peter's lawyer","peter-matt"],
+["Moon Knight",2022,"Married; they fight Harrow together","moon-layla"],
+["Doctor Strange in the Multiverse of Madness",2022,"Strange and Wong protect America from Wanda","strange-america wong-america"],
+["Doctor Strange in the Multiverse of Madness",2022,"Strange asks Wanda for help, then has to fight her","strange-wanda wong-wanda wanda-america"],
+["Thor: Love and Thunder",2022,"Thor flies with the Guardians","thor-nebula"],
+["Thor: Love and Thunder",2022,"Teammates on the Guardians' ship","nebula-groot"],
+["Thor: Love and Thunder",2022,"Fight Gorr together","thor-valk"],
+["She-Hulk: Attorney at Law",2022,"Cousins; he teaches her how to be a Hulk","jen-bruce"],
+["She-Hulk: Attorney at Law",2022,"Wong becomes her client","jen-wong"],
+["She-Hulk: Attorney at Law",2022,"Opposing lawyers, then a date","jen-matt"],
+["Werewolf by Night",2022,"Hunters who end up saving each other","jack-elsa"],
+["Black Panther: Wakanda Forever",2022,"Shuri and Okoye protect Riri from Namor","shuri-riri okoye-riri"],
+["Ant-Man and the Wasp: Quantumania",2023,"Pulled into the Quantum Realm together","hope-cassie hank-cassie janet-cassie scott-cassie"],
+["The Marvels",2023,"Their powers make them swap places","carol-kamala monica-kamala carol-monica"],
+["The Marvels",2023,"Fury helps them on the S.A.B.E.R. station","fury-kamala fury-monica"],
+["The Marvels",2023,"Carol asks Valkyrie for help","carol-valk"],
+["The Marvels",2023,"Kamala recruits Kate in the after-credits scene","kamala-kate"],
+["Echo",2024,"Maya fights Daredevil in the first episode","echo-matt"],
+["Agatha All Along",2024,"Walk the Witches' Road together","agatha-billy"],
+["Deadpool & Wolverine",2024,"Fight each other, then team up in the Void","deadpool-wolverine"],
+["Captain America: Brave New World",2025,"Sam's new Falcon partner","sam-joaquin"],
+["Captain America: Brave New World",2025,"Bucky checks in on Sam","sam-bucky"],
+["Daredevil: Born Again",2025,"Meet again in Josie's bar","matt-frank"],
+["Thunderbolts*",2025,"Thrown together as the Thunderbolts","yelena-bucky yelena-walker yelena-ghost yelena-sentry alexei-bucky alexei-walker alexei-ghost alexei-sentry bucky-ghost bucky-sentry bucky-walker walker-ghost walker-sentry ghost-sentry yelena-alexei"],
+["The Fantastic Four: First Steps",2025,"The Fantastic Four family","reed-sue reed-johnny reed-ben sue-johnny sue-ben johnny-ben"],
+["Daredevil: Born Again (season 2)",2026,"Jessica fights at Daredevil's side","matt-jess"],
+["Daredevil: Born Again (season 2)",2026,"Luke returns in the finale","matt-luke jess-luke"],
+["Spider-Man: Brand New Day",2026,"Team up with Peter in Brand New Day","peter-bruce peter-frank"],
+["Spider-Man: Brand New Day",2026,"Peter saves Jean from Damage Control","peter-jean"],
+["VisionQuest",2026,"Vision reconnects with his sons","vision-tommy vision-billy billy-tommy"],
+["Doctor Strange in the Multiverse of Madness",2022,"Another universe's Professor X questions Strange at the Illuminati","strange-xavier"],
+["Doctor Strange in the Multiverse of Madness",2022,"Xavier enters Wanda's mind to stop her, and she kills him","wanda-xavier"],
+["The Marvels",2023,"Monica wakes up in another universe and meets its Beast","monica-beast"],
+["Deadpool & Wolverine",2024,"Fight side by side in the Void","*deadpool wolverine laura gambit blade elektra"],
+["X-Men (Fox film)",2000,"Xavier teaches Scott at his school and makes him the team's leader","xavier-cyclops"],
+["X-Men (Fox film)",2000,"Old friends turned enemies; Xavier visits Magneto in his plastic prison","xavier-magneto"],
+["X-Men (Fox film)",2000,"Mystique is Magneto's right hand","magneto-mystique"],
+["X-Men (Fox film)",2000,"Magneto traps Cyclops and the X-Men at the Statue of Liberty","magneto-cyclops"],
+["X2 (Fox film)",2003,"Nightcrawler teleports in to rescue Xavier from Stryker's mind control","nightcrawler-xavier"],
+["X2 (Fox film)",2003,"Talk about hiding what they look like, on the X-Jet","nightcrawler-mystique"],
+["X2 (Fox film)",2003,"Magneto teams up with the X-Men against Stryker","nightcrawler-magneto"],
+["X2 (Fox film)",2003,"Magneto and Mystique team up with Xavier's X-Men against Stryker","xavier-magneto"],
+["X-Men: The Last Stand (Fox film)",2006,"Colleagues at Xavier's school","beast-xavier"],
+["X-Men: The Last Stand (Fox film)",2006,"Beast stabs Magneto with the mutant cure in the final battle","beast-magneto"],
+["The Avengers",2012,"Assemble as the Avengers for the Battle of New York","*tony steve thor bruce nat clint"],
+["Guardians of the Galaxy Vol. 2",2017,"On the Guardians team together","*quill gamora drax rocket groot mantis"],
+["Avengers: Age of Ultron",2015,"On the Avengers team that fights Ultron in Sokovia","*tony steve thor bruce nat clint wanda vision pietro"],
+["Captain America: Civil War",2016,"On Team Cap together","*steve bucky sam wanda clint scott"],
+["Captain America: Civil War",2016,"On Team Iron Man together","*tony rhodey nat vision tchalla peter"],
+["Avengers: Infinity War",2018,"Travel and fight together as Cap's team","*steve nat sam wanda vision rhodey bruce"],
+["Avengers: Infinity War",2018,"Travel to Nidavellir together to make Thor's new axe","*thor rocket groot"],
+["Avengers: Endgame",2019,"On the Avengers team for the whole Time Heist","*steve nat bruce thor tony clint rhodey rocket nebula scott"],
+["Avengers: Endgame",2019,"Go to the Garden together to ambush Thanos","*steve nat bruce thor rhodey rocket nebula carol"],
+["Avengers: Endgame",2019,"Thor leaves Earth with the Guardians","*thor quill drax mantis nebula rocket groot"],
+["Ant-Man and the Wasp",2018,"Work together to rescue Janet","*scott hope hank janet"],
+["Ant-Man and the Wasp: Quantumania",2023,"Pulled into the Quantum Realm together","*scott hope hank janet cassie"],
+["Guardians of the Galaxy Vol. 3",2023,"The Guardians' last mission together","*quill gamora drax rocket groot mantis nebula kraglin cosmo"],
+["The Marvels",2023,"Team up as the Marvels","*carol monica kamala fury"],
+["Eternals",2021,"An Eternal family for 7,000 years","*sersi thena kingo makkari phastos druig ikaris sprite ajak gilgamesh"],
+["Spider-Man: No Way Home",2021,"Three Spider-Men team up to fix their villains","*peter tobey andrew"],
+["Captain America: The Winter Soldier",2014,"Twins held by Hydra in the after-credits scene","wanda-pietro"],
+["Avengers: Age of Ultron",2015,"Pietro dies shielding Clint and a child","pietro-clint"],
+["The Avengers",2012,"Fury's right hand on the Helicarrier","hill-fury hill-steve"],
+["Captain America: The Winter Soldier",2014,"Helps take down Hydra's Helicarriers","hill-nat hill-sam hill-steve hill-fury"],
+["Avengers: Age of Ultron",2015,"Runs things for the Avengers at Stark Tower","hill-tony hill-thor"],
+["Iron Man",2008,"Coulson tries to get Tony to talk to S.H.I.E.L.D.","coulson-tony"],
+["Thor",2011,"Coulson's agents capture Thor in New Mexico; Clint covers them","coulson-thor coulson-clint"],
+["The Avengers",2012,"Coulson brings in the team, then Loki kills him","coulson-steve coulson-nat coulson-fury coulson-loki"],
+["Captain Marvel",2019,"Rookie Coulson helps Fury and Carol in 1995","coulson-carol coulson-fury"],
+["Loki",2021,"Mobius recruits Loki at the TVA and becomes his friend","loki-mobius"],
+["Loki",2021,"Mobius hunts Sylvie, then works with her","sylvie-mobius"],
+["Guardians of the Galaxy Vol. 3",2023,"Adam attacks the Guardians on Knowhere, and later saves Quill in space","warlock-quill warlock-rocket warlock-drax warlock-nebula warlock-groot warlock-mantis"],
+["Guardians of the Galaxy Vol. 3",2023,"The new Guardians team","*rocket groot kraglin cosmo warlock"],
+["Guardians of the Galaxy",2014,"Kraglin serves under Yondu, who raised Quill","kraglin-quill"],
+["Guardians of the Galaxy Vol. 2",2017,"Escape the mutiny with Yondu","kraglin-rocket kraglin-groot"],
+["The Fantastic Four: First Steps",2025,"The Silver Surfer brings Galactus's warning, then turns against him","surfer-reed surfer-sue surfer-ben"],
+["The Fantastic Four: First Steps",2025,"Johnny learns her language and her sad story","surfer-johnny"],
+["The Fantastic Four: First Steps",2025,"The Fantastic Four family","*reed sue johnny ben franklin"],
+["Luke Cage",2016,"Misty is the detective chasing Luke, then his ally","misty-luke"],
+["The Defenders",2017,"Help the Defenders fight the Hand","*matt jess luke danny misty colleen"],
+["Iron Fist",2017,"Partners, both in fighting and in love","colleen-danny"],
+["Iron Fist (season 2)",2018,"Team up as the Daughters of the Dragon","misty-colleen"],
+["Jessica Jones",2015,"Adoptive sisters","jess-trish"],
+["Jessica Jones",2015,"Trish meets Luke through Jessica","trish-luke"],
+["Daredevil: Born Again",2025,"Matt defends her uncle Hector in court","angela-matt"],
+["Daredevil: Born Again (season 2)",2026,"Stand with Matt and Jessica in the finale","angela-jess angela-matt"],
+["Thor: Love and Thunder",2022,"Thor adopts Love after Gorr dies","thor-love"],
+["She-Hulk: Attorney at Law",2022,"Bruce brings his son home to meet the family","skaar-bruce skaar-jen"],
+["Doctor Strange in the Multiverse of Madness",2022,"Clea pulls Strange into the Dark Dimension","clea-strange"]
+];
+
+/* where they are now, latest known point in the story */
+const NOW={
+tony:"Dead. He used the stones to wipe out Thanos's army in Endgame and died in the battle. His wife Pepper and daughter Morgan live on.",
+steve:"Stayed in the past to live with Peggy, then came back as an old man to give Sam the shield. Confirmed to return in Doomsday.",
+thor:"Travelling the universe with Love, the girl he adopted after the fight with Gorr.",
+bruce:"In New York. Teamed up with Peter in Brand New Day, where he had trouble keeping the Hulk under control.",
+nat:"Dead. She gave her life on Vormir for the Soul Stone.",
+clint:"Retired to his farm with his family after handing the Hawkeye name to Kate.",
+rhodey:"Rescued at the end of Secret Invasion after Skrulls had secretly replaced him for a long time.",
+vision:"Fully himself again after VisionQuest. He beat Ultron with help from his sons Tommy and Billy, and they plan to look for Wanda.",
+wanda:"Seemed to die destroying the Darkhold on Mount Wundagore. VisionQuest's after-credits scene hints she is coming back.",
+sam:"Captain America. After Brave New World he is rebuilding the Avengers.",
+bucky:"Left the Winter Soldier behind, ran for Congress, and joined the New Avengers at the end of Thunderbolts*.",
+scott:"Back home in San Francisco with Cassie after escaping the Quantum Realm and beating Kang.",
+hope:"Home in San Francisco with Scott and her family after Quantumania.",
+hank:"Home in San Francisco with Janet after Quantumania.",
+janet:"Home with Hank, finally free of the Quantum Realm.",
+tchalla:"Dead of an illness. His son, Prince T'Challa (Toussaint), lives in Haiti.",
+peter:"Alone in New York, forgotten by everyone. He was badly hurt saving Jean Grey in Brand New Day, but at the end Ned seems to remember him.",
+strange:"Pulled into the Dark Dimension by the sorcerer Clea, now with a third eye, to stop a multiverse disaster.",
+carol:"Still guarding the universe after The Marvels. She lost Monica to another universe.",
+fury:"Left Earth for the S.A.B.E.R. space station after Secret Invasion and helped the Marvels.",
+quill:"Quit the Guardians and went home to Earth to see his grandfather.",
+gamora:"The 2014 Gamora, now back with the Ravagers.",
+drax:"Stayed on Knowhere to take care of the children the Guardians saved.",
+rocket:"Captain of the new Guardians team.",
+groot:"Fully grown and on the new Guardians team with Rocket.",
+mantis:"Left the Guardians to find her own path.",
+nebula:"Stayed to rebuild and lead Knowhere.",
+shuri:"The new Black Panther. She met her nephew Toussaint in Haiti.",
+okoye:"Lost her Dora Milaje title and became the Midnight Angel.",
+wong:"Sorcerer Supreme at Kamar-Taj; last seen as one of Jen's clients.",
+loki:"Sitting on a throne at the end of time, holding all the timelines together as the God of Stories.",
+sylvie:"Living a quiet life in her own timeline, working at a fast-food restaurant.",
+agatha:"A ghost, travelling with Billy to look for his brother Tommy.",
+shang:"Took charge of the Ten Rings; Wong called him to Kamar-Taj because the rings sent out a strange signal.",
+moon:"Back in London with Layla. A third personality, Jake Lockley, is secretly still working for Khonshu.",
+layla:"The Scarlet Scarab, avatar of the goddess Taweret.",
+jack:"Free after the Bloodstone hunt, with his friend Ted (Man-Thing).",
+elsa:"Head of the Bloodstone family and keeper of the Bloodstone.",
+matt:"Told the world he is Daredevil and is now in prison. Fisk had to leave New York.",
+jess:"Fought beside Matt in Born Again season 2 and is back with Luke Cage.",
+luke:"Back with Jessica in the Born Again season 2 finale.",
+danny:"Last seen in 2018, travelling overseas to learn more about the Iron Fist.",
+frank:"After his special One Last Kill, he helped save Peter in Brand New Day.",
+echo:"Home with her Choctaw family, using powers passed down from her ancestors.",
+jen:"Still a lawyer and She-Hulk; she met Bruce's son Skaar at a family dinner.",
+kate:"Recruited by Kamala at the end of The Marvels. Confirmed for Doomsday.",
+cassie:"Home with Scott after Quantumania, now a hero of her own.",
+kamala:"Putting together a team of young heroes, starting with Kate Bishop.",
+america:"Training as a sorcerer at Kamar-Taj.",
+billy:"Reunited with Tommy and helped bring Vision back in VisionQuest.",
+tommy:"Accepted that he is Tommy Maximoff, unlocked his full speed and helped bring Vision back.",
+joaquin:"The Falcon, flying with Sam in Brave New World.",
+monica:"Stuck in another universe, where she met that world's version of her mother.",
+riri:"Back in Chicago after Ironheart, where she made a risky deal with Mephisto.",
+yelena:"Leads the New Avengers at the end of Thunderbolts*.",
+alexei:"Part of the New Avengers with Yelena.",
+walker:"Part of the New Avengers.",
+ghost:"Part of the New Avengers.",
+sentry:"Bob, saved from his dark side the Void by the team, now with the New Avengers.",
+valk:"King of New Asgard. In The Marvels she gave homeless Skrulls a place to live.",
+sersi:"Taken into space by the Celestial Arishem, who will judge whether Earth deserves to live.",
+thena:"On the Domo in space with Makkari and Druig, where they met Eros.",
+kingo:"Taken into space by Arishem with Sersi and Phastos.",
+makkari:"On the Domo in space with Thena and Druig.",
+phastos:"Taken into space by Arishem with Sersi and Kingo.",
+druig:"On the Domo in space with Thena and Makkari.",
+deadpool:"Back in his own universe with his friends and Logan.",
+wolverine:"Living in Deadpool's universe after the two saved it.",
+reed:"On Earth-828 after beating Galactus. Doctor Doom has shown interest in his son Franklin. Confirmed for Doomsday.",
+sue:"Raising Franklin on Earth-828 after beating Galactus. Confirmed for Doomsday.",
+johnny:"On Earth-828 after the Galactus fight. Confirmed for Doomsday.",
+ben:"On Earth-828 after the Galactus fight. Confirmed for Doomsday.",
+simon:"Living his dream as the star of the new Wonder Man movie, after breaking Trevor Slattery out of a Damage Control prison.",
+mbaku:"Leader of the Jabari. At the end of Wakanda Forever he says he will challenge for Wakanda's throne. Confirmed for Doomsday.",
+namor:"King of Talokan. He made peace with Shuri after their duel, but promised that one day Talokan will rise against the surface world. Confirmed for Doomsday.",
+jean:"Lost her sister, then used her powers to keep Peter alive. Where she goes next is open.",
+laura:"Fought in the Void with Deadpool and Wolverine; where she ended up after that was left open.",
+gambit:"Fought in the Void with Deadpool and Wolverine; his fate after the battle was left open. Confirmed for Doomsday.",
+xavier:"The Professor X seen so far (from another universe) was killed by Wanda. Doomsday brings in the one from the Fox X-Men movies.",
+beast:"In another universe with Monica Rambeau after The Marvels. Confirmed for Doomsday.",
+magneto:"Hasn't appeared in the MCU yet. Joins in Doomsday.",
+cyclops:"Hasn't appeared in the MCU yet. Leads the X-Men in Doomsday.",
+nightcrawler:"Hasn't appeared in the MCU yet. Joins in Doomsday.",
+mystique:"Hasn't appeared in the MCU yet. Joins in Doomsday.",
+tobey:"Back in his own universe after No Way Home, with a little more peace about his past.",
+andrew:"Back in his own universe after No Way Home, after finally saving someone he couldn't before.",
+pietro:"Dead. He died in Sokovia shielding Clint and a child from Ultron's gunfire.",
+hill:"Dead. She was killed by the Skrull Gravik at the start of Secret Invasion.",
+coulson:"Dead. Loki killed him in The Avengers. (The ABC show brought him back, but that show isn't counted here.)",
+mobius:"Left the TVA and went to his own timeline to look at the life he could have had. Confirmed for Doomsday.",
+warlock:"Joined Rocket's new Guardians at the end of Vol. 3.",
+kraglin:"On Rocket's new Guardians team, now using Yondu's arrow.",
+cosmo:"On Rocket's new Guardians team.",
+ikaris:"Dead. He flew into the sun out of guilt.",
+sprite:"Turned human by Sersi, then taken into space by Arishem with Sersi, Kingo and Phastos.",
+ajak:"Dead. Ikaris led the Deviants to her.",
+gilgamesh:"Dead. Killed by the Deviant Kro.",
+surfer:"Turned against Galactus in the final battle to help save Earth-828.",
+misty:"Back with the NYPD in Harlem after Luke Cage season 2.",
+colleen:"Holds the Iron Fist power and protects New York's Chinatown.",
+trish:"In prison on the Raft after Jessica stopped her as Hellcat.",
+angela:"Stood with Matt and Jessica in the Born Again season 2 finale.",
+love:"Travelling the universe with Thor, her adopted dad. Reportedly in Doomsday, but only Chris Hemsworth has said so, not Marvel.",
+skaar:"On Earth with Bruce, meeting his family.",
+clea:"Took Strange into the Dark Dimension to stop a multiverse disaster.",
+blade:"Fought in the Void with Deadpool and Wolverine; his fate after the battle was left open.",
+elektradd:"Buried with Matt when Midland Circle collapsed at the end of The Defenders. Matt survived; her fate is unknown.",
+elektra:"Fought in the Void with Deadpool and Wolverine; her fate after the battle was left open.",
+franklin:"A baby on Earth-828. Doctor Doom came to see him in the after-credits scene."
+};
+
+/* Avengers: Doomsday status. c = confirmed, t = teased or glimpsed but not on the official list */
+const DD={mobius:"c",love:"t",thor:"c",sam:"c",bucky:"c",loki:"c",scott:"c",cassie:"c",shang:"c",reed:"c",sue:"c",johnny:"c",ben:"c",yelena:"c",alexei:"c",walker:"c",sentry:"c",joaquin:"c",ghost:"c",shuri:"c",steve:"c",kate:"c",wanda:"t",bruce:"t",xavier:"c",magneto:"c",cyclops:"c",beast:"c",nightcrawler:"c",mystique:"c",gambit:"c",namor:"c",mbaku:"c"};
+const DDG=[
+["Sam's Avengers","sam joaquin scott thor shang","A team never seen together before."],
+["New Avengers","yelena bucky alexei ghost walker sentry","The Thunderbolts under a new name."],
+["Fantastic Four","reed sue johnny ben","Coming over from their own universe."],
+["X-Men","cyclops xavier magneto beast nightcrawler mystique gambit","Cyclops leads the team. Most come from the old Fox X-Men movies."],
+["Wakanda and Talokan","shuri mbaku namor","Former enemies from Wakanda Forever."],
+["Also confirmed","steve loki mobius cassie kate","Steve was shown in the trailer; Kate Bishop was confirmed in November 2026."],
+["Teased, not confirmed","wanda bruce love","Wanda is hinted at in VisionQuest's after-credits scene, Bruce shows up in promo footage, and Love was mentioned by Chris Hemsworth. None is on Marvel's official cast list."]
+];
+const DDX="Not in this tracker: Doctor Doom (the villain), Namora and Peggy Carter. Jean Grey, Wolverine and X-23 are not confirmed.";
+
+/* never-met ideas */
+const IDEAS=[
+["kingo","simon","Two actors on the same set","Kingo is shooting his next movie in Hollywood and Simon is cast as his co-star. Both keep hiding their powers from the crew, and both think the other one is just a great stunt performer."],
+["deadpool","peter","Too much talking for one rooftop","Wade breaks into Queens looking for 'the other red guy'. Nobody remembers Peter, but somehow Deadpool does, and he won't stop saying so."],
+["loki","deadpool","TVA paperwork","Both have been arrested by the TVA. Loki now holds time together; Deadpool wants to file a complaint about his timeline."],
+["wolverine","jean","A Logan she's never met","A Logan from another universe walks into Jean's life. He knows a Jean Grey very well. She has no idea who he is."],
+["frank","bucky","Two soldiers with a past","Bucky is cleaning up his Winter Soldier past; Frank has a list. They're hunting the same target and don't trust each other."],
+["kamala","riri","Science fair rivals","Kamala's fan videos call Riri the next Iron Man. They end up on the same Young Avengers group chat, arguing about everything."],
+["strange","moon","A tour of the afterlife","Strange needs a guide through the Egyptian Duat. Marc and Steven can't agree on which way to go."],
+["wong","agatha","Sorcery book club","Agatha's ghost wants a book from Kamar-Taj's library. Wong has very strict rules about overdue books."],
+["sentry","carol","Who is the strongest?","The Sentry's dark side breaks loose in space, and the only one fast enough to get there is Captain Marvel."],
+["jess","valk","The worst drinking contest","Two heroes who don't like being called heroes, one bar in New Asgard, and a bet nobody wins."],
+["groot","jack","Gentle monsters","Jack's werewolf side and Groot both scare people who don't know them. A night in the woods proves they're the friendliest ones there."],
+["mantis","jean","Two minds, one room","Mantis can feel what people feel; Jean can hear what they think. Put them in a room with someone lying and see who catches it first."],
+["echo","shang","Fighting styles","Both learned to fight from their families. A sparring session turns into a lesson in where they came from."],
+["kamala","xavier","A school for kids like her","Kamala just learned she is a mutant. Professor X runs a school for exactly that, and she has a lot of questions."],
+["ben","bruce","Big guys meet","When the Fantastic Four finally cross into the main universe, the first thing Ben wants to know is how strong the Hulk really is."]
+];
+
+const HS=RAW.map(r=>({id:r[0],name:r[1],real:r[2],team:r[3],pw:r[4],first:r[5],fy:r[6],last:r[7],ly:r[8],flags:r[9],note:r[10]}));
+const by={};HS.forEach(h=>by[h.id]=h);
+const full=h=>h.name===h.real?h.name:`${h.name} (${h.real})`;
+const adj={};HS.forEach(h=>adj[h.id]=new Map());
+const edges=[];
+const pairs=ps=>{if(ps[0]!=="*")return ps.split(" ");const ids=ps.slice(1).split(" "),o=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)o.push(ids[i]+"-"+ids[j]);return o};
+for(const[t,y,n,ps] of MEET)for(const p of pairs(ps)){const[a,b]=p.split("-");if(!by[a]||!by[b]){console.warn("bad id",p);continue}let e=adj[a].get(b);if(!e){e={a,b,m:[]};adj[a].set(b,e);adj[b].set(a,e);edges.push(e)}if(!e.m.some(x=>x.t===t&&x.n===n))e.m.push({t,y,n,f:t.includes("(Fox film)")})}
+edges.forEach(e=>{e.m.sort((p,q)=>p.y-q.y);e.fox=e.m.every(x=>x.f)});
+
+const PIC={};const picUrl=id=>PIC[id]||"";
+const emb=(h,cls="emb")=>{const t=T[h.team],u=picUrl(h.id);return u?`<span class="${cls} pic" style="background:${t[1]} center/cover no-repeat url(&quot;${esc(u)}&quot;)" role="img" aria-label="${esc(h.name)}"></span>`:`<span class="${cls}" style="background:${t[1]};color:${t[2]}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${h.pw}"/></svg></span>`};
+
+/* layout, computed once in unit space */
+const N=HS.length,idx={};HS.forEach((h,i)=>idx[h.id]=i);
+const P=HS.map((h,i)=>{const a=i*2.399963,r=Math.sqrt((i+.5)/N);return{x:r*Math.cos(a),y:r*Math.sin(a)}});
+const EL=edges.map(e=>[idx[e.a],idx[e.b]]);
+for(let it=0;it<600;it++){
+  const cool=.05*(1-it/600)+.002,dx=new Float64Array(N),dy=new Float64Array(N);
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const x=P[i].x-P[j].x,y=P[i].y-P[j].y,d2=x*x+y*y+1e-4,f=.003/d2;dx[i]+=x*f;dy[i]+=y*f;dx[j]-=x*f;dy[j]-=y*f}
+  for(const[i,j] of EL){const x=P[j].x-P[i].x,y=P[j].y-P[i].y,d=Math.sqrt(x*x+y*y)+1e-6,f=(d-.2)*.04/d;dx[i]+=x*f;dy[i]+=y*f;dx[j]-=x*f;dy[j]-=y*f}
+  for(let i=0;i<N;i++){dx[i]-=P[i].x*.03;dy[i]-=P[i].y*.03;const m=Math.hypot(dx[i],dy[i]),s=m>cool?cool/m:1;P[i].x+=dx[i]*s;P[i].y+=dy[i]*s}
+}
+{const xs=P.map(p=>p.x),ys=P.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);HS.forEach((h,i)=>{h.ux=(P[i].x-x0)/(x1-x0);h.uy=(P[i].y-y0)/(y1-y0)})}
+for(let it=0;it<300;it++){let moved=false;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=HS[i],b=HS[j];let x=(a.ux-b.ux)*720,y=(a.uy-b.uy)*540,d=Math.hypot(x,y);if(d<38){if(d<.01){x=1;y=0;d=1}const k=(38-d)/2/d;a.ux+=x*k/720;a.uy+=y*k/540;b.ux-=x*k/720;b.uy-=y*k/540;moved=true}}for(const h of HS){h.ux=Math.min(1,Math.max(0,h.ux));h.uy=Math.min(1,Math.max(0,h.uy))}if(!moved)break}
+
+/* graph helpers */
+function dist(a){const d={[a]:0},prev={[a]:null},q=[a];while(q.length){const c=q.shift();for(const n of adj[c].keys())if(!(n in d)){d[n]=d[c]+1;prev[n]=c;q.push(n)}}return{d,prev}}
+function path(a,b){const{prev}=dist(a);if(!(b in prev))return null;const p=[];for(let c=b;c;c=prev[c])p.unshift(c);return p}
+function common(a,b){const A=by[a],B=by[b],out=[];if(A.pw===B.pw)out.push(PW[A.pw][1]);if(A.team===B.team)out.push(`Both on ${T[A.team][0]}`);for(const f of "SCIRB")if(A.flags.includes(f)&&B.flags.includes(f))out.push(F[f][2]);return out}
+
+/* state */
+let openRow=null,sel=null,hover=null,mode="met",tab="met",D={};
+const st={q:"",team:"",pw:"",dd:false,flags:new Set()};let hideDead=false;const vis=h=>!(hideDead&&h.flags.includes("D")&&h.id!==sel);
+const pass=h=>(!st.dd||!!DD[h.id])&&(!st.team||h.team===st.team)&&(!st.pw||h.pw===st.pw)&&[...st.flags].every(f=>h.flags.includes(f))&&(!st.q||(h.name+" "+h.real).toLowerCase().includes(st.q));
+
+/* map: pan, zoom, drag */
+const svg=document.getElementById("map"),fig=document.getElementById("fig");
+const view={k:1,tx:0,ty:0};let G={W:0,H:0,r:12,pad:20,padB:40};
+HS.forEach(h=>{h.ox=h.ux;h.oy=h.uy});
+const X=h=>G.pad+h.ux*(G.W-2*G.pad),Y=h=>G.pad+h.uy*(G.H-G.pad-G.padB);
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const r=Math.max(8,Math.min(16,W/48));G={W,H,r,pad:r+10,padB:r+28};
+  const k=view.k,nb=sel?adj[sel]:new Map(),never=mode==="never",doom=mode==="doom";let s="";
+  for(const e of edges){const A=by[e.a],B=by[e.b];if(!vis(A)||!vis(B))continue;const on=doom?(DD[e.a]&&DD[e.b]):!never&&(e.a===sel||e.b===sel);s+=`<line x1="${X(A).toFixed(1)}" y1="${Y(A).toFixed(1)}" x2="${X(B).toFixed(1)}" y2="${Y(B).toFixed(1)}" stroke="${on?"var(--red)":"var(--edge)"}" stroke-width="${on?2.4:1}" ${e.fox?'stroke-dasharray="5 4"':""} vector-effect="non-scaling-stroke" opacity="${on?(doom?.8:1):(never||doom)?.25:.6}"/>`}
+  const lit=h=>doom?!!DD[h.id]:!sel||h.id===sel||(never?!nb.has(h.id):nb.has(h.id));
+  const order=HS.filter(vis).sort((a,b)=>(a.id===sel)-(b.id===sel)||lit(a)-lit(b));
+  const labels=[];
+  for(const h of order){
+    const t=T[h.team],isS=h.id===sel,L=lit(h),op=!pass(h)?.12:L?1:.35,rr=isS?r+5:r,x=X(h),y=Y(h);
+    s+=`<g class="node" data-id="${h.id}" tabindex="0" role="button" aria-label="${esc(full(h))}" opacity="${op}"><title>${esc(full(h))}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${t[1]}" stroke="var(--ink)" vector-effect="non-scaling-stroke" stroke-width="${isS?3.5:L?2:1}" ${((sel&&never&&L&&!isS)||(doom&&DD[h.id]==="t"))?'stroke-dasharray="3 2.5"':""}/>`;
+    const u=picUrl(h.id);
+    if(u){s+=`<clipPath id="cp-${h.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr-.5).toFixed(1)}"/></clipPath><image href="${esc(u)}" x="${(x-rr).toFixed(1)}" y="${(y-rr).toFixed(1)}" width="${(2*rr).toFixed(1)}" height="${(2*rr).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${h.id})" style="pointer-events:none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="var(--ink)" vector-effect="non-scaling-stroke" stroke-width="${isS?3.5:L?2:1}" style="pointer-events:none"/>`}
+    else if(r*k>=11){const g=rr*1.15;s+=`<use href="#p-${h.pw}" x="${(x-g/2).toFixed(1)}" y="${(y-g/2).toFixed(1)}" width="${g.toFixed(1)}" height="${g.toFixed(1)}" style="color:${t[2]};fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none"/>`}
+    s+=`</g>`;
+    const big=isS||h.id===hover;
+    if(big||(pass(h)&&(k>=1.7||(doom&&L)||(sel&&!never&&!doom&&L&&W>=600&&nb.size<=24))))labels.push([h,x,y,rr,big]);
+  }
+  for(const[h,x,y,rr,big] of labels)s+=`<text x="${x.toFixed(1)}" y="${(y+rr+14/k).toFixed(1)}" text-anchor="middle" font-size="${((big?15:13)/k).toFixed(2)}" font-weight="${big?800:600}" fill="var(--ink)" style="stroke-width:${(4/k).toFixed(2)}px;pointer-events:none">${esc(h.name)}</text>`;
+  svg.innerHTML=`<g transform="translate(${view.tx.toFixed(1)} ${view.ty.toFixed(1)}) scale(${k.toFixed(3)})">${s}</g>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+const pt=e=>{const b=svg.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+function zoomAt(f,sx,sy){const k2=Math.min(6,Math.max(.6,view.k*f)),f2=k2/view.k;view.tx=sx-(sx-view.tx)*f2;view.ty=sy-(sy-view.ty)*f2;view.k=k2;draw()}
+function centerOn(id){const h=by[id];if(!h||view.k<1.15||!G.W)return;view.tx=G.W/2-X(h)*view.k;view.ty=G.H/2-Y(h)*view.k;draw()}
+const ptrs=new Map();let drag=null,pinch=null;
+svg.addEventListener("pointerdown",e=>{
+  const[x,y]=pt(e);ptrs.set(e.pointerId,{x,y});try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  if(ptrs.size===1){const g=e.target.closest(".node");drag={id:g?g.dataset.id:null,sx:x,sy:y,lx:x,ly:y,moved:false}}else{drag=null;pinch=null}
+});
+svg.addEventListener("pointermove",e=>{
+  const[x,y]=pt(e);
+  if(!ptrs.has(e.pointerId)){const g=e.target.closest(".node"),id=g?g.dataset.id:null,h2=id===sel?null:id;if(h2!==hover){hover=h2;draw()}return}
+  ptrs.set(e.pointerId,{x,y});
+  if(ptrs.size===2){const[p,q]=[...ptrs.values()],d=Math.hypot(p.x-q.x,p.y-q.y),mx=(p.x+q.x)/2,my=(p.y+q.y)/2;if(pinch){view.tx+=mx-pinch.mx;view.ty+=my-pinch.my;zoomAt(d/pinch.d,mx,my)}pinch={d,mx,my};return}
+  if(!drag)return;
+  if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)>5){drag.moved=true;svg.classList.add("grab")}
+  if(drag.moved){
+    if(drag.id){const h=by[drag.id],wx=(x-view.tx)/view.k,wy=(y-view.ty)/view.k;h.ux=Math.min(1,Math.max(0,(wx-G.pad)/(G.W-2*G.pad)));h.uy=Math.min(1,Math.max(0,(wy-G.pad)/(G.H-G.pad-G.padB)))}
+    else{view.tx+=x-drag.lx;view.ty+=y-drag.ly}
+    draw();
+  }
+  drag.lx=x;drag.ly=y;
+});
+const up=e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(drag&&!drag.moved&&drag.id&&e.type==="pointerup"){if(drag.id===sel)deselect();else select(drag.id)}
+  if(ptrs.size<2)pinch=null;if(!ptrs.size){drag=null;svg.classList.remove("grab")}
+};
+svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+svg.addEventListener("pointerleave",()=>{if(hover&&!ptrs.size){hover=null;draw()}});
+svg.addEventListener("wheel",e=>{e.preventDefault();const[x,y]=pt(e);zoomAt(Math.exp(-e.deltaY*.0015),x,y)},{passive:false});
+svg.addEventListener("dblclick",e=>{if(e.target.closest(".node"))return;const[x,y]=pt(e);zoomAt(1.8,x,y)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const id=g.dataset.id;if(id===sel)deselect();else select(id);const n=svg.querySelector(`[data-id="${id}"]`);if(n)n.focus()}});
+document.getElementById("zIn").addEventListener("click",()=>zoomAt(1.4,G.W/2,G.H/2));
+document.getElementById("zOut").addEventListener("click",()=>zoomAt(1/1.4,G.W/2,G.H/2));
+document.getElementById("zReset").addEventListener("click",()=>{view.k=1;view.tx=0;view.ty=0;HS.forEach(h=>{h.ux=h.ox;h.uy=h.oy});draw()});
+const mapP=document.getElementById("mapP"),zFull=document.getElementById("zFull");
+function setFull(on){mapP.classList.toggle("full",on);document.body.classList.toggle("lock",on);zFull.textContent=on?"Close":"Expand"}
+zFull.addEventListener("click",()=>setFull(!mapP.classList.contains("full")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mapP.classList.contains("full"))setFull(false)});
+function setMode(m){mode=m;if(m!=="doom")tab=m;for(const[b,v] of [["mMet","met"],["mNever","never"],["mDoom","doom"]])document.getElementById(b).setAttribute("aria-pressed",m===v);hint();panel();draw()}
+document.getElementById("mMet").addEventListener("click",()=>setMode("met"));
+document.getElementById("mNever").addEventListener("click",()=>setMode("never"));
+document.getElementById("mDoom").addEventListener("click",()=>setMode("doom"));
+document.getElementById("deadN").textContent=HS.filter(h=>h.flags.includes("D")).length;
+document.getElementById("deadT").addEventListener("click",e=>{hideDead=!hideDead;e.currentTarget.setAttribute("aria-checked",hideDead);panel();draw()});
+function hint(){if(!sel&&mode!=="doom"){document.getElementById("hint").textContent="Click a hero to see who they have met (click them again to clear). Drag to move around, scroll or pinch to zoom, drag a hero to move it.";return}const h=by[sel]||{},n=sel?adj[sel].size:0;document.getElementById("hint").textContent=mode==="doom"?`Lit up: heroes confirmed for Avengers: Doomsday (dashed ring = teased only). Red lines show who already knows each other.`:mode==="met"?`Lit up: the ${n} hero${n===1?"":"es"} ${h.name} has really interacted with. Click a hero to switch. Drag to move around, scroll or pinch to zoom, drag a hero to move it.`:`Lit up with dashed rings: the ${N-1-n} heroes ${h.name} has never interacted with. Zoom in to see every name.`}
+
+document.getElementById("legend").innerHTML=Object.entries(T).map(([k,t])=>`<button data-team="${k}" aria-pressed="false"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("");
+document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.team=st.team===b.dataset.team?"":b.dataset.team;document.getElementById("team").value=st.team;refresh()});
+
+/* hero file */
+function panel(){
+  if(!sel){const top=[...HS].filter(vis).sort((a,b)=>adj[b.id].size-adj[a.id].size).slice(0,10);
+    document.getElementById("hero").innerHTML=`<h2>Pick a hero</h2><p class="note" style="margin-top:8px">Click anyone on the map, or start with the most connected heroes:</p><div class="list" style="max-height:none;margin-top:0">${top.map(o=>`<button class="row" data-id="${o.id}">${emb(o)}<span><b>${esc(full(o))}</b><small>Has met ${adj[o.id].size} heroes</small></span></button>`).join("")}</div>`;return}
+  const h=by[sel],t=T[h.team];
+  const met=[...adj[sel].entries()].map(([id,e])=>({h:by[id],e})).sort((a,b)=>a.e.m[0].y-b.e.m[0].y||a.h.name.localeCompare(b.h.name));
+  const never=HS.filter(o=>o.id!==sel&&!adj[sel].has(o.id)&&vis(o)).map(o=>({h:o,d:D[o.id]??99,c:common(sel,o.id)})).sort((a,b)=>a.d-b.d||b.c.length-a.c.length||a.h.name.localeCompare(b.h.name));
+  const body=tab==="met"
+    ?(met.length?met.map(({h:o,e})=>{const op=openRow===o.id,ttl=x=>x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")";
+      return`<div class="mrow${op?" open":""}"><button class="row" data-open="${o.id}" aria-expanded="${op}">${emb(o)}<span><b>${esc(full(o))}</b>${esc(e.m[0].n)}<small>${esc([...new Set(e.m.map(ttl))].join(", "))}</small></span><span class="chev" aria-hidden="true">${op?"−":"+"}</span></button>${op?`<div class="mdet"><ol>${e.m.map(x=>`<li><b>${esc(ttl(x))}</b>${esc(x.n)}.</li>`).join("")}</ol><button class="pbtn" data-go="${o.id}">Open ${esc(o.name)}'s file</button></div>`:""}</div>`}).join(""):`<p>Hasn't really interacted with another hero on screen yet.</p>`)
+    :never.map(({h:o,d,c})=>`<button class="row" data-pair="${o.id}">${emb(o)}<span><b>${esc(full(o))}</b><small>${d===99?"Not linked to them at all yet":`${d-1} hero${d-1===1?"":"es"} in between`}</small>${c.length?`<span class="tags">${c.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</span>`:""}</span></button>`).join("");
+  document.getElementById("hero").innerHTML=`
+  <div class="who">${emb(h)}<div><h2>${esc(h.name)}</h2><p>${esc(h.real===h.name?t[0]:h.real+", "+t[0])}</p></div></div>
+  <div class="picbar">${picOK?`<label class="pbtn">${PIC[h.id]?"Change picture":"Add picture"}<input type="file" accept="image/*" id="picIn" hidden></label>${PIC[h.id]?`<button class="pbtn" id="picAdj">Move or zoom</button><button class="pbtn" id="picDel">Remove picture</button>`:""}<button class="pbtn ghost" id="desel">Clear selection</button>`:`<button class="pbtn ghost" id="desel">Clear selection</button>`}<span class="picmsg" id="picMsg">${esc(picNote)}</span></div>
+  <dl class="facts"><dt>Power type</dt><dd>${PW[h.pw][0]}</dd><dt>First seen</dt><dd>${esc(h.first)} (${h.fy})</dd><dt>Latest</dt><dd>${esc(h.last)} (${h.ly})</dd></dl>
+  ${h.flags?`<ul class="flags">${[...h.flags].map(f=>`<li>${ico(f)}${F[f][0]}</li>`).join("")}</ul>`:""}
+  ${DD[h.id]?`<span class="ddtag ${DD[h.id]}">${DD[h.id]==="c"?"Confirmed for Avengers: Doomsday":"Teased for Avengers: Doomsday"}</span>`:""}
+  <p class="note">${esc(h.note)}</p>
+  <div class="now"><b>Where they are now</b>${esc(NOW[h.id]||"")}</div>
+  <div class="tabs" role="group" aria-label="Lists"><button data-tab="met" aria-pressed="${tab==="met"}">Has met (${met.length})</button><button data-tab="never" aria-pressed="${tab==="never"}">Never met (${never.length})</button></div>
+  <div class="list">${body}</div>`;
+}
+document.getElementById("hero").addEventListener("change",e=>{if(e.target.id==="picIn"&&e.target.files[0]){openCrop(sel,e.target.files[0]);e.target.value=""}});
+document.getElementById("hero").addEventListener("click",e=>{
+  if(e.target.closest("#desel")){deselect();return}
+  const go=e.target.closest("[data-go]");if(go){select(go.dataset.go,1);return}
+  if(e.target.closest("#picDel")){delPic(sel);return}
+  if(e.target.closest("#picAdj")){openCrop(sel,null);return}
+  const tb=e.target.closest("[data-tab]");if(tb){tab=tb.dataset.tab;panel();return}
+  const r=e.target.closest(".row");if(!r)return;
+  if(r.dataset.open){openRow=openRow===r.dataset.open?null:r.dataset.open;const y=document.querySelector("#hero .list").scrollTop;panel();document.querySelector("#hero .list").scrollTop=y;return}
+  if(r.dataset.id)select(r.dataset.id,1);else{pa.value=sel;pb.value=r.dataset.pair;check();document.querySelector(".check").scrollIntoView({block:"nearest",behavior:"smooth"})}
+});
+
+/* have they met */
+const pa=document.getElementById("pa"),pb=document.getElementById("pb");
+const opts=[...HS].sort((a,b)=>a.name.localeCompare(b.name)||a.real.localeCompare(b.real)).map(h=>`<option value="${h.id}">${esc(full(h))}</option>`).join("");
+pa.innerHTML=opts;pb.innerHTML=opts;
+function check(){
+  const a=pa.value,b=pb.value,out=document.getElementById("ans");
+  if(a===b){out.innerHTML=`<strong>Same hero</strong>Pick two different heroes.`;return}
+  const e=adj[a].get(b),c=common(a,b);
+  if(e){out.innerHTML=`<strong class="yes">Yes, they have met</strong>${e.m.map(x=>`<p><b>${esc(x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")")}.</b> ${esc(x.n)}.</p>`).join("")}`;return}
+  const p=path(a,b);
+  out.innerHTML=`<strong>Never met</strong>${c.length?`<p>Common ground:</p><div class="tags">${c.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:`<p>Not much in common, which could make it more fun.</p>`}<p>${p?`Closest link: ${p.map(id=>esc(by[id].name)).join(" → ")}.`:`They aren't linked at all yet, not even through other heroes.`}</p>`;
+}
+pa.addEventListener("change",check);pb.addEventListener("change",check);
+document.getElementById("rand").addEventListener("click",()=>{
+  for(let k=0;k<500;k++){const a=HS[Math.floor(Math.random()*N)],b=HS[Math.floor(Math.random()*N)];if(a.id===b.id||(hideDead&&(a.flags.includes("D")||b.flags.includes("D")))||adj[a.id].has(b.id)||a.team===b.team)continue;if(common(a.id,b.id).length>=2||k>300){pa.value=a.id;pb.value=b.id;check();return}}
+});
+
+/* dream meetups */
+function renderIdeas(){document.getElementById("ideas").innerHTML=IDEAS.filter(([a,b])=>by[a]&&by[b]&&!adj[a].has(b)).map(([a,b,ti,tx])=>`<button class="idea" data-a="${a}" data-b="${b}"><span class="pair">${emb(by[a])}${emb(by[b])}<span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b></span></span><h3>${esc(ti)}</h3><p>${esc(tx)}</p></button>`).join("");}renderIdeas();
+document.getElementById("ideas").addEventListener("click",e=>{const c=e.target.closest(".idea");if(!c)return;select(c.dataset.a);setMode("never");pa.value=c.dataset.a;pb.value=c.dataset.b;check();document.querySelector(".check").scrollIntoView({block:"center",behavior:"smooth"})});
+
+/* pictures: saved with the page (assets + db), or in this browser as a fallback.
+   Each picture keeps the original plus a square crop the person positions. */
+let picOK=false,picNote="",dbH=null,asH=null;const PICID={},PICORIG={},ORIGID={};
+function rerenderAll(){panel();draw();roster();renderDoom&&renderDoom();renderIdeas()}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("read"));i.src=src})}
+function toBlob(c){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("convert")),"image/jpeg",.86))}
+function toData(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+async function shrinkImg(img,max){const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return toBlob(c)}
+function setMsg(t){picNote=t;const m=document.getElementById("picMsg");if(m)m.textContent=t}
+function saveLocal(){try{localStorage.setItem("mcuPics",JSON.stringify({pic:PIC,orig:PICORIG}))}catch(e){setMsg("This browser is out of space for pictures.")}}
+
+/* crop editor */
+const CV=240;let ed=null;
+const cropEl=document.getElementById("crop"),cImg=document.getElementById("cropImg"),cZoom=document.getElementById("cropZoom"),cBox=document.getElementById("cropBox");
+function cLay(){const s=ed.s0*ed.z,w=ed.img.width*s,h=ed.img.height*s;ed.px=Math.min(0,Math.max(CV-w,ed.px));ed.py=Math.min(0,Math.max(CV-h,ed.py));cImg.style.width=w+"px";cImg.style.height=h+"px";cImg.style.transform=`translate(${ed.px}px,${ed.py}px)`}
+async function openCrop(id,file){
+  if(!id)return;
+  try{
+    let img,origBlob=null;
+    if(file){const raw=await loadImg(URL.createObjectURL(file));origBlob=await shrinkImg(raw,1000);img=await loadImg(URL.createObjectURL(origBlob))}
+    else img=await loadImg(PICORIG[id]||PIC[id]);
+    const s0=CV/Math.min(img.width,img.height);
+    ed={id,img,origBlob,s0,z:1,px:(CV-img.width*s0)/2,py:(CV-img.height*s0)/2};
+    cImg.src=img.src;cZoom.value=1;document.getElementById("cropTitle").textContent=`Position ${by[id].name}'s picture`;
+    cropEl.hidden=false;document.body.classList.add("lock");cLay();cZoom.focus();
+  }catch(e){setMsg("Couldn't open that picture. Try another image.")}
+}
+function closeCrop(){cropEl.hidden=true;ed=null;if(!document.getElementById("mapP").classList.contains("full"))document.body.classList.remove("lock")}
+cZoom.addEventListener("input",()=>{if(!ed)return;const cx=(CV/2-ed.px)/(ed.s0*ed.z),cy=(CV/2-ed.py)/(ed.s0*ed.z);ed.z=+cZoom.value;ed.px=CV/2-cx*ed.s0*ed.z;ed.py=CV/2-cy*ed.s0*ed.z;cLay()});
+{let d=null;
+cBox.addEventListener("pointerdown",e=>{if(!ed)return;d={x:e.clientX,y:e.clientY};try{cBox.setPointerCapture(e.pointerId)}catch(_){}});
+cBox.addEventListener("pointermove",e=>{if(!d||!ed)return;ed.px+=e.clientX-d.x;ed.py+=e.clientY-d.y;d={x:e.clientX,y:e.clientY};cLay()});
+const end=()=>{d=null};cBox.addEventListener("pointerup",end);cBox.addEventListener("pointercancel",end);
+cBox.addEventListener("wheel",e=>{if(!ed)return;e.preventDefault();cZoom.value=Math.min(4,Math.max(1,+cZoom.value*Math.exp(-e.deltaY*.0015)));cZoom.dispatchEvent(new Event("input"))},{passive:false});
+cBox.addEventListener("keydown",e=>{if(!ed)return;const m={ArrowLeft:[8,0],ArrowRight:[-8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(m){e.preventDefault();ed.px+=m[0];ed.py+=m[1];cLay()}});}
+document.getElementById("cropCancel").addEventListener("click",closeCrop);
+cropEl.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();closeCrop()}});
+document.getElementById("cropSave").addEventListener("click",async()=>{
+  if(!ed)return;const{id,img,origBlob}=ed,k=400/CV,c=document.createElement("canvas");c.width=c.height=400;
+  c.getContext("2d").drawImage(img,ed.px*k,ed.py*k,img.width*ed.s0*ed.z*k,img.height*ed.s0*ed.z*k);
+  closeCrop();setMsg("Saving...");
+  try{
+    const crop=await toBlob(c);
+    if(asH&&dbH){
+      const r=await asH.upload(crop);let origId=ORIGID[id]||null;
+      if(origBlob){const o=await asH.upload(origBlob);if(origId)asH.delete(origId).catch(()=>{});origId=o.id}
+      const oldCrop=PICID[id];await dbH.doc("pics/"+id).set(origId?{asset:r.id,orig:origId}:{asset:r.id});if(oldCrop&&oldCrop!==origId)asH.delete(oldCrop).catch(()=>{});setMsg("Saved");
+    }else{
+      PIC[id]=await toData(await shrinkImg(await loadImg(URL.createObjectURL(crop)),240));
+      if(origBlob)PICORIG[id]=await toData(await shrinkImg(await loadImg(URL.createObjectURL(origBlob)),480));
+      saveLocal();setMsg("Saved in this browser only");rerenderAll();
+    }
+  }catch(e){setMsg("Couldn't save that picture. Try a smaller image.")}
+});
+async function delPic(id){
+  try{if(dbH&&PICID[id]){const a=PICID[id],o=ORIGID[id];await dbH.doc("pics/"+id).delete();if(asH){asH.delete(a).catch(()=>{});if(o)asH.delete(o).catch(()=>{})}}else{delete PIC[id];delete PICORIG[id];saveLocal();rerenderAll()}setMsg("Removed")}catch(e){setMsg("Couldn't remove it right now.")}
+}
+try{const saved=JSON.parse(localStorage.getItem("mcuPics")||"{}"),pc=saved.pic||saved,og=saved.orig||{};for(const k in pc)if(by[k]&&typeof pc[k]==="string"&&pc[k].startsWith("data:image/"))PIC[k]=pc[k];for(const k in og)if(by[k]&&typeof og[k]==="string"&&og[k].startsWith("data:image/"))PICORIG[k]=og[k]}catch(e){}
+picOK=true;picNote="";
+{let pend=null;const bump=()=>{clearTimeout(pend);pend=setTimeout(rerenderAll,150)};
+const tryPic=(id,exts)=>{if(!exts.length||PIC[id])return;const u="pics/"+id+"."+exts[0],im=new Image();im.onload=()=>{if(!PIC[id]){PIC[id]=u;bump()}};im.onerror=()=>tryPic(id,exts.slice(1));im.src=u};
+fetch("pics/pics.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{for(const k in j){const f=j[k];if(by[k]&&!PIC[k]&&typeof f==="string"&&/^[\w.-]+\.(jpe?g|png|webp)$/i.test(f)){PIC[k]="pics/"+f}}bump();for(const h of HS)if(!PIC[h.id])tryPic(h.id,["jpg","png"])});}
+(async()=>{
+  try{
+    const cl=window.claude;if(!cl||!cl.use)return;
+    const[db,as]=await Promise.all([cl.use("db"),cl.use("assets")]);
+    if(!db)return;dbH=db;asH=as;
+    if(!as){picNote="Only the owner and editors can add pictures."}
+    const ok=v=>typeof v==="string"&&/^[\w.:~-]+$/.test(v);
+    db.collection("pics").onSnapshot(snap=>{for(const o of [PIC,PICID,PICORIG,ORIGID])for(const k in o)delete o[k];for(const d of snap.docs){const v=d.data()||{};if(by[d.id]&&ok(v.asset)){PICID[d.id]=v.asset;PIC[d.id]="/_blob/"+v.asset;if(ok(v.orig)){ORIGID[d.id]=v.orig;PICORIG[d.id]="/_blob/"+v.orig}}}picOK=!!as;rerenderAll()},()=>{});
+  }catch(e){}
+})();
+
+/* doomsday section */
+let renderDoom=null;
+{
+  renderDoom=()=>{
+  const matrix=ids=>{if(ids.length<2)return"";let met=0,tot=0;const ttl=x=>x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")";
+    const rows=ids.map((a,i)=>`<tr><th scope="row">${emb(by[a])}</th>${ids.map((b,j)=>{if(j>=i)return`<td></td>`;tot++;const e=adj[a].get(b);if(e)met++;const lab=`${by[a].name} and ${by[b].name}: ${e?"met in "+ttl(e.m[0]):"never met"}`;return`<td><button class="mx ${e?(e.fox?"f":"y"):"n"}" data-a="${a}" data-b="${b}" title="${esc(lab)}" aria-label="${esc(lab)}"></button></td>`}).join("")}</tr>`).join("");
+    return`<div class="mxwrap"><p class="mxsum"><b>${met} of ${tot}</b> pairs on this team have already met</p><div class="scroll"><table class="mxt"><thead><tr><th></th>${ids.map(b=>`<th scope="col">${emb(by[b])}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${(()=>{const nv=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(!adj[ids[i]].has(ids[j]))nv.push(`<button class="mxn" data-a="${ids[i]}" data-b="${ids[j]}">${esc(by[ids[i]].name)} and ${esc(by[ids[j]].name)}</button>`);return nv.length?`<p class="mxnl"><b>Never met yet:</b> ${nv.join(", ")}</p>`:`<p class="mxnl"><b>Everyone here has met.</b></p>`})()}<p class="mxkey"><span class="mx y"></span>met <span class="mx f"></span>met in Fox films <span class="mx n"></span>never met</p></div>`};
+  const pairsList=ids=>{const ttl=x=>x.t+" ("+x.y+")",yes=[],no=[];
+    for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const A=by[ids[i]],B=by[ids[j]],e=adj[A.id].get(B.id),nm=`${esc(A.name)} and ${esc(B.name)}`;
+      if(e)yes.push(`<li><button class="mxn" data-a="${A.id}" data-b="${B.id}">${nm}</button><small>${esc(ttl(e.m[0]))}</small></li>`);else no.push(`<li><button class="mxn" data-a="${A.id}" data-b="${B.id}">${nm}</button></li>`)}
+    return`<div class="pl"><div><h4>Already met (${yes.length})</h4><ul>${yes.join("")}</ul></div><div><h4>Never met (${no.length})</h4><ul>${no.join("")}</ul></div></div>`};
+  const chip=id=>{const h=by[id];return`<button class="dh ${DD[id]}" data-id="${id}">${emb(h)}${esc(h.name===h.real?h.name:h.name+" ("+h.real+")")}</button>`};
+  document.getElementById("doomGroups").innerHTML=`<div class="dgrp">${DDG.map(([t,ids,n])=>`<div class="dbox"><h3>${esc(t)}</h3><div class="dlist">${ids.split(" ").map(chip).join("")}</div><p style="margin-top:8px">${esc(n)}</p>${t==="Sam's Avengers"?pairsList(ids.split(" ")):""}</div>`).join("")}</div><p class="small" style="margin-top:14px">${esc(DDX)}</p>`;
+  const conf=Object.keys(DD).filter(id=>DD[id]==="c"),np=[];
+  for(let i=0;i<conf.length;i++)for(let j=i+1;j<conf.length;j++){const a=conf[i],b=conf[j];if(!adj[a].has(b)&&by[a].team!==by[b].team)np.push([a,b,common(a,b).length])}
+  np.sort((x,y)=>y[2]-x[2]||by[x[0]].name.localeCompare(by[y[0]].name));
+  document.getElementById("doomNew").textContent=`Among the ${conf.length} confirmed heroes in this tracker, ${np.length} pairs from different teams have never met on screen. The ones with the most in common:`;
+  document.getElementById("doomPairs").innerHTML=np.slice(0,24).map(([a,b])=>`<button class="dpair" data-a="${a}" data-b="${b}">${emb(by[a])}${emb(by[b])}${esc(by[a].name)} and ${esc(by[b].name)}</button>`).join("");
+  };renderDoom();
+  const sec=document.getElementById("doomsday");
+  sec.addEventListener("click",e=>{const d=e.target.closest(".dh");if(d){select(d.dataset.id,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+    const p=e.target.closest(".dpair,.mx[data-a],.mxn");if(p){select(p.dataset.a);pa.value=p.dataset.a;pb.value=p.dataset.b;check();document.querySelector(".check").scrollIntoView({block:"center",behavior:"smooth"})}});
+}
+
+/* stats, filters, roster */
+const statEl=document.getElementById("stats");
+statEl.innerHTML=`<span class="chip" style="cursor:default"><b>${N}</b> heroes</span><span class="chip" style="cursor:default"><b>${edges.length}</b> real meetings</span>`+Object.keys(F).map(k=>`<button class="chip" data-f="${k}" aria-pressed="false">${ico(k)}<b>${HS.filter(h=>h.flags.includes(k)).length}</b> ${F[k][1]}</button>`).join("");
+document.getElementById("fchips").innerHTML=Object.keys(F).map(k=>`<button class="chip" data-f="${k}" aria-pressed="false">${ico(k)}${F[k][1]}</button>`).join("");
+const toggle=e=>{const b=e.target.closest("[data-f]");if(!b)return false;const f=b.dataset.f;st.flags.has(f)?st.flags.delete(f):st.flags.add(f);refresh();return true};
+statEl.addEventListener("click",e=>{if(toggle(e))document.getElementById("grid").scrollIntoView({block:"start"})});
+document.getElementById("fchips").addEventListener("click",toggle);
+const teamSel=document.getElementById("team"),pwSel=document.getElementById("power");
+teamSel.innerHTML=`<option value="">All teams</option>`+Object.entries(T).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join("");
+pwSel.innerHTML=`<option value="">All power types</option>`+Object.entries(PW).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join("");
+teamSel.addEventListener("change",()=>{st.team=teamSel.value;refresh()});
+pwSel.addEventListener("change",()=>{st.pw=pwSel.value;refresh()});
+document.getElementById("sort").addEventListener("change",roster);
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();refresh()});
+document.getElementById("plegend").innerHTML=Object.entries(PW).map(([k,p])=>`<li><span class="emb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${k}"/></svg></span>${p[0]}</li>`).join("");
+
+function roster(){
+  const so=document.getElementById("sort").value,list=HS.filter(pass).sort((a,b)=>so==="most"?adj[b.id].size-adj[a.id].size||a.name.localeCompare(b.name):so==="least"?adj[a.id].size-adj[b.id].size||a.name.localeCompare(b.name):so==="az"?a.name.localeCompare(b.name):a.fy-b.fy||a.name.localeCompare(b.name));
+  document.getElementById("count").textContent=`Showing ${list.length} of ${N}`;
+  document.getElementById("grid").innerHTML=list.length?list.map(h=>`<button class="card" data-id="${h.id}">${emb(h)}<span><b>${esc(h.name)}</b><small>${esc(h.real===h.name?T[h.team][0]:h.real)}</small><small>${PW[h.pw][0]}</small></span><span class="foot"><span class="ic" aria-label="${esc([...h.flags].map(f=>F[f][1]).join(", "))}">${[...h.flags].map(ico).join("")}</span><span>${DD[h.id]?(DD[h.id]==="c"?"Doomsday, ":"Doomsday?, "):""}since ${h.fy}, met ${adj[h.id].size}</span></span></button>`).join(""):`<div class="empty">No hero matches all of these filters. Try removing one.</div>`;
+}
+document.getElementById("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;select(c.dataset.id,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+
+document.getElementById("ddChip").addEventListener("click",()=>{st.dd=!st.dd;refresh()});
+function refresh(){document.getElementById("ddChip").setAttribute("aria-pressed",st.dd);
+  document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",st.flags.has(b.dataset.f)));
+  document.querySelectorAll("#legend button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.team===st.team));
+  roster();draw();
+}
+function deselect(){sel=null;hover=null;D={};hint();panel();draw();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function select(id,go){if(!by[id])return;if(id!==sel)openRow=null;sel=id;hover=null;D=dist(id).d;hint();panel();draw();if(go)centerOn(id);if(pa.value!==id){pb.value=pa.value===id?pb.value:pa.value;pa.value=id;if(pb.value===id)pb.value=id==="thor"?"matt":"thor"}check();try{history.replaceState(null,"","#"+id)}catch(e){}}
+
+const start=location.hash.slice(1);
+pa.value="matt";pb.value="thor";
+if(by[start]){sel=start;D=dist(sel).d;pa.value=start;pb.value=start==="thor"?"matt":"thor"}
+hint();panel();refresh();check();
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(by[id]&&id!==sel)select(id)});
+}
+</script>
+</body>
+</html>
