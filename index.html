@@ -562,6 +562,16 @@ section[hidden]{display:none!important}
 .pcard:hover{border-color:var(--red)}
 .pcard.hit{border-color:#2fa35a}.pcard.miss{opacity:.55}
 .pcard:disabled{cursor:default}
+
+.imake{margin:0 0 18px}
+.imake h3{font:400 26px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:0 0 4px}
+.imake>p{margin:0;color:var(--muted)}
+.imake .cmp-pick span{color:var(--muted)}
+.fantag{justify-self:start;padding:1px 10px;border-radius:999px;border:1px solid var(--red);color:#ff8a93;font-size:12px;font-weight:700}
+.idea.flash{box-shadow:0 0 0 3px var(--red)}
+.ptop{margin:12px 0 4px}
+.ptop .bars b{font-size:14px;white-space:nowrap}
+.ptop .bars li{grid-template-columns:24px minmax(0,300px) 1fr 54px}
 </style>
 </head>
 <body>
@@ -667,6 +677,7 @@ section[hidden]{display:none!important}
   <div class="pred" id="pred">
     <h3 class="sub">Your predictions</h3>
     <p class="small" id="predIntro"></p>
+    <div class="cbox ptop" id="predTop" hidden></div>
     <div class="six-bar" style="margin:10px 0"><div class="seg" role="group" aria-label="Show"><button data-pshow="top" aria-pressed="true" id="pshowTop">Most likely pairs</button><button data-pshow="all" aria-pressed="false">All pairs</button><button data-pshow="mine" aria-pressed="false">My picks</button></div><input id="predQ" type="search" placeholder="Search a hero" aria-label="Search pairs" style="flex:1 1 200px;min-height:44px;padding:0 12px;border-radius:10px;font-size:16px"></div>
     <div class="pgrid" id="predList"></div>
     <div class="cbox" id="predBox" style="margin-top:16px"></div>
@@ -675,7 +686,8 @@ section[hidden]{display:none!important}
 
 <section class="band ideas" id="ideas-sec"><div class="wrap">
   <h2>Dream meetups</h2>
-  <p>Pairs who have never shared a scene, with an idea for how it could happen. Click one to see what they have in common and how they are linked, and tap the heart on the ones you most want to see.</p>
+  <p>Pairs who have never shared a scene, with an idea for how it could happen. Click one to see what they have in common and how they are linked. Tap the heart on the ones you most want to see, or make your own pair.</p>
+<div class="cbox imake"><h3>Make your own pair</h3><p>Pick two heroes who have never met. Your pair is added to the list for everyone to vote on.</p><div class="cmp-pick"><select id="ia" aria-label="First hero"></select><span>and</span><select id="ib" aria-label="Second hero"></select><button class="btn" id="iAdd">Add my pair</button></div><p class="six-msg" id="iMsg" aria-live="polite"></p></div>
   <div id="ideaBar"></div>
   <div class="igrid" id="ideas"></div>
 </div></section>
@@ -1430,16 +1442,19 @@ document.getElementById("rand").addEventListener("click",()=>{
 
 /* dream meetups */
 const VOTE={mine:{},pub:null};try{VOTE.mine=JSON.parse(localStorage.getItem("mcuVotes")||"{}")}catch(e){}
-let ideaSort="most";
-function renderIdeas(){const key=(a,b)=>[a,b].sort().join("-");
-  let L=IDEAS.filter(([a,b])=>by[a]&&by[b]&&!adj[a].has(b)).map((x,i)=>({x,i,k:key(x[0],x[1])}));
+let ideaSort="most",ideaShow="all";
+function renderIdeas(){const key=(a,b)=>[a,b].sort().join("-"),ours=new Set();
+  let L=IDEAS.filter(([a,b])=>by[a]&&by[b]&&!adj[a].has(b)).map((x,i)=>{const k=key(x[0],x[1]);ours.add(k);return{x,i,k,fan:false}});
+  const fk=new Set([...Object.keys(VOTE.pub||{}).filter(k=>VOTE.pub[k]>0),...Object.keys(VOTE.mine)]);
+  const fans=[...fk].filter(k=>!ours.has(k)).map(k=>k.split("-")).filter(([a,b])=>by[a]&&by[b]&&a!==b&&!adj[a].has(b)).map(([a,b],i)=>{const c=common(a,b),p=path(a,b);return{x:[a,b,"Fan-made pair",(c.length?c.slice(0,2).join(". ")+". ":"")+(p?`Closest link so far: ${p.length-2} hero${p.length-2===1?"":"es"} in between.`:"Not linked at all yet.")],i:1000+i,k:key(a,b),fan:true}});
+  L=ideaShow==="ours"?L:ideaShow==="fans"?fans:[...L,...fans];
   const cnt=o=>VOTE.pub?(VOTE.pub[o.k]||0):(VOTE.mine[o.k]?1:0);
   if(ideaSort==="most")L.sort((p,q)=>cnt(q)-cnt(p)||p.i-q.i);
   const n=Object.keys(VOTE.mine).length;
-  const bar=document.getElementById("ideaBar");if(bar)bar.innerHTML=`<div class="seg" role="group" aria-label="Sort"><button data-isort="most" aria-pressed="${ideaSort==="most"}">${VOTE.pub?"Most wanted":"My picks first"}</button><button data-isort="list" aria-pressed="${ideaSort==="list"}">Original order</button></div><span class="six-stats">${VOTE.pub?"Votes from everyone who visits. ":""}${n?`You want ${n} of these`:"Tap the heart on the ones you want to see"}</span>`;
-  document.getElementById("ideas").innerHTML=L.map(({x:[a,b,ti,tx],k},r)=>{const on=!!VOTE.mine[k],c=VOTE.pub?(VOTE.pub[k]||0):null;return`<div class="idea${on?" voted":""}">${ideaSort==="most"&&VOTE.pub&&c?`<span class="irank">#${r+1}</span>`:""}<button class="idea-open" data-a="${a}" data-b="${b}"><span class="pair">${emb(by[a])}${emb(by[b])}<span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b></span></span><h3>${esc(ti)}</h3><p>${esc(tx)}</p></button><button class="vote" data-vote="${k}" aria-pressed="${on}" aria-label="${on?"Remove my vote":"I want to see this"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.5 1.1 4.7 2.7C13.2 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>${c!==null?`<span>${c} vote${c===1?"":"s"}</span>`:`<span>${on?"I want this":"Want this"}</span>`}</button></div>`}).join("");}
+  const bar=document.getElementById("ideaBar");if(bar)bar.innerHTML=`<div class="seg" role="group" aria-label="Sort"><button data-isort="most" aria-pressed="${ideaSort==="most"}">${VOTE.pub?"Most wanted":"My picks first"}</button><button data-isort="list" aria-pressed="${ideaSort==="list"}">Original order</button></div><div class="seg" role="group" aria-label="Show"><button data-ishow="all" aria-pressed="${ideaShow==="all"}">All</button><button data-ishow="ours" aria-pressed="${ideaShow==="ours"}">Our ideas</button><button data-ishow="fans" aria-pressed="${ideaShow==="fans"}">Fan-made (${fans.length})</button></div><span class="six-stats">${VOTE.pub?"Votes from everyone who visits. ":""}${n?`You want ${n} of these`:"Tap the heart on the ones you want to see"}</span>`;
+  document.getElementById("ideas").innerHTML=L.length?L.map(({x:[a,b,ti,tx],k,fan},r)=>{const on=!!VOTE.mine[k],c=VOTE.pub?(VOTE.pub[k]||0):null;return`<div class="idea${on?" voted":""}${fan?" fan":""}" data-key="${k}">${ideaSort==="most"&&VOTE.pub&&c?`<span class="irank">#${r+1}</span>`:""}<button class="idea-open" data-a="${a}" data-b="${b}"><span class="pair">${emb(by[a])}${emb(by[b])}<span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b></span></span>${fan?`<span class="fantag">Made by fans</span>`:`<h3>${esc(ti)}</h3>`}<p>${esc(tx)}</p></button><button class="vote" data-vote="${k}" aria-pressed="${on}" aria-label="${on?"Remove my vote":"I want to see this"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.5 1.1 4.7 2.7C13.2 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>${c!==null?`<span>${c} vote${c===1?"":"s"}</span>`:`<span>${on?"I want this":"Want this"}</span>`}</button></div>`}).join(""):`<p class="note">No fan-made pairs yet. Make the first one above!</p>`;}
 renderIdeas();
-document.getElementById("ideas-sec").addEventListener("click",e=>{const s=e.target.closest("[data-isort]");if(s){ideaSort=s.dataset.isort;renderIdeas();return}
+document.getElementById("ideas-sec").addEventListener("click",e=>{const s=e.target.closest("[data-isort]");if(s){ideaSort=s.dataset.isort;renderIdeas();return}const sh=e.target.closest("[data-ishow]");if(sh){ideaShow=sh.dataset.ishow;renderIdeas();return}
   const v=e.target.closest("[data-vote]");if(v){const k=v.dataset.vote;const on=!VOTE.mine[k];if(on)VOTE.mine[k]=1;else delete VOTE.mine[k];if(typeof sendVote==="function")sendVote("idea",k,on);try{localStorage.setItem("mcuVotes",JSON.stringify(VOTE.mine))}catch(err){}renderIdeas();const nb=document.querySelector(`[data-vote="${k}"]`);if(nb)nb.focus();return}});
 document.getElementById("ideas").addEventListener("click",e=>{const c=e.target.closest(".idea-open");if(!c)return;select(c.dataset.a);setMode("never");pa.value=c.dataset.a;pb.value=c.dataset.b;check();document.querySelector(".check").scrollIntoView({block:"center",behavior:"smooth"})});
 
@@ -1883,11 +1898,12 @@ const DOOMREAL=null; /* after the movie: list of real first meetings, like ["tho
 let PRED={};try{PRED=JSON.parse(localStorage.getItem("mcuPred")||"{}")}catch(e){}
 const PS={show:"top",q:""};
 const predPairs=(()=>{const conf=Object.keys(DD).filter(id=>by[id]),o=[];for(let i=0;i<conf.length;i++)for(let j=i+1;j<conf.length;j++){const a=conf[i],b=conf[j];if(!adj[a].has(b))o.push({a,b,k:[a,b].sort().join("-"),c:common(a,b).length+(by[a].team!==by[b].team?0:-1)+(DD[a]==="c"&&DD[b]==="c"?1:0)})}return o.sort((x,y)=>y.c-x.c||by[x.a].name.localeCompare(by[y.a].name))})();
-function renderPred(){const box=document.getElementById("predList");if(!box)return;const real=DOOMREAL?new Set(DOOMREAL):null,out=new Date()>=DOOM_DATE,mine=Object.keys(PRED);
-  document.getElementById("predIntro").textContent=real?"The movie is out and the real first meetings are in. Here is how your guesses did.":out?"Avengers: Doomsday is out. Your picks stay open until the real first meetings are added to the tracker, then you get your score.":`Which heroes will meet for the first time in Avengers: Doomsday? Tap the pairs you think will really interact. Your picks are saved in this browser. Once the movie is out (December 18) and the real meetings are added, you'll see your score.`;
+function renderPred(){const box=document.getElementById("predList");if(!box)return;
+  {const tp=document.getElementById("predTop");if(PUB&&PUB.people&&!DOOMREAL){const L=predPairs.map(p=>({p,n:PUB.pred[p.k]||0})).filter(x=>x.n).sort((x,y)=>y.n-x.n).slice(0,10);tp.hidden=!L.length;tp.innerHTML=`<h3>Fans say most likely</h3><p class="note" style="margin:0 0 10px">${PUB.people} fan${PUB.people===1?"":"s"} made predictions. These first meetings got the most votes.</p><ol class="bars">${L.map((x,i)=>`<li><i>${i+1}</i><span class="bl">${emb(by[x.p.a])}${emb(by[x.p.b])}<span>${esc(by[x.p.a].name)} and ${esc(by[x.p.b].name)}</span></span><span class="tr"><i style="width:${Math.max(3,x.n/PUB.people*100)}%"></i></span><b>${Math.round(x.n/PUB.people*100)}%</b></li>`).join("")}</ol>`}else tp.hidden=true}const real=DOOMREAL?new Set(DOOMREAL):null,out=new Date()>=DOOM_DATE,mine=Object.keys(PRED);
+  document.getElementById("predIntro").textContent=real?"The movie is out and the real first meetings are in. Here is how your guesses did.":out?"Avengers: Doomsday is out. Your picks stay open until the real first meetings are added to the tracker, then you get your score.":`Which heroes will meet for the first time in Avengers: Doomsday? Tap the pairs you think will really interact. ${PUB&&PUB.people?"Your picks count as votes, so everyone can see which meetings fans think are most likely.":"Your picks are saved in this browser."} Once the movie is out (December 18) and the real meetings are added, you'll see your score.`;
   document.querySelectorAll("[data-pshow]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pshow===PS.show));document.getElementById("pshowTop").textContent=PUB&&PUB.people?"Top fan picks":"Most likely pairs";
   let L=predPairs.filter(p=>PS.show!=="mine"||PRED[p.k]);if(PS.q)L=L.filter(p=>(by[p.a].name+" "+by[p.a].real+" "+by[p.b].name+" "+by[p.b].real).toLowerCase().includes(PS.q));if(PS.show==="top"&&PUB&&PUB.people)L=[...L].sort((x,y)=>(PUB.pred[y.k]||0)-(PUB.pred[x.k]||0));if(PS.show==="top"&&!PS.q)L=L.slice(0,30);
-  box.innerHTML=L.length?L.map(p=>{const on=!!PRED[p.k],cls=real?(real.has(p.k)?" hit":on?" miss":""):"";return`<button class="pcard${cls}" data-pred="${p.k}" aria-pressed="${on}"${real?" disabled":""}><span class="pe">${emb(by[p.a])}${emb(by[p.b])}</span><span>${esc(by[p.a].name)} and ${esc(by[p.b].name)}<small>${real?(real.has(p.k)?(on?"You called it!":"They met. You missed this one."):on?"Didn't happen":"Didn't meet"):PUB&&PUB.people?`${Math.round((PUB.pred[p.k]||0)/PUB.people*100)}% of fans think they will meet`:DD[p.a]==="t"||DD[p.b]==="t"?"One of them is only teased":"Never met so far"}</small></span><span class="ck" aria-hidden="true"></span></button>`}).join(""):`<p class="note">${PS.show==="mine"?"You haven't picked any pairs yet.":"No pairs match that search."}</p>`;
+  box.innerHTML=L.length?L.map(p=>{const on=!!PRED[p.k],cls=real?(real.has(p.k)?" hit":on?" miss":""):"";return`<button class="pcard${cls}" data-pred="${p.k}" aria-pressed="${on}"${real?" disabled":""}><span class="pe">${emb(by[p.a])}${emb(by[p.b])}</span><span>${esc(by[p.a].name)} and ${esc(by[p.b].name)}<small>${real?(real.has(p.k)?(on?"You called it!":"They met. You missed this one."):on?"Didn't happen":"Didn't meet"):PUB&&PUB.people?`${PUB.pred[p.k]||0} vote${(PUB.pred[p.k]||0)===1?"":"s"} · ${Math.round((PUB.pred[p.k]||0)/PUB.people*100)}% of fans`:DD[p.a]==="t"||DD[p.b]==="t"?"One of them is only teased":"Never met so far"}</small></span><span class="ck" aria-hidden="true"></span></button>`}).join(""):`<p class="note">${PS.show==="mine"?"You haven't picked any pairs yet.":"No pairs match that search."}</p>`;
   const pb=document.getElementById("predBox");
   if(real){const hits=mine.filter(k=>real.has(k)).length;pb.innerHTML=`<h3>Your score: ${hits} of ${mine.length} right</h3><p class="note" style="margin:0">${real.size} new first meetings happened in the movie. You predicted ${hits} of them.</p>`;return}
   const nm=k=>{const[a,b]=k.split("-");return by[a]&&by[b]?`${by[a].name} & ${by[b].name}`:null};
@@ -1912,6 +1928,15 @@ function loadPub(){if(!DB.url||!DB.key)return;rpc("vote_totals").then(t=>{if(!t|
     if(!synced){const jobs=[...Object.keys(VOTE.mine).map(k=>["idea",k]),...Object.keys(PRED).map(k=>["pred",k])];Promise.all(jobs.map(([kind,k])=>rpc("cast_vote",{p_kind:kind,p_item:k,p_voter:VOTER,p_on:true}))).then(()=>{try{localStorage.setItem("mcuSynced",DB.url)}catch(e){}if(jobs.length)loadPub()}).catch(()=>{})}
     VOTE.pub=PUB.idea;renderIdeas();renderPred()}).catch(()=>{})}
 loadPub();
+
+{const ia=document.getElementById("ia"),ib=document.getElementById("ib"),ph=`<option value="">Pick a hero</option>`;ia.innerHTML=ph+opts;ib.innerHTML=ph+opts;
+ document.getElementById("iAdd").addEventListener("click",()=>{const m=document.getElementById("iMsg"),a=ia.value,b=ib.value;m.style.color="";
+  if(!a||!b){m.textContent="Pick two heroes first.";return}if(a===b){m.textContent="Pick two different heroes.";return}
+  if(adj[a].has(b)){m.textContent=`${by[a].name} and ${by[b].name} have already met, so they can't be a dream meetup.`;return}
+  const k=[a,b].sort().join("-"),had=!!VOTE.mine[k],exists=IDEAS.some(x=>[x[0],x[1]].sort().join("-")===k)||(VOTE.pub&&VOTE.pub[k]>0);
+  if(!had){VOTE.mine[k]=1;try{localStorage.setItem("mcuVotes",JSON.stringify(VOTE.mine))}catch(e){}if(typeof sendVote==="function")sendVote("idea",k,true)}
+  m.style.color="#5fd38a";m.textContent=had?"You already voted for this pair.":exists?"That pair is already on the list, so your vote was added to it.":"Your pair was added, with your vote!";
+  ideaShow="all";ideaSort="most";renderIdeas();const c=document.querySelector(`.idea[data-key="${k}"]`);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}});}
 
 const start=location.hash.slice(1);
 const alt=(x,f)=>by[x]?x:f;pa.value=alt("matt",HS[0].id);pb.value=alt("thor",HS[1].id);
