@@ -352,6 +352,216 @@ section[hidden]{display:none!important}
 .castc{width:84px;font-size:12.5px}
 .castc small{font-size:12px}
 @media(max-width:600px){.top p{font-size:16px}.stats .chip{min-height:34px;font-size:13px;padding:3px 10px}.stats .chip b{font-size:14px}.castc{width:76px}}
+
+.cmp-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.cmp-pick select{flex:1 1 230px;min-height:46px;font-size:16px;padding:0 12px;border-radius:10px}
+.cmp-pick .pbtn{min-height:46px}
+.cmp-head{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,3vw,36px);align-items:center;margin:22px 0 18px}
+.cmp-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
+.cmp-poster{display:grid;place-items:center;width:min(210px,100%);aspect-ratio:2/3;border-radius:14px;border:1px solid var(--line);background:var(--soft) center/cover no-repeat;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.cmp-poster svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cmp-card h3{font:400 clamp(28px,4vw,42px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:8px 0 0}
+.cmp-card p{margin:0;color:var(--muted);font-size:15px}
+.cmp-card .pbtn{margin-top:6px}
+.vs{font:400 clamp(40px,7vw,76px)/1 "Bebas Neue",Impact,sans-serif;color:var(--red);letter-spacing:.04em}
+.cmp-verdict{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.cmp-verdict.no{border-left-color:var(--muted)}
+.cmp-verdict strong{display:block;font:400 30px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin-bottom:6px}
+.cmp-verdict ol{margin:6px 0 0;padding-left:20px}
+.cmp-verdict li{margin:6px 0}
+.cmp-verdict p{margin:6px 0 0}
+.cpath{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.cpath .arr{color:var(--muted)}
+.cchip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer;min-height:40px}
+.cchip:hover,.cchip:focus-visible{border-color:var(--red)}
+.cchip .emb{width:30px;height:30px}
+.cmp-table{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.crow{display:grid;grid-template-columns:200px 1fr 1fr;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow>*{padding:11px 16px;min-width:0}
+.crow>span:first-child{color:var(--muted);font-size:15px}
+.crow>span+span{border-left:1px solid var(--line)}
+.crow .lead{font-weight:700}
+.crow .lead::after{content:attr(data-lead);display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
+.cy{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.cy .ico{width:18px;height:18px}
+.cn{color:var(--muted)}
+.crow.sec>span{font:600 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#0f0f14;grid-column:1/-1;border-left:0!important}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cbox h3{font:400 26px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:0 0 4px}
+.cbox>p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}
+.ctitles{list-style:none;margin:0;padding:0}
+.ctitles li{padding:8px 0;border-top:1px solid var(--line)}
+.ctitles li:first-child{border-top:0}
+.ctitles small{color:var(--muted)}
+@media(max-width:700px){.cmp-head{grid-template-columns:1fr 1fr}.cmp-head .vs{display:none}.crow{grid-template-columns:1fr 1fr}.crow>span:first-child{grid-column:1/-1;padding-bottom:0;border-bottom:0}.crow>span:nth-child(2){border-left:0}.cmp-grid{grid-template-columns:1fr}.crow .lead::after{display:block;width:max-content;margin:4px 0 0}.crow:first-child>span:first-child{display:none}.cmp-pick select{flex-basis:100%}}
+
+.six-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 10px}
+.six-bar .seg button{min-height:44px;padding:0 18px}
+.six-bar .btn{min-height:44px}
+.six-stats{color:var(--muted);font-size:15px;margin-left:auto}
+.six-own{margin:4px 0 16px;color:var(--muted)}
+.six-own summary{cursor:pointer;font-weight:600;padding:6px 0}
+.six-own .cmp-pick span{color:var(--muted)}
+.six-msg{margin:6px 0 0;color:#ff8a93}
+.six-head{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,3vw,36px);align-items:center;margin:14px 0 18px}
+.six-head .cmp-poster{width:min(170px,100%)}
+.six-arrow{text-align:center;font:400 clamp(22px,3vw,32px)/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--muted)}
+.six-arrow b{display:block;color:var(--red);font-size:clamp(40px,6vw,64px);font-weight:400}
+.six-board{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.six-board h3{font:400 26px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:0 0 10px}
+.six-steps{display:flex;gap:6px;margin:0 0 14px}
+.six-steps i{flex:1;height:8px;border-radius:99px;background:#24242b}
+.six-steps i.on{background:var(--red)}
+.six-chain{list-style:none;margin:0 0 4px;padding:0;counter-reset:s}
+.six-chain li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.six-chain li:first-child{border-top:0}
+.six-chain .emb{width:38px;height:38px;flex:none}
+.six-chain b{display:block}
+.six-chain small{color:var(--muted);font-size:14px}
+.six-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 10px}
+.six-pick input{flex:1 1 220px;min-height:44px;padding:0 12px;border-radius:10px;font-size:16px}
+.six-opts{display:flex;flex-wrap:wrap;gap:8px;max-height:340px;overflow:auto;padding:2px}
+.six-opts .cchip[disabled]{opacity:.35;cursor:default}
+.six-opts .cchip.hint{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,32,47,.35)}
+.six-end{border-left:4px solid var(--red)}
+.six-end.lost{border-left-color:var(--muted)}
+.six-end strong{display:block;font:400 34px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin-bottom:4px}
+.six-end p{margin:4px 0 12px}
+.six-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:700px){.six-head{grid-template-columns:1fr 1fr}.six-head .six-arrow{grid-column:1/-1;order:3}.six-stats{margin-left:0;width:100%}}
+
+.jump .wrap{scrollbar-width:none}.jump .wrap::-webkit-scrollbar{display:none}
+@media(max-width:700px){.jump .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.jump button{padding:0 10px;font-size:14px}}
+
+@media(max-width:700px){.six-head{align-items:start;margin:8px 0 14px}.six-head .cmp-poster{width:min(120px,100%)}.six-head .cmp-card h3{font-size:26px}.six-arrow b{display:inline;margin:0 6px;font-size:34px}}
+
+.gmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px}
+.gmodes button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.gmodes b{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.gmodes small{color:var(--muted);font-size:14px}
+.gmodes button:hover{border-color:var(--red)}
+.gmodes button[aria-pressed=true]{border-color:var(--red);background:linear-gradient(180deg,rgba(228,32,47,.22),rgba(228,32,47,.06))}
+.qz-q{text-align:center;font:400 clamp(26px,3.4vw,38px)/1.15 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:0 0 16px}
+.qz-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.qz-btns button{min-width:150px;min-height:56px;font:400 28px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.05em;border-radius:12px;cursor:pointer}
+.qz-yes{background:var(--red);border:1px solid var(--red);color:#fff}
+.qz-no{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.qz-btns button:hover{filter:brightness(1.12)}
+.qz-keys{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+.qz-mark{display:inline-block;padding:2px 12px;border-radius:999px;font:700 14px Archivo,sans-serif;margin-bottom:8px}
+.qz-mark.ok{background:#1f7a3a;color:#fff}
+.qz-mark.bad{background:var(--red);color:#fff}
+.qz-dots{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.qz-dots i{width:22px;height:8px;border-radius:99px;background:#24242b}
+.qz-dots i.ok{background:#2fa35a}.qz-dots i.bad{background:var(--red)}.qz-dots i.now{background:var(--muted)}
+.qz-share{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0}
+.tm-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 18px}
+.tm-slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.tm-slot .cmp-poster{width:100%}
+.tm-slot b{font-size:15px;line-height:1.2}
+.tm-empty{display:grid;place-items:center;width:100%;aspect-ratio:2/3;border:2px dashed var(--line);border-radius:14px;color:var(--muted);font-size:15px}
+.tm-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(11,11,14,.85);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.tm-x:hover{border-color:var(--red)}
+.tm-score{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
+.tm-num{font:400 clamp(64px,9vw,96px)/.9 "Bebas Neue",Impact,sans-serif;color:var(--red);grid-row:span 3}
+.tm-score strong{font:400 32px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.tm-meter{height:10px;border-radius:99px;background:#24242b;overflow:hidden}
+.tm-meter i{display:block;height:100%;background:var(--red);border-radius:99px}
+.tm-pairs{list-style:none;margin:0;padding:0}
+.tm-pairs li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tm-pairs li:first-child{border-top:0}
+.tm-pairs .emb{width:30px;height:30px;flex:none}
+.tm-pairs .pe{display:flex;flex:none}.tm-pairs .pe .emb+.emb{margin-left:-8px}
+.tm-pairs small{display:block;color:var(--muted)}
+.tm-ok{color:#5fd38a;font-weight:700}.tm-no{color:var(--muted);font-weight:700}
+.tm-facts{display:flex;flex-wrap:wrap;gap:8px}
+.tm-facts span{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:14px}
+@media(max-width:700px){.gmodes{grid-template-columns:1fr}.gmodes button{flex-direction:row;align-items:baseline;gap:10px;padding:10px 14px}.tm-slots{grid-template-columns:repeat(3,1fr)}.qz-btns button{min-width:120px}}
+
+@media(max-width:700px){.gmodes{grid-template-columns:repeat(3,1fr);gap:6px}.gmodes button{flex-direction:column;padding:10px;align-items:center;text-align:center}.gmodes b{font-size:20px}.gmodes small{display:none}.six-head .vs{display:none}.qz-q{font-size:26px}}
+
+.pl-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin:16px 0 18px;align-items:start}
+.pl-map{background:radial-gradient(ellipse at center,#1a1030 0%,#0d0b16 55%,#07070a 100%);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.pl-map svg{display:block;width:100%;height:auto}
+.pl-map .pn{cursor:pointer}
+.pl-map .pn:focus{outline:none}
+.pl-map .pn:focus-visible circle.b,.pl-map .pn:hover circle.b{stroke:#fff;stroke-width:3}
+.pl-map .pn text{fill:#e9e6ee;font:600 13px Archivo,sans-serif;paint-order:stroke;stroke:#07070a;stroke-width:4px;stroke-linejoin:round}
+.pl-map .pn.dim{opacity:.18}
+.pl-map .pn.sel circle.b{stroke:var(--red);stroke-width:4}
+.pl-map .lk{stroke:rgba(255,255,255,.07);stroke-width:1}
+.pl-map .lk.on{stroke:rgba(228,32,47,.75);stroke-width:2}
+.pl-key{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.pl-key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pl-side h3{margin-bottom:2px}
+.pl-kind{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:8px}
+.pl-side ol{list-style:none;margin:10px 0 0;padding:0}
+.pl-side li{padding:8px 0;border-top:1px solid var(--line)}
+.pl-side li small{display:block;color:var(--muted);margin-bottom:6px}
+.pl-lists{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pl-lists .cbox button{display:flex;justify-content:space-between;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;text-align:left}
+.pl-lists .cbox button:first-of-type{border-top:0}
+.pl-lists .cbox button:hover{color:#ff8a93}
+.pl-lists .cbox button span{color:var(--muted);font-weight:400}
+.pl-lists .cbox button.dim{opacity:.35}
+.st-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 18px}
+.st-nums div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.st-nums b{display:block;font:400 clamp(40px,5vw,58px)/1 "Bebas Neue",Impact,sans-serif;color:var(--red)}
+.st-nums span{color:var(--muted);font-size:14px}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.st-grid .cbox>p{margin-bottom:12px}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:24px minmax(0,250px) 1fr 44px;gap:10px;align-items:center;padding:5px 0}
+.bars li>i{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+.bars button,.bars .bl{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer;padding:0;text-align:left;min-width:0}
+.bars .bl{cursor:default;font-weight:600}
+.bars button span,.bars .bl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars button:hover{color:#ff8a93}
+.bars .emb{width:28px;height:28px;flex:none}
+.bars .tr{height:10px;border-radius:99px;background:#24242b;overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:99px;background:var(--red)}
+.bars b{font-size:15px;text-align:right}
+.st-pairs{list-style:none;margin:0;padding:0}
+.st-pairs li{border-top:1px solid var(--line)}
+.st-pairs li:first-child{border-top:0}
+.st-pairs button{display:flex;gap:10px;align-items:center;width:100%;padding:8px 0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.st-pairs button:hover b{color:#ff8a93}
+.st-pairs .pe{display:flex;flex:none}.st-pairs .pe .emb{width:30px;height:30px}.st-pairs .pe .emb+.emb{margin-left:-8px}
+.st-pairs small{display:block;color:var(--muted)}
+.st-full{grid-column:1/-1}
+@media(max-width:900px){.pl-wrap{grid-template-columns:1fr}.pl-lists{grid-template-columns:1fr}.st-grid{grid-template-columns:1fr}.st-nums{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pl-map .pn text{font-size:17px}.bars li{grid-template-columns:20px minmax(0,1fr) 70px 30px;gap:8px}.pl-key{position:static;padding:0 12px 10px}}
+
+.idea{position:relative;display:flex;flex-direction:column;padding:0;cursor:default}
+.idea-open{display:grid;gap:8px;padding:14px 14px 8px;border:0;background:none;color:var(--ink);font:15px/1.45 Archivo,sans-serif;text-align:left;cursor:pointer;flex:1}
+.idea-open h3{font-size:17px;line-height:1.25;margin:0}
+.idea-open p{margin:0}
+.idea-open .pair{display:flex;align-items:center;gap:8px}
+.idea-open .pair .emb{width:40px;height:40px}
+.idea-open .pair .emb+.emb{margin-left:-14px}
+.idea.voted{border-color:var(--red)}
+.vote{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:4px 14px 14px;padding:6px 14px 6px 10px;min-height:40px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.vote svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.vote[aria-pressed=true]{border-color:var(--red);background:rgba(228,32,47,.15)}
+.vote[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.vote:hover{border-color:var(--red)}
+.irank{position:absolute;top:10px;right:12px;font:400 26px/1 "Bebas Neue",Impact,sans-serif;color:var(--red)}
+#ideaBar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.pred{margin-top:34px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;max-height:520px;overflow:auto;padding:2px}
+.pcard{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;text-align:left;cursor:pointer;min-height:56px}
+.pcard .pe{display:flex;flex:none}.pcard .pe .emb{width:32px;height:32px}.pcard .pe .emb+.emb{margin-left:-10px}
+.pcard small{display:block;color:var(--muted);font-weight:400}
+.pcard .ck{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.pcard[aria-pressed=true]{border-color:var(--red);background:rgba(228,32,47,.12)}
+.pcard[aria-pressed=true] .ck{background:var(--red);border-color:var(--red)}
+.pcard[aria-pressed=true] .ck::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.pcard:hover{border-color:var(--red)}
+.pcard.hit{border-color:#2fa35a}.pcard.miss{opacity:.55}
+.pcard:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -381,7 +591,7 @@ section[hidden]{display:none!important}
   <div class="stats" id="stats"></div>
   <div class="cast" id="cast" aria-label="Most connected heroes"></div>
 </div></header>
-<nav class="jump" aria-label="Screens"><div class="wrap"><button data-tab-go="map" aria-current="page">Map</button><button data-tab-go="heroes">All heroes</button><button data-tab-go="doom">Doomsday</button><button data-tab-go="ideas">Dream meetups</button></div></nav>
+<nav class="jump" aria-label="Screens"><div class="wrap"><button data-tab-go="map" aria-current="page">Map</button><button data-tab-go="heroes">All heroes</button><button data-tab-go="compare">Compare</button><button data-tab-go="six">Games</button><button data-tab-go="places">Places</button><button data-tab-go="stats">Stats</button><button data-tab-go="doom">Doomsday</button><button data-tab-go="ideas">Dream meetups</button></div></nav>
 
 <section class="band" id="map-sec"><div class="wrap main">
   <div class="panel mapP" id="mapP">
@@ -398,10 +608,53 @@ section[hidden]{display:none!important}
       <div class="pick">
         <select id="pa" aria-label="First hero"></select><span>and</span><select id="pb" aria-label="Second hero"></select>
       </div>
-      <p style="margin:12px 0 0"><button class="btn" id="rand">Surprise me with two who never met</button></p>
+      <p style="margin:12px 0 0"><button class="btn" id="rand">Surprise me with two who never met</button> <button class="pbtn" id="toCmp">Compare side by side</button></p>
       <div class="answer" id="ans"></div>
     </div>
   </div>
+</div></section>
+
+<section class="band compare" id="compare-sec"><div class="wrap">
+  <h2>Compare two heroes</h2>
+  <p>Pick any two heroes to see them side by side: their facts, whether they have met, and who they both know.</p>
+  <div class="cmp-pick"><select id="ca" aria-label="First hero"></select><button class="pbtn" id="cSwap" aria-label="Swap the two heroes">&#8646; Swap</button><select id="cb" aria-label="Second hero"></select><button class="pbtn" id="cRand">Random pair</button></div>
+  <div id="cmp"></div>
+</div></section>
+
+<section class="band six" id="six-sec"><div class="wrap">
+  <div class="gmodes" role="group" aria-label="Choose a game"><button data-gm="six" aria-pressed="true"><b>Six degrees</b><small>Link two heroes</small></button><button data-gm="quiz" aria-pressed="false"><b>Have they met?</b><small>Yes or no quiz</small></button><button data-gm="team" aria-pressed="false"><b>Team builder</b><small>Test your team's chemistry</small></button></div>
+  <div id="gm-six">
+  <h2>Six degrees of Marvel</h2>
+  <p>Get from one hero to another using only real meetings. Each step must be a hero the last one has really met. You have six steps. Can you find the shortest route?</p>
+  <div class="six-bar"><div class="seg" role="group" aria-label="Difficulty"><button data-sixd="1" aria-pressed="false">Easy</button><button data-sixd="2" aria-pressed="true">Medium</button><button data-sixd="3" aria-pressed="false">Hard</button></div><button class="btn" id="sixNew">New game</button><span class="six-stats" id="sixStats"></span></div>
+  <details class="six-own"><summary>Pick the two heroes yourself</summary><div class="cmp-pick"><select id="sa" aria-label="Start hero"></select><span>to</span><select id="sb" aria-label="Target hero"></select><button class="pbtn" id="sixGo">Start</button></div><p class="six-msg" id="sixOwnMsg"></p></details>
+  <div id="six"></div>
+  </div>
+  <div id="gm-quiz" hidden>
+  <h2>Have they met?</h2>
+  <p>Two heroes, one question: have they really met on screen? Talking, fighting or being on the same team counts. Being in the same movie doesn't.</p>
+  <div class="six-bar"><div class="seg" role="group" aria-label="Quiz mode"><button data-qzm="free" aria-pressed="true">Free play</button><button data-qzm="daily" aria-pressed="false">Daily challenge</button></div><span class="six-stats" id="qzStats"></span></div>
+  <div id="quiz"></div>
+  </div>
+  <div id="gm-team" hidden>
+  <h2>Team builder</h2>
+  <p>Pick five heroes for your own team. The more of them have already met, the better their chemistry.</p>
+  <div id="team"></div>
+  </div>
+</div></section>
+
+<section class="band places" id="places-sec"><div class="wrap">
+  <h2>Places</h2>
+  <p>Every planet, realm and other dimension the heroes have been to. Click a place to see who went there, or pick a hero to see their travels.</p>
+  <div class="cmp-pick"><select id="plHero" aria-label="Show where a hero has been"></select><button class="pbtn" id="plClear">Show everyone</button></div>
+  <div class="pl-wrap"><div class="pl-map" id="plMap"></div><div class="cbox pl-side" id="plSide" aria-live="polite"></div></div>
+  <div class="pl-lists" id="plLists"></div>
+</div></section>
+
+<section class="band stats" id="stats-sec"><div class="wrap">
+  <h2>Stats</h2>
+  <p>The numbers behind every real meeting in the tracker.</p>
+  <div id="statsBody"></div>
 </div></section>
 
 <section class="band doom" id="doomsday"><div class="wrap">
@@ -411,11 +664,19 @@ section[hidden]{display:none!important}
   <h3 class="sub">First meetings it could bring</h3>
   <p id="doomNew" class="small"></p>
   <div class="dnew" id="doomPairs"></div>
+  <div class="pred" id="pred">
+    <h3 class="sub">Your predictions</h3>
+    <p class="small" id="predIntro"></p>
+    <div class="six-bar" style="margin:10px 0"><div class="seg" role="group" aria-label="Show"><button data-pshow="top" aria-pressed="true" id="pshowTop">Most likely pairs</button><button data-pshow="all" aria-pressed="false">All pairs</button><button data-pshow="mine" aria-pressed="false">My picks</button></div><input id="predQ" type="search" placeholder="Search a hero" aria-label="Search pairs" style="flex:1 1 200px;min-height:44px;padding:0 12px;border-radius:10px;font-size:16px"></div>
+    <div class="pgrid" id="predList"></div>
+    <div class="cbox" id="predBox" style="margin-top:16px"></div>
+  </div>
 </div></section>
 
 <section class="band ideas" id="ideas-sec"><div class="wrap">
   <h2>Dream meetups</h2>
-  <p>Pairs who have never shared a scene, with an idea for how it could happen. Click one to see what they have in common and how they are linked.</p>
+  <p>Pairs who have never shared a scene, with an idea for how it could happen. Click one to see what they have in common and how they are linked, and tap the heart on the ones you most want to see.</p>
+  <div id="ideaBar"></div>
   <div class="igrid" id="ideas"></div>
 </div></section>
 
@@ -628,6 +889,7 @@ const MEET=[
 ["The Defenders",2017,"Brought back by the Hand as the Black Sky, she fights the Defenders","elektradd-jess elektradd-luke elektradd-danny elektradd-colleen"],
 ["The Defenders",2017,"Matt tries to bring the old Elektra back","elektradd-matt"],
 ["Captain America: Civil War",2016,"Fight on opposite sides at the airport","tony-clint rhodey-sam nat-clint"],
+["Captain America: Civil War",2016,"Argue over the Sokovia Accords, fight at the airport, then Tony visits Sam in the Raft prison","tony-sam"],
 ["Captain America: Civil War",2016,"Fight in Siberia after Tony learns the truth","tony-bucky tony-steve"],
 ["Captain America: Civil War",2016,"Teammates on Tony's side","tony-tchalla"],
 ["Captain America: Civil War",2016,"T'Challa hunts Bucky for his father's death","tchalla-bucky"],
@@ -1167,13 +1429,24 @@ document.getElementById("rand").addEventListener("click",()=>{
 });
 
 /* dream meetups */
-function renderIdeas(){document.getElementById("ideas").innerHTML=IDEAS.filter(([a,b])=>by[a]&&by[b]&&!adj[a].has(b)).map(([a,b,ti,tx])=>`<button class="idea" data-a="${a}" data-b="${b}"><span class="pair">${emb(by[a])}${emb(by[b])}<span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b></span></span><h3>${esc(ti)}</h3><p>${esc(tx)}</p></button>`).join("");}renderIdeas();
-document.getElementById("ideas").addEventListener("click",e=>{const c=e.target.closest(".idea");if(!c)return;select(c.dataset.a);setMode("never");pa.value=c.dataset.a;pb.value=c.dataset.b;check();document.querySelector(".check").scrollIntoView({block:"center",behavior:"smooth"})});
+const VOTE={mine:{},pub:null};try{VOTE.mine=JSON.parse(localStorage.getItem("mcuVotes")||"{}")}catch(e){}
+let ideaSort="most";
+function renderIdeas(){const key=(a,b)=>[a,b].sort().join("-");
+  let L=IDEAS.filter(([a,b])=>by[a]&&by[b]&&!adj[a].has(b)).map((x,i)=>({x,i,k:key(x[0],x[1])}));
+  const cnt=o=>VOTE.pub?(VOTE.pub[o.k]||0):(VOTE.mine[o.k]?1:0);
+  if(ideaSort==="most")L.sort((p,q)=>cnt(q)-cnt(p)||p.i-q.i);
+  const n=Object.keys(VOTE.mine).length;
+  const bar=document.getElementById("ideaBar");if(bar)bar.innerHTML=`<div class="seg" role="group" aria-label="Sort"><button data-isort="most" aria-pressed="${ideaSort==="most"}">${VOTE.pub?"Most wanted":"My picks first"}</button><button data-isort="list" aria-pressed="${ideaSort==="list"}">Original order</button></div><span class="six-stats">${VOTE.pub?"Votes from everyone who visits. ":""}${n?`You want ${n} of these`:"Tap the heart on the ones you want to see"}</span>`;
+  document.getElementById("ideas").innerHTML=L.map(({x:[a,b,ti,tx],k},r)=>{const on=!!VOTE.mine[k],c=VOTE.pub?(VOTE.pub[k]||0):null;return`<div class="idea${on?" voted":""}">${ideaSort==="most"&&VOTE.pub&&c?`<span class="irank">#${r+1}</span>`:""}<button class="idea-open" data-a="${a}" data-b="${b}"><span class="pair">${emb(by[a])}${emb(by[b])}<span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b></span></span><h3>${esc(ti)}</h3><p>${esc(tx)}</p></button><button class="vote" data-vote="${k}" aria-pressed="${on}" aria-label="${on?"Remove my vote":"I want to see this"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.5 1.1 4.7 2.7C13.2 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>${c!==null?`<span>${c} vote${c===1?"":"s"}</span>`:`<span>${on?"I want this":"Want this"}</span>`}</button></div>`}).join("");}
+renderIdeas();
+document.getElementById("ideas-sec").addEventListener("click",e=>{const s=e.target.closest("[data-isort]");if(s){ideaSort=s.dataset.isort;renderIdeas();return}
+  const v=e.target.closest("[data-vote]");if(v){const k=v.dataset.vote;const on=!VOTE.mine[k];if(on)VOTE.mine[k]=1;else delete VOTE.mine[k];if(typeof sendVote==="function")sendVote("idea",k,on);try{localStorage.setItem("mcuVotes",JSON.stringify(VOTE.mine))}catch(err){}renderIdeas();const nb=document.querySelector(`[data-vote="${k}"]`);if(nb)nb.focus();return}});
+document.getElementById("ideas").addEventListener("click",e=>{const c=e.target.closest(".idea-open");if(!c)return;select(c.dataset.a);setMode("never");pa.value=c.dataset.a;pb.value=c.dataset.b;check();document.querySelector(".check").scrollIntoView({block:"center",behavior:"smooth"})});
 
 /* pictures: saved with the page (assets + db), or in this browser as a fallback.
    Each picture keeps the original plus a square crop the person positions. */
 let picOK=false,picNote="",dbH=null,asH=null;const PICID={},PICORIG={},ORIGID={};
-function rerenderAll(){panel();draw();roster();renderDoom&&renderDoom();renderIdeas();if(typeof renderCast==="function")renderCast()}
+function rerenderAll(){panel();draw();roster();renderDoom&&renderDoom();renderIdeas();if(typeof renderCast==="function")renderCast();if(typeof renderCompare==="function")renderCompare();if(typeof renderSix==="function")renderSix();if(typeof renderQuiz==="function"){renderQuiz();renderTeam()}if(typeof renderPlaces==="function"){renderPlaces();renderStats()}}
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("read"));i.src=src})}
 function toBlob(c){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("convert")),"image/jpeg",.86))}
 function toData(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
@@ -1318,15 +1591,327 @@ function select(id,go,back){if(!by[id])return;if(!back&&sel&&sel!==id){hist.push
 }
 
 
-const TABS={map:"map-sec",heroes:"heroes-sec",doom:"doomsday",ideas:"ideas-sec"};
-function showTab(k){if(!TABS[k]||(k==="ideas"&&SAFE))k="map";for(const[n,id] of Object.entries(TABS)){const el=document.getElementById(id);if(el)el.hidden=n!==k}document.querySelectorAll("[data-tab-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.tabGo===k?"page":"false"));try{sessionStorage.setItem("mcuTab",k)}catch(e){}}
+const TABS={map:"map-sec",heroes:"heroes-sec",compare:"compare-sec",six:"six-sec",places:"places-sec",stats:"stats-sec",doom:"doomsday",ideas:"ideas-sec"};
+function showTab(k){if(!TABS[k]||(k==="ideas"&&SAFE))k="map";for(const[n,id] of Object.entries(TABS)){const el=document.getElementById(id);if(el)el.hidden=n!==k}document.querySelectorAll("[data-tab-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.tabGo===k?"page":"false"));{const on=document.querySelector(`[data-tab-go="${k}"]`),w=on&&on.parentElement;if(w)w.scrollLeft=Math.max(0,on.offsetLeft-w.clientWidth/2+on.offsetWidth/2)}try{sessionStorage.setItem("mcuTab",k)}catch(e){}}
 document.querySelector(".jump").addEventListener("click",e=>{const b=e.target.closest("[data-tab-go]");if(!b)return;showTab(b.dataset.tabGo);scrollTo({top:document.querySelector(".jump").offsetTop})});
-document.addEventListener("click",e=>{if(e.target.closest("#grid .card,#doomsday .dh,#doomsday .dpair,#doomsday .mxn,#ideas .idea,#cast .castc"))showTab("map")},true);
+document.addEventListener("click",e=>{if(e.target.closest("#grid .card,#doomsday .dh,#doomsday .dpair,#doomsday .mxn,#ideas .idea-open,#cast .castc"))showTab("map")},true);
 function renderCast(){const el=document.getElementById("cast");if(!el)return;const top=HS.filter(vis).sort((a,b)=>adj[b.id].size-adj[a.id].size||a.name.localeCompare(b.name)).slice(0,16);
   el.innerHTML=top.map(h=>{const t=T[h.team],u=picUrl(h.id);return`<button class="castc" data-id="${h.id}"><span class="cp" style="${u?`background-image:url(&quot;${esc(u)}&quot;)`:`background-color:${t[1]};color:${t[2]}`}">${u?"":`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${h.pw}"/></svg>`}</span>${esc(h.name)}<small>Met ${adj[h.id].size} heroes</small></button>`}).join("")}
 document.getElementById("cast").addEventListener("click",e=>{const c=e.target.closest(".castc");if(!c)return;select(c.dataset.id,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"})});
 renderCast();
 {let t0="map";try{t0=sessionStorage.getItem("mcuTab")||"map"}catch(e){}showTab(t0)}
+
+/* compare two heroes */
+const ca=document.getElementById("ca"),cb=document.getElementById("cb");ca.innerHTML=opts;cb.innerHTML=opts;
+const CMP={a:by.steve?"steve":HS[0].id,b:by.tony?"tony":HS[1].id};
+try{const s=JSON.parse(sessionStorage.getItem("mcuCmp")||"null");if(s&&by[s[0]]&&by[s[1]]&&s[0]!==s[1]){CMP.a=s[0];CMP.b=s[1]}}catch(e){}
+function setCmp(a,b){if(!by[a]||!by[b])return;CMP.a=a;CMP.b=b;try{sessionStorage.setItem("mcuCmp",JSON.stringify([a,b]))}catch(e){}renderCompare()}
+const cPoster=h=>{const t=T[h.team],u=picUrl(h.id);return`<span class="cmp-poster" style="${u?`background-image:url(&quot;${esc(u)}&quot;)`:`background-color:${t[1]};color:${t[2]}`}">${u?"":`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${h.pw}"/></svg>`}</span>`};
+const cChip=h=>`<button class="cchip" data-cgo="${h.id}">${emb(h)}${esc(h.name)}</button>`;
+function renderCompare(){const el=document.getElementById("cmp");if(!el)return;const A=by[CMP.a],B=by[CMP.b];ca.value=A.id;cb.value=B.id;
+  const ttl=x=>x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")";
+  const head=`<div class="cmp-head">${[A,B].map(h=>`<div class="cmp-card">${cPoster(h)}<h3>${esc(h.name)}</h3><p>${esc(h.real===h.name?T[h.team][0]:h.real)}</p><button class="pbtn" data-cgo="${h.id}">Open ${esc(h.name)}'s file</button></div>`).join('<span class="vs" aria-hidden="true">VS</span>')}</div>`;
+  if(A.id===B.id){el.innerHTML=head+`<div class="cmp-verdict no"><strong>Same hero twice</strong><p>Pick two different heroes.</p></div>`;return}
+  const e=adj[A.id].get(B.id);let verdict;
+  if(e)verdict=`<div class="cmp-verdict"><strong>Yes, they have met</strong><ol>${e.m.map(x=>`<li><b>${esc(ttl(x))}.</b> ${esc(x.n)}.</li>`).join("")}</ol></div>`;
+  else{const p=path(A.id,B.id);verdict=`<div class="cmp-verdict no"><strong>They have never met</strong>${p?`<p>The shortest link between them goes through ${p.length-2} hero${p.length-2===1?"":"es"}:</p><div class="cpath">${p.map(id=>cChip(by[id])).join('<span class="arr" aria-hidden="true">&rarr;</span>')}</div>`:`<p>They aren't linked at all yet, not even through other heroes.</p>`}</div>`}
+  const lead=(v,txt)=>[v===0?` class="lead" data-lead="${txt}"`:"",v===1?` class="lead" data-lead="${txt}"`:""];
+  const yn=(h,f)=>h.flags.includes(f)?`<span class="cy">${ico(f)}Yes</span>`:`<span class="cn">No</span>`;
+  const dd=h=>DD[h.id]==="c"?"Confirmed":DD[h.id]==="t"?"Teased":"Not announced";
+  const na=adj[A.id].size,nb=adj[B.id].size,ra=rankT(A.first)*1e4+A.fy,rb=rankT(B.first)*1e4+B.fy;
+  const rows=[["Team",esc(T[A.team][0]),esc(T[B.team][0])],["Power type",PW[A.pw][0],PW[B.pw][0]],
+    ["First seen",`${esc(A.first)} (${A.fy})`,`${esc(B.first)} (${B.fy})`,ra<rb?0:rb<ra?1:-1,"First"],
+    ...(SAFE?[]:[["Latest",`${esc(A.last)} (${A.ly})`,`${esc(B.last)} (${B.ly})`]]),
+    ["Heroes met",`${na}`,`${nb}`,na>nb?0:nb>na?1:-1,"More"],
+    ["Avengers: Doomsday",dd(A),dd(B)],
+    ["sec","Their story so far"],
+    ...Object.keys(F).map(f=>[F[f][0],yn(A,f),yn(B,f)]),
+    ...(SAFE?[]:[["sec","Where they are now"],["Now",esc(NOW[A.id]||""),esc(NOW[B.id]||"")]])];
+  const table=`<div class="cmp-table" role="table" aria-label="${esc(A.name)} compared with ${esc(B.name)}"><div class="crow" role="row"><span role="columnheader"></span><span role="columnheader"><b>${esc(A.name)}</b></span><span role="columnheader"><b>${esc(B.name)}</b></span></div>${rows.map(r=>{if(r[0]==="sec")return`<div class="crow sec" role="row"><span role="cell">${r[1]}</span></div>`;const l=r.length>3?lead(r[3],r[4]):["",""];return`<div class="crow" role="row"><span role="rowheader">${r[0]}</span><span role="cell"${l[0]}>${r[1]}</span><span role="cell"${l[1]}>${r[2]}</span></div>`}).join("")}</div>`;
+  const both=[...adj[A.id].keys()].filter(x=>x!==B.id&&adj[B.id].has(x)&&vis(by[x])).map(x=>by[x]).sort((a,b)=>a.name.localeCompare(b.name));
+  const only=(X,Y)=>[...adj[X.id].keys()].filter(x=>x!==Y.id&&!adj[Y.id].has(x)&&vis(by[x])).map(x=>by[x]).sort((a,b)=>a.name.localeCompare(b.name));const oA=only(A,B),oB=only(B,A);
+  const gA=new Set(guide(A.id).map(r=>r.t)),tl=guide(B.id).filter(r=>gA.has(r.t));
+  const cg=common(A.id,B.id);
+  el.innerHTML=head+verdict+table+`<div class="cmp-grid">${[[A,B,oA],[B,A,oB]].map(([X,Y,L])=>`<div class="cbox"><h3>Only ${esc(X.name)} knows (${L.length})</h3><p>Heroes ${esc(X.name)} has met but ${esc(Y.name)} hasn't.</p>${L.length?`<div class="cchips">${L.map(cChip).join("")}</div>`:`<p>None. ${esc(Y.name)} has met everyone ${esc(X.name)} has.</p>`}</div>`).join("")}
+    <div class="cbox"><h3>Heroes they both know (${both.length})</h3><p>Heroes that both ${esc(A.name)} and ${esc(B.name)} have met.</p>${both.length?`<div class="cchips">${both.map(cChip).join("")}</div>`:`<p>No friends in common yet.</p>`}</div>
+    <div class="cbox"><h3>Titles with both of them (${tl.length})</h3><p>From each hero's watch guide. Small cameos may be missing.</p>${tl.length?`<ul class="ctitles">${tl.map(r=>`<li><b>${esc(r.t.replace(" (Fox film)","").replace(" (December 2026)",""))}</b> <small>(${r.y}${r.t.includes("(Fox film)")?", Fox film":""})</small></li>`).join("")}</ul>`:`<p>No titles in common yet.</p>`}
+    ${cg.length?`<h3 style="margin-top:16px">Common ground</h3><div class="tags">${cg.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:""}</div>
+  </div>`}
+ca.addEventListener("change",()=>setCmp(ca.value,cb.value));cb.addEventListener("change",()=>setCmp(ca.value,cb.value));
+document.getElementById("cSwap").addEventListener("click",()=>setCmp(CMP.b,CMP.a));
+document.getElementById("cRand").addEventListener("click",()=>{const L=HS.filter(vis);let a,b;do{a=L[Math.floor(Math.random()*L.length)];b=L[Math.floor(Math.random()*L.length)]}while(a===b);setCmp(a.id,b.id)});
+document.getElementById("cmp").addEventListener("click",e=>{const g=e.target.closest("[data-cgo]");if(!g)return;showTab("map");select(g.dataset.cgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"})});
+document.getElementById("toCmp").addEventListener("click",()=>{if(pa.value!==pb.value)setCmp(pa.value,pb.value);showTab("compare");scrollTo({top:document.querySelector(".jump").offsetTop})});
+renderCompare();
+
+/* six degrees */
+const sa=document.getElementById("sa"),sb=document.getElementById("sb");sa.innerHTML=opts;sb.innerHTML=opts;
+const SIX={a:null,b:null,chain:[],par:0,diff:2,q:"",hint:null,end:null,counted:false};
+let sixSt={played:0,won:0,perfect:0,streak:0,best:0};try{Object.assign(sixSt,JSON.parse(localStorage.getItem("mcuSix")||"{}"))}catch(e){}
+const sixSave=()=>{try{localStorage.setItem("mcuSix",JSON.stringify(sixSt))}catch(e){}};
+function sixStart(a,b){const d=dist(a).d[b];if(!d||a===b)return false;Object.assign(SIX,{a,b,chain:[a],par:d,q:"",hint:null,end:null,counted:false});sa.value=a;sb.value=b;renderSix();return true}
+function sixNew(){const want=SIX.diff,L=HS.filter(h=>adj[h.id].size);
+  for(let k=0;k<400;k++){const a=L[Math.floor(Math.random()*L.length)],d=dist(a.id).d,c=L.filter(h=>want===1?d[h.id]===2:want===2?d[h.id]===3:d[h.id]>=4&&d[h.id]<=6);if(c.length){sixStart(a.id,c[Math.floor(Math.random()*c.length)].id);return}}
+  for(let k=0;k<400;k++){const a=L[Math.floor(Math.random()*L.length)],d=dist(a.id).d,c=L.filter(h=>d[h.id]>=2);if(c.length){sixStart(a.id,c[Math.floor(Math.random()*c.length)].id);return}}}
+function sixFinish(win){SIX.end=win?"win":"lost";if(!SIX.counted){SIX.counted=true;sixSt.played++;if(win){sixSt.won++;sixSt.streak++;sixSt.best=Math.max(sixSt.best,sixSt.streak);if(SIX.chain.length-1===SIX.par)sixSt.perfect++}else sixSt.streak=0;sixSave()}}
+function sixMove(id){if(SIX.end)return;const cur=SIX.chain[SIX.chain.length-1];if(!adj[cur].has(id)||SIX.chain.includes(id))return;SIX.chain.push(id);SIX.q="";SIX.hint=null;if(id===SIX.b)sixFinish(true);else if(SIX.chain.length-1>=6)sixFinish(false);renderSix()}
+const sixNote=(x,y)=>{const e=adj[x].get(y),m=e.m[0];return`${m.f?m.t.replace(" (Fox film)",", Fox film"):m.t} (${m.y}): ${m.n}`};
+function renderSix(){const el=document.getElementById("six");if(!el)return;
+  document.querySelectorAll("[data-sixd]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.sixd===SIX.diff));
+  document.getElementById("sixStats").textContent=sixSt.played?`Won ${sixSt.won} of ${sixSt.played} · Perfect ${sixSt.perfect} · Streak ${sixSt.streak} (best ${sixSt.best})`:"";
+  if(!SIX.a){el.innerHTML="";return}
+  const A=by[SIX.a],B=by[SIX.b],steps=SIX.chain.length-1,cur=SIX.chain[SIX.chain.length-1];
+  const head=`<div class="six-head"><div class="cmp-card">${cPoster(A)}<h3>${esc(A.name)}</h3><p>Start</p></div><div class="six-arrow">Shortest route<b>${SIX.par}</b>step${SIX.par===1?"":"s"}</div><div class="cmp-card">${cPoster(B)}<h3>${esc(B.name)}</h3><p>Target</p></div></div>`;
+  const chain=`<ol class="six-chain">${SIX.chain.map((id,i)=>`<li>${emb(by[id])}<span><b>${i?`Step ${i}: `:"Start: "}${esc(full(by[id]))}</b>${i?`<small>${esc(sixNote(SIX.chain[i-1],id))}</small>`:""}</span></li>`).join("")}</ol>`;
+  const bar=`<div class="six-steps" aria-label="${steps} of 6 steps used">${[1,2,3,4,5,6].map(i=>`<i class="${i<=steps?"on":""}"></i>`).join("")}</div>`;
+  if(SIX.end){const best=path(SIX.a,SIX.b),win=SIX.end==="win",perfect=win&&steps===SIX.par;
+    el.innerHTML=head+`<div class="six-board six-end${win?"":" lost"}"><strong>${win?(perfect?"Perfect!":"You made it!"):"Out of steps"}</strong><p>${win?(perfect?`You found the shortest route: ${steps} step${steps===1?"":"s"}.`:`You got there in ${steps} steps. The shortest route takes ${SIX.par}.`):`Six steps used and no ${esc(B.name)} yet. The shortest route takes ${SIX.par}.`}</p>${bar}${chain}
+    ${perfect?"":`<h3 style="margin-top:14px">Shortest route</h3><div class="cpath">${best.map(id=>`<span class="cchip">${emb(by[id])}${esc(by[id].name)}</span>`).join('<span class="arr" aria-hidden="true">&rarr;</span>')}</div>`}
+    <div class="six-row"><button class="btn" data-sixact="new">Play again</button><button class="pbtn" data-sixact="retry">Try the same pair again</button></div></div>`;return}
+  const nb=[...adj[cur].keys()].map(x=>by[x]).filter(h=>!SIX.q||(h.name+" "+h.real).toLowerCase().includes(SIX.q)).sort((a,b)=>a.name.localeCompare(b.name));
+  el.innerHTML=head+`<div class="six-board"><h3>Step ${steps+1} of 6</h3>${bar}${chain}
+    <div class="six-pick"><input id="sixQ" type="search" placeholder="Search who ${esc(by[cur].name)} has met" aria-label="Search heroes" value="${esc(SIX.q)}"><button class="pbtn" data-sixact="undo"${steps?"":" disabled"}>Undo</button><button class="pbtn" data-sixact="hint">Hint</button><button class="pbtn" data-sixact="give">Give up</button></div>
+    <p class="note" style="margin:0 0 8px">${esc(by[cur].name)} has met ${adj[cur].size} hero${adj[cur].size===1?"":"es"}. Pick the next step:</p>
+    <div class="six-opts" id="sixOpts">${nb.length?nb.map(h=>`<button class="cchip${SIX.hint===h.id?" hint":""}" data-six="${h.id}"${SIX.chain.includes(h.id)?" disabled":""}>${emb(h)}${esc(h.name)}</button>`).join(""):`<p class="note">No one matches that search.</p>`}</div></div>`}
+document.getElementById("six").addEventListener("input",e=>{if(e.target.id!=="sixQ")return;SIX.q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderSix();const q=document.getElementById("sixQ");q.focus();q.setSelectionRange(pos,pos)});
+document.getElementById("six").addEventListener("click",e=>{const c=e.target.closest("[data-six]");if(c){sixMove(c.dataset.six);return}
+  const a=e.target.closest("[data-sixact]");if(!a)return;const k=a.dataset.sixact;
+  if(k==="new")sixNew();else if(k==="retry")sixStart(SIX.a,SIX.b);
+  else if(k==="undo"&&SIX.chain.length>1){SIX.chain.pop();SIX.hint=null;renderSix()}
+  else if(k==="give")sixFinish(false),renderSix();
+  else if(k==="hint"){const cur=SIX.chain[SIX.chain.length-1],p=path(cur,SIX.b);if(p&&p.length>1){SIX.hint=p[1];SIX.q="";renderSix()}}});
+document.querySelector(".six-bar").addEventListener("click",e=>{const d=e.target.closest("[data-sixd]");if(d){if(+d.dataset.sixd!==SIX.diff){SIX.diff=+d.dataset.sixd;sixNew()}return}if(e.target.closest("#sixNew"))sixNew()});
+document.getElementById("sixGo").addEventListener("click",()=>{const m=document.getElementById("sixOwnMsg");m.textContent=sa.value===sb.value?"Pick two different heroes.":adj[sa.value].has(sb.value)?"These two have already met. Pick two who haven't.":sixStart(sa.value,sb.value)?"":"These two aren't linked at all yet, so there is no route."});
+sixNew();
+
+/* games: mode switch */
+let GM="six";try{GM=sessionStorage.getItem("mcuGame")||"six"}catch(e){}
+function setGM(m){GM=m;for(const k of ["six","quiz","team"]){document.getElementById("gm-"+k).hidden=k!==m}document.querySelectorAll("[data-gm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gm===m));try{sessionStorage.setItem("mcuGame",m)}catch(e){}if(m==="quiz"&&!QZ.a&&QZ.mode==="free")qzNext();renderQuiz();renderTeam()}
+document.querySelector(".gmodes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b&&b.dataset.gm!==GM)setGM(b.dataset.gm)});
+
+/* have they met quiz */
+const QZ={mode:"free",a:null,b:null,ans:null,score:0,total:0,streak:0};
+let qzSt={best:0,days:{}};try{Object.assign(qzSt,JSON.parse(localStorage.getItem("mcuQuiz")||"{}"))}catch(e){}
+const qzSave=()=>{try{localStorage.setItem("mcuQuiz",JSON.stringify(qzSt))}catch(e){}};
+const rngOf=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function qzPair(rng,avoid){const L=HS.filter(h=>adj[h.id].size);
+  for(let k=0;k<600;k++){const a=L[Math.floor(rng()*L.length)],met=rng()<.5;let c;
+    if(met)c=[...adj[a.id].keys()];else{const d=dist(a.id).d;c=L.filter(h=>h.id!==a.id&&!adj[a.id].has(h.id)&&(d[h.id]===2||h.team===a.team)).map(h=>h.id)}
+    if(!c.length)continue;const b=c[Math.floor(rng()*c.length)],key=[a.id,b].sort().join("-");if(avoid&&avoid.has(key))continue;if(avoid)avoid.add(key);return rng()<.5?[a.id,b]:[b,a.id]}}
+function dailySet(){const s=today();let h=0;for(const c of s+"|"+HS.length)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const r=rngOf(h),av=new Set();return[...Array(10)].map(()=>qzPair(r,av))}
+let DAILY=null;
+function dayRec(){const k=today();if(!qzSt.days[k])qzSt.days[k]={res:[]};for(const d of Object.keys(qzSt.days))if(d<k&&Object.keys(qzSt.days).length>30)delete qzSt.days[d];return qzSt.days[k]}
+function qzNext(){if(QZ.mode==="free"){const p=qzPair(Math.random);QZ.a=p[0];QZ.b=p[1];QZ.ans=null}else{DAILY=DAILY||dailySet();const r=dayRec(),i=r.res.length;if(i<10){QZ.a=DAILY[i][0];QZ.b=DAILY[i][1]}QZ.ans=null}renderQuiz()}
+function qzAnswer(yes){if(QZ.ans!==null||!QZ.a)return;const met=adj[QZ.a].has(QZ.b),ok=yes===met;QZ.ans={yes,ok};
+  if(QZ.mode==="free"){QZ.total++;if(ok){QZ.score++;QZ.streak++;qzSt.best=Math.max(qzSt.best,QZ.streak)}else QZ.streak=0;qzSave()}
+  else{const r=dayRec();if(r.res.length<10){r.res.push(ok);qzSave()}}renderQuiz()}
+function qzReveal(){const A=by[QZ.a],B=by[QZ.b],e=adj[A.id].get(B.id),ttl=x=>x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")";
+  if(e)return`<strong>Yes, they have met</strong><ol>${e.m.map(x=>`<li><b>${esc(ttl(x))}.</b> ${esc(x.n)}.</li>`).join("")}</ol>`;
+  const p=path(A.id,B.id);return`<strong>No, they have never met</strong>${p?`<p>Closest link:</p><div class="cpath">${p.map(id=>`<span class="cchip">${emb(by[id])}${esc(by[id].name)}</span>`).join('<span class="arr" aria-hidden="true">&rarr;</span>')}</div>`:"<p>They aren't linked at all yet.</p>"}`}
+function renderQuiz(){const el=document.getElementById("quiz");if(!el)return;
+  document.querySelectorAll("[data-qzm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.qzm===QZ.mode));
+  const stats=document.getElementById("qzStats");
+  if(QZ.mode==="daily"){DAILY=DAILY||dailySet();const r=dayRec();
+    stats.textContent=`Daily challenge for ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"})}. Same 10 questions for everyone, new ones every day.`;
+    const dots=`<div class="qz-dots" aria-label="${r.res.length} of 10 answered">${[...Array(10)].map((_,i)=>`<i class="${i<r.res.length?(r.res[i]?"ok":"bad"):i===r.res.length?"now":""}"></i>`).join("")}</div>`;
+    if(r.res.length>=10&&QZ.ans===null){const n=r.res.filter(Boolean).length,txt=`MCU Hero Tracker: Have they met? ${today()}\n${n}/10 ${r.res.map(x=>x?"🟩":"🟥").join("")}`;
+      el.innerHTML=`<div class="six-board six-end${n>=6?"":" lost"}" style="text-align:center"><strong>You got ${n} of 10</strong>${dots}<p>${n===10?"Flawless. You know the MCU inside out.":n>=8?"Great score!":n>=5?"Not bad at all.":"Tough one today."} Come back tomorrow for 10 new questions.</p><div class="qz-share" id="qzShare">${esc(txt)}</div><div class="six-row" style="justify-content:center"><button class="btn" id="qzCopy">Copy my result</button><button class="pbtn" data-qzm="free">Keep playing in free play</button></div></div>`;return}
+    if(!QZ.a||QZ.ans===null&&(QZ.a!==DAILY[Math.min(r.res.length,9)][0]||QZ.b!==DAILY[Math.min(r.res.length,9)][1])){const i=Math.min(r.res.length,9);QZ.a=DAILY[i][0];QZ.b=DAILY[i][1]}
+    el.innerHTML=qzCard(dots,`Question ${Math.min(r.res.length+(QZ.ans?0:1),10)} of 10`);return}
+  stats.textContent=QZ.total?`Score ${QZ.score} of ${QZ.total} · Streak ${QZ.streak} · Best streak ${qzSt.best}`:qzSt.best?`Best streak ${qzSt.best}`:"";
+  if(!QZ.a){const p=qzPair(Math.random);QZ.a=p[0];QZ.b=p[1]}
+  el.innerHTML=qzCard("","")}
+function qzCard(top,label){const A=by[QZ.a],B=by[QZ.b],an=QZ.ans,last=QZ.mode==="daily"&&dayRec().res.length>=10;
+  return`${top}<div class="six-head"><div class="cmp-card">${cPoster(A)}<h3>${esc(A.name)}</h3><p>${esc(A.real===A.name?T[A.team][0]:A.real)}</p></div><span class="vs" aria-hidden="true">?</span><div class="cmp-card">${cPoster(B)}<h3>${esc(B.name)}</h3><p>${esc(B.real===B.name?T[B.team][0]:B.real)}</p></div></div>
+  ${an===null?`<p class="qz-q">${label?esc(label)+": ":""}Have ${esc(A.name)} and ${esc(B.name)} met?</p><div class="qz-btns"><button class="qz-yes" data-qa="1">Yes</button><button class="qz-no" data-qa="0">No</button></div><p class="qz-keys">Tip: press Y or N on your keyboard.</p>`
+  :`<div class="cmp-verdict${adj[A.id].has(B.id)?"":" no"}"><span class="qz-mark ${an.ok?"ok":"bad"}">${an.ok?"Correct!":"Wrong"}</span>${qzReveal()}</div><div class="qz-btns"><button class="qz-yes" id="qzNextB">${last?"See my score":"Next"}</button></div><p class="qz-keys">Tip: press Enter for the next one.</p>`}`}
+document.getElementById("gm-quiz").addEventListener("click",e=>{const m=e.target.closest("[data-qzm]");if(m){if(m.dataset.qzm!==QZ.mode){QZ.mode=m.dataset.qzm;QZ.a=null;QZ.ans=null;if(QZ.mode==="free")qzNext();else renderQuiz()}return}
+  const a=e.target.closest("[data-qa]");if(a){qzAnswer(a.dataset.qa==="1");return}
+  if(e.target.closest("#qzNextB")){QZ.ans=null;qzNext();return}
+  if(e.target.closest("#qzCopy")){const t=document.getElementById("qzShare").textContent,b=e.target.closest("#qzCopy");const done=()=>b.textContent="Copied!";try{navigator.clipboard.writeText(t).then(done,()=>{b.textContent="Select the text above and copy it"})}catch(err){b.textContent="Select the text above and copy it"}}});
+document.addEventListener("keydown",e=>{if(GM!=="quiz"||document.getElementById("six-sec").hidden||e.target.closest("input,select,textarea")||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+  if(QZ.ans===null&&(k==="y"||k==="n")){qzAnswer(k==="y");e.preventDefault()}else if(QZ.ans!==null&&k==="enter"){QZ.ans=null;qzNext();e.preventDefault()}});
+
+/* team builder */
+let TEAM=[];try{TEAM=JSON.parse(localStorage.getItem("mcuTeam")||"[]").filter(id=>by[id]).slice(0,5)}catch(e){}
+const TM={q:""};const tmSave=()=>{try{localStorage.setItem("mcuTeam",JSON.stringify(TEAM))}catch(e){}};
+const CHEM=[[100,"Perfect chemistry","Every single one of them has fought beside or against the others."],[80,"Like family","Almost everyone here already knows each other."],[60,"Solid team","Most of them have met. A few new handshakes needed."],[40,"Getting along","Half the team are already friends. The rest will need a team-up movie."],[20,"Awkward first day","Lots of introductions needed before the first mission."],[0,"Total strangers","Hardly anyone here has met. That's a whole new movie."]];
+function renderTeam(){const el=document.getElementById("team");if(!el)return;TEAM=TEAM.filter(id=>by[id]);
+  const slots=`<div class="tm-slots">${[0,1,2,3,4].map(i=>{const id=TEAM[i];if(!id)return`<div class="tm-slot"><span class="tm-empty">Slot ${i+1}</span></div>`;const h=by[id];return`<div class="tm-slot">${cPoster(h)}<button class="tm-x" data-tmx="${id}" aria-label="Remove ${esc(h.name)}">&times;</button><b>${esc(h.name)}</b></div>`}).join("")}</div>`;
+  const bar=`<div class="six-row" style="margin:0 0 18px"><button class="btn" data-tma="rand">Random team</button><button class="pbtn" data-tma="clear"${TEAM.length?"":" disabled"}>Clear team</button></div>`;
+  let score="";
+  if(TEAM.length>=2){const pr=[];for(let i=0;i<TEAM.length;i++)for(let j=i+1;j<TEAM.length;j++)pr.push([TEAM[i],TEAM[j]]);
+    const m=pr.filter(([a,b])=>adj[a].has(b)).length,pct=Math.round(m/pr.length*100),c=CHEM.find(x=>pct>=x[0]);
+    const H=TEAM.map(id=>by[id]),cnt=f=>H.filter(h=>h.flags.includes(f)).length,pw=new Set(H.map(h=>h.pw)).size,tms=new Set(H.map(h=>h.team)).size,dd=H.filter(h=>DD[h.id]).length,dead=H.filter(h=>h.flags.includes("D"));
+    const ttl=x=>(x.f?x.t.replace(" (Fox film)",", Fox film"):x.t)+" ("+x.y+")";
+    const rows=pr.sort((x,y)=>adj[y[0]].has(y[1])-adj[x[0]].has(x[1])).map(([a,b])=>{const e=adj[a].get(b),d=e?0:(dist(a).d[b]||0);return`<li><span class="pe">${emb(by[a])}${emb(by[b])}</span><span><b>${esc(by[a].name)} and ${esc(by[b].name)}</b><small>${e?`<span class="tm-ok">Met</span> in ${esc(ttl(e.m[0]))}`:`<span class="tm-no">Never met</span>${d?` · ${d-1} hero${d-1===1?"":"es"} in between`:" · not linked at all yet"}`}</small></span></li>`}).join("");
+    score=`<div class="cmp-grid" style="margin-bottom:18px"><div class="cbox"><div class="tm-score"><span class="tm-num">${pct}%</span><strong>${c[1]}</strong><div class="tm-meter" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="note" style="margin:0">${m} of ${pr.length} pairs have met. ${c[2]}</span></div>
+      <h3 style="margin-top:18px">Team facts</h3><div class="tm-facts"><span>${pw} power type${pw===1?"":"s"}</span><span>From ${tms} team${tms===1?"":"s"}</span><span>${cnt("S")} been to space</span><span>${cnt("I")} held a Stone</span><span>${dd} in Doomsday</span>${dead.length?`<span>Fallen: ${dead.map(h=>esc(h.name)).join(", ")}</span>`:""}</div></div>
+      <div class="cbox"><h3>Every pair</h3><ul class="tm-pairs">${rows}</ul></div></div>`}
+  const pool=HS.filter(h=>vis(h)&&!TEAM.includes(h.id));
+  const fit=h=>TEAM.filter(id=>adj[h.id].has(id)).length;
+  const best=TEAM.length&&TEAM.length<5?pool.map(h=>({h,n:fit(h)})).filter(x=>x.n).sort((a,b)=>b.n-a.n||adj[b.h.id].size-adj[a.h.id].size).slice(0,8):[];
+  const list=pool.filter(h=>!TM.q||(h.name+" "+h.real).toLowerCase().includes(TM.q)).sort((a,b)=>a.name.localeCompare(b.name));
+  const pick=TEAM.length<5?`<div class="six-board">${best.length?`<h3>Best next picks</h3><p class="note" style="margin:0 0 10px">These heroes have met the most of your team.</p><div class="cchips" style="margin-bottom:16px">${best.map(({h,n})=>`<button class="cchip" data-tmadd="${h.id}">${emb(h)}${esc(h.name)} <small style="color:var(--muted);font-weight:400">met ${n} of ${TEAM.length}</small></button>`).join("")}</div>`:""}
+    <h3>${TEAM.length?"Add another hero":"Pick your first hero"}</h3><div class="six-pick" style="margin-top:6px"><input id="tmQ" type="search" placeholder="Search a name" aria-label="Search heroes" value="${esc(TM.q)}"></div>
+    <div class="six-opts">${list.length?list.map(h=>`<button class="cchip" data-tmadd="${h.id}">${emb(h)}${esc(h.name)}</button>`).join(""):`<p class="note">No one matches that search.</p>`}</div></div>`:`<p class="note">Your team is full. Remove someone to try a different hero.</p>`;
+  el.innerHTML=slots+bar+score+pick}
+function tmSet(t){TEAM=t;tmSave();renderTeam()}
+document.getElementById("team").addEventListener("click",e=>{const a=e.target.closest("[data-tmadd]");if(a){if(TEAM.length<5&&!TEAM.includes(a.dataset.tmadd)){TM.q="";tmSet([...TEAM,a.dataset.tmadd])}return}
+  const x=e.target.closest("[data-tmx]");if(x){tmSet(TEAM.filter(id=>id!==x.dataset.tmx));return}
+  const b=e.target.closest("[data-tma]");if(!b)return;if(b.dataset.tma==="clear")tmSet([]);else{const L=HS.filter(vis);const t=[];while(t.length<5){const h=L[Math.floor(Math.random()*L.length)];if(!t.includes(h.id))t.push(h.id)}tmSet(t)}});
+document.getElementById("team").addEventListener("input",e=>{if(e.target.id!=="tmQ")return;TM.q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderTeam();const q=document.getElementById("tmQ");q.focus();q.setSelectionRange(pos,pos)});
+setGM(GM);
+const PL=[
+["asgard","Asgard","realm","Thor's home, the throne world of the Nine Realms, until Surtur destroyed it.",[["Thor",2011,"thor loki"],["Thor: Ragnarok",2017,"bruce valk"],["Avengers: Endgame",2019,"rocket"]]],
+["jotunheim","Jotunheim","realm","Frozen home of the Frost Giants, and Loki's real birthplace.",[["Thor",2011,"thor loki"]]],
+["svartalfheim","Svartalfheim","realm","Dark world of the Dark Elves, where Thor and Loki fought Malekith.",[["Thor: The Dark World",2013,"thor loki"]]],
+["vanaheim","Vanaheim","realm","Realm where Thor ended a war at the start of The Dark World.",[["Thor: The Dark World",2013,"thor"]]],
+["muspelheim","Muspelheim","realm","Fire realm of Surtur, where Thor was held in a cage.",[["Thor: Ragnarok",2017,"thor"]]],
+["nidavellir","Nidavellir","realm","Dwarf forge around a dying star, where Stormbreaker was made.",[["Avengers: Infinity War",2018,"thor rocket groot"]]],
+["titan","Titan","space","Thanos's ruined home world, site of the fight to take the Gauntlet.",[["Avengers: Infinity War",2018,"tony peter strange quill drax mantis nebula"]]],
+["vormir","Vormir","space","Home of the Soul Stone. A soul must be given to get it.",[["Avengers: Infinity War",2018,"gamora"],["Avengers: Endgame",2019,"nat clint"]]],
+["garden","The Garden","space","The farm planet where Thanos retired, and where Thor took his head.",[["Avengers: Endgame",2019,"thor steve nat bruce rhodey carol rocket nebula"]]],
+["sakaar","Sakaar","space","Junk planet ruled by the Grandmaster, home of the arena.",[["Thor: Ragnarok",2017,"thor bruce loki valk"]]],
+["xandar","Xandar","space","Home of the Nova Corps, saved from Ronan by the Guardians.",[["Guardians of the Galaxy",2014,"quill gamora drax rocket groot nebula"]]],
+["kyln","The Kyln","space","Space prison where the Guardians first teamed up.",[["Guardians of the Galaxy",2014,"quill gamora drax rocket groot"]]],
+["morag","Morag","space","Empty water planet where Quill found the Power Stone.",[["Guardians of the Galaxy",2014,"quill"],["Avengers: Endgame",2019,"rhodey nebula"]]],
+["knowhere","Knowhere","space","Mining colony built inside a giant head, later the Guardians' base.",[["Guardians of the Galaxy",2014,"quill gamora drax rocket groot"],["Avengers: Infinity War",2018,"mantis"],["Guardians of the Galaxy Vol. 3",2023,"nebula kraglin cosmo warlock"]]],
+["sovereign","Sovereign","space","Golden planet of the Sovereign, who hired and then hunted the Guardians.",[["Guardians of the Galaxy Vol. 2",2017,"quill gamora drax rocket groot nebula"]]],
+["berhert","Berhert","space","Forest planet where the Guardians crash-landed.",[["Guardians of the Galaxy Vol. 2",2017,"quill gamora drax rocket groot nebula"]]],
+["contraxia","Contraxia","space","Snowy pleasure planet where the Ravagers stop.",[["Guardians of the Galaxy Vol. 2",2017,"kraglin"]]],
+["ego","Ego's planet","space","A living planet that was also Quill's father.",[["Guardians of the Galaxy Vol. 2",2017,"quill gamora drax mantis nebula rocket groot kraglin"]]],
+["counterearth","Counter-Earth","space","A copy of Earth built by the High Evolutionary.",[["Guardians of the Galaxy Vol. 3",2023,"quill drax mantis nebula gamora groot"]]],
+["hala","Hala","space","Capital world of the Kree Empire.",[["Captain Marvel",2019,"carol"]]],
+["torfa","Torfa","space","Kree outpost where Carol was captured by Skrulls.",[["Captain Marvel",2019,"carol"]]],
+["tarnax","Tarnax","space","A Skrull refugee planet attacked by Dar-Benn.",[["The Marvels",2023,"carol kamala monica"]]],
+["aladna","Aladna","space","A planet where people speak in song, and Carol is a princess.",[["The Marvels",2023,"carol kamala monica"]]],
+["omnipotence","Omnipotence City","space","Golden city of the gods, home of Zeus.",[["Thor: Love and Thunder",2022,"thor valk"]]],
+["eternity","Eternity's altar","space","At the centre of the universe, where one wish can be granted.",[["Thor: Love and Thunder",2022,"thor love"]]],
+["galactus","Galactus's worldship","space","The giant ship of Galactus, the planet eater.",[["The Fantastic Four: First Steps",2025,"reed sue johnny ben surfer"]]],
+["quantum","Quantum Realm","dim","A hidden world below the subatomic level, outside normal time.",[["Ant-Man",2015,"scott"],["Ant-Man and the Wasp",2018,"janet"],["Avengers: Endgame",2019,"tony steve nat bruce clint rhodey nebula rocket"],["Ant-Man and the Wasp: Quantumania",2023,"hope hank cassie"]]],
+["dark","Dark Dimension","dim","Timeless home of Dormammu, where Strange bargained by dying again and again.",[["Doctor Strange",2016,"strange"]]],
+["mirror","Mirror Dimension","dim","A copy of the real world that sorcerers can bend and fold.",[["Doctor Strange",2016,"strange"],["Spider-Man: No Way Home",2021,"peter"]]],
+["ancestral","Ancestral Plane","dim","Where the Black Panthers meet their ancestors.",[["Black Panther",2018,"tchalla"],["Black Panther: Wakanda Forever",2022,"shuri"]]],
+["talo","Ta Lo","dim","Hidden magical village, home of Shang-Chi's mother.",[["Shang-Chi and the Legend of the Ten Rings",2021,"shang"]]],
+["duat","The Duat","dim","The Egyptian afterlife, where hearts are weighed.",[["Moon Knight",2022,"moon"]]],
+["witchesroad","The Witches' Road","dim","A magical road of trials that grants a witch's wish at the end.",[["Agatha All Along",2024,"agatha billy"]]],
+["shadow","Shadow Realm","dim","Gorr's colourless realm, where he hid the kidnapped children.",[["Thor: Love and Thunder",2022,"thor valk"]]],
+["tva","The TVA","dim","Time Variance Authority, outside time, guarding the Sacred Timeline.",[["Loki",2021,"loki sylvie mobius"],["Deadpool & Wolverine",2024,"deadpool wolverine"]]],
+["void","The Void","dim","Where the TVA throws pruned things, guarded by Alioth.",[["Loki",2021,"loki sylvie mobius"],["Deadpool & Wolverine",2024,"deadpool wolverine laura blade elektra gambit"]]],
+["lamentis","Lamentis-1","dim","A moon about to be crushed by its planet, deep in the past.",[["Loki",2021,"loki sylvie"]]],
+["citadel","Citadel at the End of Time","dim","Home of He Who Remains, at the end of all timelines.",[["Loki",2021,"loki sylvie"]]],
+["e838","Earth-838","dim","Another universe, home of the Illuminati.",[["Doctor Strange in the Multiverse of Madness",2022,"strange america"]]]
+];
+
+/* places */
+const PK={realm:["Nine Realms","#d4a100"],space:["Planets and space","#29b6f6"],dim:["Other dimensions","#a46bff"]};
+const PLS=PL.map(([id,name,kind,blurb,v])=>({id,name,kind,blurb,v:v.filter(x=>seen(x[0])).map(([t,y,ids])=>({t,y,ids:ids.split(" ").filter(i=>by[i])})).filter(x=>x.ids.length)})).filter(p=>p.v.length);
+PLS.forEach(p=>p.heroes=[...new Set(p.v.flatMap(x=>x.ids))]);
+const TRAV={};PLS.forEach(p=>p.heroes.forEach(h=>(TRAV[h]=TRAV[h]||[]).push(p.id)));
+const plSel={place:null,hero:""};
+const plHeroSel=document.getElementById("plHero");
+plHeroSel.innerHTML=`<option value="">Pick a hero to see where they have been</option>`+[...HS].filter(h=>TRAV[h.id]).sort((a,b)=>a.name.localeCompare(b.name)).map(h=>`<option value="${h.id}">${esc(full(h))} (${TRAV[h.id].length})</option>`).join("");
+function plLayout(){const W=1000,H=640,cx=W/2,cy=H/2,out={},ranges={realm:[150,235],dim:[245,390],space:[-160,140]};
+  const seg={realm:[198,330],space:[-45,140],dim:[150,195]};
+  for(const k of Object.keys(PK)){const L=PLS.filter(p=>p.kind===k);}
+  const order=[...PLS.filter(p=>p.kind==="space"),...PLS.filter(p=>p.kind==="dim"),...PLS.filter(p=>p.kind==="realm")];
+  const n=order.length;order.forEach((p,i)=>{const a=(-90+360*i/n)*Math.PI/180,r=i%2?1:.74;out[p.id]={x:cx+Math.cos(a)*400*r,y:cy+Math.sin(a)*262*r}});return{W,H,cx,cy,pos:out}}
+const PLY=plLayout();
+function renderPlaces(){const map=document.getElementById("plMap");if(!map)return;const{W,H,cx,cy,pos}=PLY,hero=plSel.hero,mine=new Set(hero?TRAV[hero]||[]:[]);
+  const rr=p=>9+Math.sqrt(p.heroes.length)*4.2;
+  const planet=p=>{const c=PK[p.kind][1],r=rr(p);return p.kind==="dim"?`<circle class="b" r="${r}" fill="url(#gd)" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3"/><circle r="${r*.45}" fill="none" stroke="${c}" stroke-opacity=".7"/>`:p.kind==="realm"?`<circle class="b" r="${r}" fill="url(#gr)" stroke="${c}" stroke-width="1.5"/>`:`<circle class="b" r="${r}" fill="url(#gs)" stroke="${c}" stroke-width="1.5"/>`};
+  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of places the heroes have visited"><defs>
+    <radialGradient id="gs" cx=".35" cy=".35"><stop offset="0" stop-color="#bfe9ff"/><stop offset=".55" stop-color="#1e88c9"/><stop offset="1" stop-color="#0b2a44"/></radialGradient>
+    <radialGradient id="gr" cx=".35" cy=".35"><stop offset="0" stop-color="#fff1b8"/><stop offset=".55" stop-color="#c99600"/><stop offset="1" stop-color="#3f2c00"/></radialGradient>
+    <radialGradient id="gd"><stop offset="0" stop-color="#2a1550"/><stop offset=".7" stop-color="#5b2db3"/><stop offset="1" stop-color="#160a2e"/></radialGradient>
+    <radialGradient id="ge" cx=".35" cy=".35"><stop offset="0" stop-color="#d7ffe0"/><stop offset=".5" stop-color="#2d8bd6"/><stop offset=".8" stop-color="#1c6b3a"/><stop offset="1" stop-color="#062033"/></radialGradient></defs>
+    ${[...Array(70)].map((_,i)=>{const r=rngOf(i*977+13);return`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*H).toFixed(0)}" r="${(r()*1.3+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.5+.15).toFixed(2)}"/>`}).join("")}
+    ${PLS.map(p=>`<line class="lk${mine.has(p.id)||plSel.place===p.id?" on":""}" x1="${cx}" y1="${cy}" x2="${pos[p.id].x.toFixed(1)}" y2="${pos[p.id].y.toFixed(1)}"/>`).join("")}
+    <g transform="translate(${cx} ${cy})"><circle r="34" fill="url(#ge)" stroke="#9fd3ff" stroke-width="1.5"/><text y="56" text-anchor="middle" fill="#e9e6ee" style="font:600 15px Archivo,sans-serif">Earth</text></g>
+    ${PLS.map(p=>{const q=pos[p.id],on=!hero||mine.has(p.id);return`<g class="pn${on?"":" dim"}${plSel.place===p.id?" sel":""}" data-pl="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}, ${p.heroes.length} hero${p.heroes.length===1?"":"es"}" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})">${planet(p)}<text y="${(rr(p)+16).toFixed(0)}" text-anchor="middle">${esc(p.name)}</text></g>`}).join("")}
+  </svg><div class="pl-key">${Object.values(PK).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>`;
+  const side=document.getElementById("plSide"),P=PLS.find(p=>p.id===plSel.place);
+  if(P){side.innerHTML=`<span class="pl-kind" style="background:${PK[P.kind][1]};color:#101014">${PK[P.kind][0]}</span><h3>${esc(P.name)}</h3><p class="note" style="margin:0">${esc(P.blurb)}</p><ol>${P.v.map(x=>`<li><small>${esc(x.t)} (${x.y})</small><div class="cchips">${x.ids.map(i=>`<button class="cchip" data-plgo="${i}">${emb(by[i])}${esc(by[i].name)}</button>`).join("")}</div></li>`).join("")}</ol>`}
+  else if(hero){const h=by[hero],L=(TRAV[hero]||[]).map(id=>PLS.find(p=>p.id===id));side.innerHTML=`<div class="who" style="margin-bottom:6px">${emb(h)}<div><h3 style="margin:0">${esc(h.name)}</h3><p class="note" style="margin:0">Has been to ${L.length} place${L.length===1?"":"s"} off Earth</p></div></div><ol>${L.map(p=>{const v=p.v.find(x=>x.ids.includes(hero));return`<li><button class="cchip" data-plpick="${p.id}" style="padding-left:12px">${esc(p.name)}</button><small style="margin:4px 0 0">${PK[p.kind][0]} · ${esc(v.t)} (${v.y})</small></li>`}).join("")}</ol><p style="margin:12px 0 0"><button class="pbtn" data-plgo="${hero}">Open ${esc(h.name)}'s file</button></p>`}
+  else{const top=Object.entries(TRAV).sort((a,b)=>b[1].length-a[1].length||by[a[0]].name.localeCompare(by[b[0]].name)).slice(0,5);side.innerHTML=`<h3>${PLS.length} places</h3><p class="note" style="margin:0 0 10px">Bigger planets had more hero visitors. Click one to see who went there.</p><h3 style="font-size:22px;margin-top:10px">Most travelled</h3><ol>${top.map(([id,l])=>`<li><button class="cchip" data-plhero="${id}">${emb(by[id])}${esc(by[id].name)}</button> <small style="display:inline;margin-left:6px">${l.length} places</small></li>`).join("")}</ol>`}
+  document.getElementById("plLists").innerHTML=Object.entries(PK).map(([k,[n,c]])=>{const L=PLS.filter(p=>p.kind===k).sort((a,b)=>b.heroes.length-a.heroes.length||a.name.localeCompare(b.name));return`<div class="cbox"><h3><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};margin-right:8px"></i>${n}</h3>${L.map(p=>`<button data-plpick="${p.id}" class="${hero&&!mine.has(p.id)?"dim":""}">${esc(p.name)}<span>${p.heroes.length} hero${p.heroes.length===1?"":"es"}</span></button>`).join("")}</div>`}).join("")}
+document.getElementById("places-sec").addEventListener("click",e=>{
+  const g=e.target.closest("[data-plgo]");if(g){showTab("map");select(g.dataset.plgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+  const hh=e.target.closest("[data-plhero]");if(hh){plSel.hero=hh.dataset.plhero;plSel.place=null;plHeroSel.value=plSel.hero;renderPlaces();return}
+  const p=e.target.closest("[data-pl],[data-plpick]");if(p){const id=p.dataset.pl||p.dataset.plpick;plSel.place=plSel.place===id&&p.dataset.pl?null:id;renderPlaces();if(p.dataset.plpick&&matchMedia("(max-width:900px)").matches)document.getElementById("plSide").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  if(e.target.closest("#plClear")){plSel.hero="";plSel.place=null;plHeroSel.value="";renderPlaces()}});
+document.getElementById("plMap").addEventListener("keydown",e=>{const p=e.target.closest("[data-pl]");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();p.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+plHeroSel.addEventListener("change",()=>{plSel.hero=plHeroSel.value;plSel.place=null;renderPlaces()});
+renderPlaces();
+
+/* stats */
+function renderStats(){const el=document.getElementById("statsBody");if(!el)return;
+  const deg=HS.map(h=>({h,n:adj[h.id].size})),tot=edges.length,pairsAll=N*(N-1)/2;
+  const bars=(L,max,cls)=>`<ol class="bars">${L.map((x,i)=>`<li><i>${i+1}</i>${x.h?`<button data-stgo="${x.h.id}">${emb(x.h)}<span>${esc(x.h.name)}</span></button>`:`<span class="bl"><span>${esc(x.label)}</span></span>`}<span class="tr"><i style="width:${Math.max(3,x.n/max*100)}%"></i></span><b>${x.n}</b></li>`).join("")}</ol>`;
+  const most=[...deg].sort((a,b)=>b.n-a.n||a.h.name.localeCompare(b.h.name)).slice(0,10);
+  const lonely=[...deg].sort((a,b)=>a.n-b.n||a.h.name.localeCompare(b.h.name)).slice(0,10);
+  const sur=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=HS[i].id,b=HS[j].id;if(adj[a].has(b))continue;let c=0;for(const k of adj[a].keys())if(adj[b].has(k))c++;if(c)sur.push({a,b,c})}
+  sur.sort((x,y)=>y.c-x.c||(adj[y.a].size+adj[y.b].size)-(adj[x.a].size+adj[x.b].size));
+  const trav=Object.entries(TRAV).map(([id,l])=>({h:by[id],n:l.length})).sort((a,b)=>b.n-a.n||a.h.name.localeCompare(b.h.name)).slice(0,10);
+  const tc={};edges.forEach(e=>e.m.forEach(x=>{const k=x.f?x.t.replace(" (Fox film)",", Fox"):x.t;tc[k]=tc[k]||new Set();tc[k].add(e.a+"-"+e.b)}));
+  const titles=Object.entries(tc).map(([t,s])=>({label:t,n:s.size})).sort((a,b)=>b.n-a.n||a.label.localeCompare(b.label)).slice(0,10);
+  let far={d:0};for(const h of HS){const d=dist(h.id).d;for(const[k,v] of Object.entries(d))if(v>far.d)far={a:h.id,b:k,d:v}}
+  const fp=far.d?path(far.a,far.b):null;
+  const teams=Object.entries(T).map(([k,t])=>{const L=HS.filter(h=>h.team===k);let p=0,m=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){p++;if(adj[L[i].id].has(L[j].id))m++}return{label:t[0],n:p?Math.round(m/p*100):0,size:L.length}}).filter(x=>x.size>1).sort((a,b)=>b.n-a.n);
+  const never=pairsAll-tot,space=HS.filter(h=>h.flags.includes("S")).length;
+  el.innerHTML=`<div class="st-nums"><div><b>${tot}</b><span>real meetings between ${N} heroes</span></div><div><b>${(tot*2/N).toFixed(1)}</b><span>heroes met on average</span></div><div><b>${Math.round(never/pairsAll*100)}%</b><span>of all hero pairs have never met</span></div><div><b>${space}</b><span>heroes have been to space</span></div></div>
+  <div class="st-grid">
+    <div class="cbox"><h3>Most connected</h3><p>Heroes who have really met the most other heroes.</p>${bars(most,most[0].n)}</div>
+    <div class="cbox"><h3>Loneliest heroes</h3><p>Heroes with the fewest real meetings so far.</p>${bars(lonely,Math.max(1,lonely[lonely.length-1].n))}</div>
+    <div class="cbox"><h3>Biggest "never met" surprises</h3><p>Pairs who have never met, even though they have the most friends in common.</p><ul class="st-pairs">${sur.slice(0,10).map(s=>`<li><button data-stcmp="${s.a} ${s.b}"><span class="pe">${emb(by[s.a])}${emb(by[s.b])}</span><span><b>${esc(by[s.a].name)} and ${esc(by[s.b].name)}</b><small>Both know ${s.c} of the same heroes</small></span></button></li>`).join("")}</ul></div>
+    <div class="cbox"><h3>Most travelled</h3><p>Heroes who have been to the most planets, realms and dimensions. <button class="pbtn" data-tab-jump="places" style="margin-left:4px;min-height:30px;padding:2px 10px">See the places</button></p>${bars(trav,trav[0].n)}</div>
+    <div class="cbox"><h3>Busiest titles</h3><p>Movies and shows with the most hero pairs meeting.</p>${bars(titles,titles[0].n)}</div>
+    <div class="cbox"><h3>Team chemistry</h3><p>For each team: the share of its heroes who have met each other.</p><ol class="bars">${teams.map((x,i)=>`<li><i>${i+1}</i><span class="bl"><span>${esc(x.label)}</span></span><span class="tr"><i style="width:${Math.max(3,x.n)}%"></i></span><b>${x.n}%</b></li>`).join("")}</ol></div>
+    ${fp?`<div class="cbox st-full"><h3>Furthest apart</h3><p>${esc(by[far.a].name)} and ${esc(by[far.b].name)} are the two linked heroes furthest from each other: ${far.d-1} heroes in between.</p><div class="cpath">${fp.map(id=>`<button class="cchip" data-stgo="${id}">${emb(by[id])}${esc(by[id].name)}</button>`).join('<span class="arr" aria-hidden="true">&rarr;</span>')}</div></div>`:""}
+  </div>`}
+document.getElementById("stats-sec").addEventListener("click",e=>{
+  const g=e.target.closest("[data-stgo]");if(g){showTab("map");select(g.dataset.stgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+  const c=e.target.closest("[data-stcmp]");if(c){const[a,b]=c.dataset.stcmp.split(" ");setCmp(a,b);showTab("compare");scrollTo({top:document.querySelector(".jump").offsetTop});return}
+  if(e.target.closest('[data-tab-jump="places"]')){showTab("places");scrollTo({top:document.querySelector(".jump").offsetTop})}});
+renderStats();
+
+/* doomsday predictions */
+const DOOM_DATE=new Date(2026,11,18);
+const DOOMREAL=null; /* after the movie: list of real first meetings, like ["thor-reed","sam-cyclops"] */
+let PRED={};try{PRED=JSON.parse(localStorage.getItem("mcuPred")||"{}")}catch(e){}
+const PS={show:"top",q:""};
+const predPairs=(()=>{const conf=Object.keys(DD).filter(id=>by[id]),o=[];for(let i=0;i<conf.length;i++)for(let j=i+1;j<conf.length;j++){const a=conf[i],b=conf[j];if(!adj[a].has(b))o.push({a,b,k:[a,b].sort().join("-"),c:common(a,b).length+(by[a].team!==by[b].team?0:-1)+(DD[a]==="c"&&DD[b]==="c"?1:0)})}return o.sort((x,y)=>y.c-x.c||by[x.a].name.localeCompare(by[y.a].name))})();
+function renderPred(){const box=document.getElementById("predList");if(!box)return;const real=DOOMREAL?new Set(DOOMREAL):null,out=new Date()>=DOOM_DATE,mine=Object.keys(PRED);
+  document.getElementById("predIntro").textContent=real?"The movie is out and the real first meetings are in. Here is how your guesses did.":out?"Avengers: Doomsday is out. Your picks stay open until the real first meetings are added to the tracker, then you get your score.":`Which heroes will meet for the first time in Avengers: Doomsday? Tap the pairs you think will really interact. Your picks are saved in this browser. Once the movie is out (December 18) and the real meetings are added, you'll see your score.`;
+  document.querySelectorAll("[data-pshow]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pshow===PS.show));document.getElementById("pshowTop").textContent=PUB&&PUB.people?"Top fan picks":"Most likely pairs";
+  let L=predPairs.filter(p=>PS.show!=="mine"||PRED[p.k]);if(PS.q)L=L.filter(p=>(by[p.a].name+" "+by[p.a].real+" "+by[p.b].name+" "+by[p.b].real).toLowerCase().includes(PS.q));if(PS.show==="top"&&PUB&&PUB.people)L=[...L].sort((x,y)=>(PUB.pred[y.k]||0)-(PUB.pred[x.k]||0));if(PS.show==="top"&&!PS.q)L=L.slice(0,30);
+  box.innerHTML=L.length?L.map(p=>{const on=!!PRED[p.k],cls=real?(real.has(p.k)?" hit":on?" miss":""):"";return`<button class="pcard${cls}" data-pred="${p.k}" aria-pressed="${on}"${real?" disabled":""}><span class="pe">${emb(by[p.a])}${emb(by[p.b])}</span><span>${esc(by[p.a].name)} and ${esc(by[p.b].name)}<small>${real?(real.has(p.k)?(on?"You called it!":"They met. You missed this one."):on?"Didn't happen":"Didn't meet"):PUB&&PUB.people?`${Math.round((PUB.pred[p.k]||0)/PUB.people*100)}% of fans think they will meet`:DD[p.a]==="t"||DD[p.b]==="t"?"One of them is only teased":"Never met so far"}</small></span><span class="ck" aria-hidden="true"></span></button>`}).join(""):`<p class="note">${PS.show==="mine"?"You haven't picked any pairs yet.":"No pairs match that search."}</p>`;
+  const pb=document.getElementById("predBox");
+  if(real){const hits=mine.filter(k=>real.has(k)).length;pb.innerHTML=`<h3>Your score: ${hits} of ${mine.length} right</h3><p class="note" style="margin:0">${real.size} new first meetings happened in the movie. You predicted ${hits} of them.</p>`;return}
+  const nm=k=>{const[a,b]=k.split("-");return by[a]&&by[b]?`${by[a].name} & ${by[b].name}`:null};
+  const txt=`My Avengers: Doomsday predictions (MCU Hero Tracker):\n${mine.map(nm).filter(Boolean).map(x=>"• "+x).join("\n")}`;
+  pb.innerHTML=mine.length?`<h3>You predict ${mine.length} first meeting${mine.length===1?"":"s"}</h3><div class="qz-share" id="predShare">${esc(txt)}</div><div class="six-row"><button class="btn" id="predCopy">Copy my predictions</button><button class="pbtn" id="predClear">Clear all</button></div>`:`<h3>No predictions yet</h3><p class="note" style="margin:0">Tap a pair above to predict they'll meet.</p>`}
+document.getElementById("pred").addEventListener("click",e=>{const s=e.target.closest("[data-pshow]");if(s){PS.show=s.dataset.pshow;renderPred();return}
+  const c=e.target.closest("[data-pred]");if(c&&!DOOMREAL){const k=c.dataset.pred,on=!PRED[k];if(on)PRED[k]=Date.now();else delete PRED[k];if(typeof sendVote==="function")sendVote("pred",k,on);try{localStorage.setItem("mcuPred",JSON.stringify(PRED))}catch(err){}const y=document.getElementById("predList").scrollTop;renderPred();document.getElementById("predList").scrollTop=y;const nb=document.querySelector(`[data-pred="${k}"]`);if(nb)nb.focus({preventScroll:true});return}
+  if(e.target.closest("#predClear")){if(typeof sendVote==="function")Object.keys(PRED).forEach(k=>sendVote("pred",k,false));PRED={};try{localStorage.setItem("mcuPred","{}")}catch(err){}renderPred();return}
+  if(e.target.closest("#predCopy")){const b=e.target.closest("#predCopy"),t=document.getElementById("predShare").textContent;try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copied!",()=>b.textContent="Select the text above and copy it")}catch(err){b.textContent="Select the text above and copy it"}}});
+document.getElementById("predQ").addEventListener("input",e=>{PS.q=e.target.value.trim().toLowerCase();renderPred()});
+renderPred();
+
+/* public votes (Supabase). Fill url and key to turn on public totals. */
+const DB={url:"https://ljxtdvmipztmynrclbgi.supabase.co",key:"sb_publishable_CUBr-rakCtCr_6EJvrdLOA_vXYXcz9Z"};
+const VOTER=(()=>{let v="";try{v=localStorage.getItem("mcuVoter")||""}catch(e){}if(!/^[0-9a-f-]{36}$/.test(v)){v=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));try{localStorage.setItem("mcuVoter",v)}catch(e){}}return v})();
+var PUB=null;
+function rpc(fn,body){return fetch(DB.url.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":DB.key,"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()})}
+function sendVote(kind,item,on){if(!PUB)return;const m=kind==="idea"?PUB.idea:PUB.pred;m[item]=Math.max(0,(m[item]||0)+(on?1:-1));
+  rpc("cast_vote",{p_kind:kind,p_item:item,p_voter:VOTER,p_on:on}).catch(()=>{m[item]=Math.max(0,(m[item]||0)+(on?-1:1));kind==="idea"?renderIdeas():renderPred()})}
+function loadPub(){if(!DB.url||!DB.key)return;rpc("vote_totals").then(t=>{if(!t||typeof t!=="object")return;PUB={idea:t.idea||{},pred:t.pred||{},people:t.predPeople||0};
+    let synced=false;try{synced=localStorage.getItem("mcuSynced")===DB.url}catch(e){}
+    if(!synced){const jobs=[...Object.keys(VOTE.mine).map(k=>["idea",k]),...Object.keys(PRED).map(k=>["pred",k])];Promise.all(jobs.map(([kind,k])=>rpc("cast_vote",{p_kind:kind,p_item:k,p_voter:VOTER,p_on:true}))).then(()=>{try{localStorage.setItem("mcuSynced",DB.url)}catch(e){}if(jobs.length)loadPub()}).catch(()=>{})}
+    VOTE.pub=PUB.idea;renderIdeas();renderPred()}).catch(()=>{})}
+loadPub();
 
 const start=location.hash.slice(1);
 const alt=(x,f)=>by[x]?x:f;pa.value=alt("matt",HS[0].id);pb.value=alt("thor",HS[1].id);
