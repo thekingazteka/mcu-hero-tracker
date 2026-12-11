@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCU Hero Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e4202f'/%3E%3Cpath d='M18 44L32 18L46 42M18 44L46 42' stroke='%23fff' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23fff'/%3E%3Ccircle cx='18' cy='44' r='7' fill='%23fff'/%3E%3Ccircle cx='46' cy='42' r='7' fill='%230b0b0e' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://thekingazteka.github.io/mcu-hero-tracker/og.png">
+<meta property="og:url" content="https://thekingazteka.github.io/mcu-hero-tracker/">
+<meta property="og:type" content="website">
+<meta name="twitter:image" content="https://thekingazteka.github.io/mcu-hero-tracker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="An interactive map of the MCU: who has met whom on screen, who has never met, who has been to space, and who is in Avengers: Doomsday.">
 <meta property="og:title" content="MCU Hero Tracker">
 <meta property="og:description" content="Who has met whom in the MCU, who has never met, and who is in Avengers: Doomsday.">
@@ -572,9 +581,227 @@ section[hidden]{display:none!important}
 .ptop{margin:12px 0 4px}
 .ptop .bars b{font-size:14px;white-space:nowrap}
 .ptop .bars li{grid-template-columns:24px minmax(0,300px) 1fr 54px}
+
+.gmodes{grid-template-columns:repeat(4,1fr)}
+.tl-help{margin:0 0 12px;min-height:1.5em}
+.tl-board{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.tl-row{display:grid;grid-template-columns:90px 1fr;border-top:1px solid var(--line);min-height:128px}
+.tl-row:first-child{border-top:0}
+.tl-lab{border:0;font:400 54px/1 "Bebas Neue",Impact,sans-serif;color:#101014;cursor:pointer}
+.tl-lab:hover{filter:brightness(1.1)}
+.tl-drop{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:8px;background:var(--card);min-height:100%}
+.tl-row.tl-over .tl-drop,.tl-drop.tl-over,.tl-pool.tl-over{background:#1d1d25;outline:2px dashed var(--red);outline-offset:-4px}
+.tl-t{display:flex;flex-direction:column;width:78px;user-select:none;-webkit-user-select:none;padding:0;border:2px solid transparent;border-radius:8px;background:none;color:var(--ink);cursor:grab;text-align:center}
+.tl-t:hover{border-color:var(--line)}
+.tl-t.sel{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,32,47,.35)}
+.tl-t.drag{opacity:.4}
+.tl-img{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:2/3;border-radius:6px;background:var(--soft) center/cover no-repeat;border:0}
+.tl-img svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tl-img.wposter{border:1px solid var(--line);font-size:14px}
+.tl-n{display:block;padding:3px 1px 2px;font:600 11px/1.18 Archivo,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;hyphens:auto}
+.tl-pool{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:16px}
+.tl-ph{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 12px 0}
+.tl-ph h3{font:400 24px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:0;flex:1 1 auto}
+.tl-ph input{flex:0 1 220px;min-height:40px;padding:0 12px;border-radius:10px;font-size:15px}
+.tl-pooldrop{max-height:420px;overflow:auto;background:transparent}
+.tl-img-out{margin-top:14px}
+.tl-img-out img{display:block;max-width:100%;margin-top:10px;border-radius:10px;border:1px solid var(--line)}
+@media(max-width:700px){.gmodes{grid-template-columns:repeat(2,1fr)}.tl-row{grid-template-columns:54px 1fr;min-height:104px}.tl-lab{font-size:40px}.tl-t{width:62px}.tl-n{font-size:10.5px}.tl-ph input{flex:1 1 100%}}
+
+.tl-dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(18,18,23,.96);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.6);max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
+.tl-dock span{font-size:14px;color:var(--muted);margin-right:4px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-dock span b{color:var(--ink)}
+.tl-dock button{min-width:44px;min-height:44px;border:0;border-radius:10px;font:400 26px/1 "Bebas Neue",Impact,sans-serif;color:#101014;cursor:pointer}
+.tl-dock .tl-out{background:var(--soft);color:var(--ink);font:600 13px Archivo,sans-serif;padding:0 10px;border:1px solid var(--line)}
+@media(max-width:700px){.tl-dock{left:8px;right:8px;bottom:8px;transform:none;max-width:none;display:grid;grid-template-columns:repeat(5,1fr) auto auto;gap:5px}.tl-dock span{grid-column:1/-1;max-width:none;text-align:center;margin:0}.tl-dock button{min-width:0}}
+#tier{padding-bottom:10px}
+
+#map{touch-action:none}
+#map g{will-change:transform}
+.fsheet{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);background:#0f0f14}
+.fsheet[hidden]{display:none}
+.fsheet .emb{width:40px;height:40px;flex:none}
+.fsheet span{flex:1;min-width:0}
+.fsheet b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsheet small{color:var(--muted)}
+.mapP.full .maphead{padding:8px 12px;padding-right:12px}
+@media(max-width:700px){.mapP.full .maphead h2,.mapP.full .hint,.mapP.full .legend{display:none}.mapP.full .maphead{padding:8px 10px}.mapP.full .seg{width:100%}.mapP.full .seg button{flex:1}.mapP.full .zoom{top:8px;right:8px}.mapP.full{height:100dvh}}
+
+.tour{position:fixed;inset:0;z-index:300;pointer-events:none}
+.tr-hl{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.66);outline:2px solid var(--red);transition:all .25s}
+.tr-card{position:fixed;pointer-events:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.tr-card small{color:var(--muted);font-size:13px}
+.tr-card h3{font:400 28px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:4px 0 6px}
+.tr-card p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.tr-btns{display:flex;gap:8px;justify-content:flex-end}
+.tr-btns .btn,.tr-btns .pbtn{min-height:42px}
+@media(prefers-reduced-motion:reduce){.tr-hl{transition:none}}
+#loader{position:fixed;inset:0;z-index:400;display:grid;place-content:center;justify-items:center;gap:14px;background:#0b0b0e;color:#a8a5ad;font:600 15px Archivo,sans-serif;transition:opacity .35s}
+#loader.done{opacity:0;pointer-events:none}
+#loader p{margin:0}
+.ld-net{position:relative;width:72px;height:64px}
+.ld-net i{position:absolute;width:16px;height:16px;border-radius:50%;background:#e4202f;animation:ldp 1.2s infinite ease-in-out}
+.ld-net i:nth-child(1){left:28px;top:0}.ld-net i:nth-child(2){left:0;top:46px;animation-delay:.2s;background:#29b6f6}.ld-net i:nth-child(3){left:56px;top:44px;animation-delay:.4s;background:#ffb000}
+.ld-net b{position:absolute;height:2px;background:#3a3a44;transform-origin:0 50%}
+.ld-net b:nth-of-type(1){left:36px;top:8px;width:46px;transform:rotate(120deg)}.ld-net b:nth-of-type(2){left:36px;top:8px;width:45px;transform:rotate(58deg)}.ld-net b:nth-of-type(3){left:8px;top:54px;width:56px;transform:rotate(-2deg)}
+@keyframes ldp{0%,100%{transform:scale(.8)}50%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.ld-net i{animation:none}}
+.about h3{font:400 26px/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:22px 0 6px}
+.about .cbox{margin-top:16px}
+.about p{max-width:820px}
+.about .six-row{margin-top:12px}
+.foot-mini{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+.foot-mini button{background:none;border:0;color:var(--ink);font:600 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+
+.who.hb-b{align-items:flex-start;gap:16px}
+.hb-pic{flex:none;display:grid;place-items:center;width:132px;height:132px;border-radius:16px;border:2px solid rgba(255,255,255,.16);background-size:cover;background-position:center;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.hb-pic svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hb-team{display:inline-block;padding:2px 10px;border-radius:999px;font:700 12px Archivo,sans-serif;margin-bottom:6px}
+.hb-b h2{font-size:38px;line-height:.95}
+.hb-b p{margin:3px 0 0;color:var(--muted)}
+.hb-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hb-st span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+@media(max-width:420px){.hb-pic{width:108px;height:108px}.hb-b h2{font-size:32px}}
+.hbtns{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.achbtn{display:inline-flex;align-items:center;gap:8px;text-align:left}
+.achbtn span{display:flex;flex-direction:column;line-height:1.15}
+.achbtn small{color:var(--muted);font-size:12px}
+.achbtn .ico{width:22px;height:22px;color:#ffb000}
+.mdl{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px}
+.mdl-bg{position:absolute;inset:0;background:rgba(0,0,0,.7)}
+.mdl-box{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.mdl-box h2{font-size:38px;margin:0 0 6px;padding-right:40px}
+.mdl-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+#toast{position:fixed;left:16px;bottom:16px;z-index:600;display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid #ffb000;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.6);transform:translateY(140%);opacity:0;transition:transform .3s,opacity .3s;max-width:calc(100vw - 32px)}
+#toast.on{transform:none;opacity:1}
+#toast .ico{width:26px;height:26px;color:#ffb000;flex:none}
+#toast span{display:flex;flex-direction:column}#toast small{color:var(--muted);font-size:12px}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.ach{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);opacity:.45}
+.ach .ico{width:28px;height:28px;flex:none;color:var(--muted)}
+.ach.on{opacity:1;border-color:#ffb000}.ach.on .ico{color:#ffb000}
+.ach span{display:flex;flex-direction:column}.ach small{color:var(--muted);font-size:13px}
+/* timeline */
+.timeline .tl-prog{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+.tl-next{font-size:15px;color:var(--muted)}
+.lnk{background:none;border:0;padding:0;color:var(--ink);font:700 15px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
+.tl-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tl-ph{display:flex;gap:6px;align-items:center}
+.tl-ph::before{content:"Phase";color:var(--muted);font-size:14px;margin-right:4px}
+.tl-ph button{width:40px;height:40px;border-radius:50%;border:2px solid var(--pc);background:transparent;color:var(--ink);font:400 22px/1 "Bebas Neue",Impact,sans-serif;cursor:pointer}
+.tl-ph button:hover{background:var(--pc);color:#101014}
+.tl-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(600px 300px at 15% 30%,rgba(41,182,246,.16),transparent 70%),radial-gradient(500px 280px at 55% 75%,rgba(228,32,47,.18),transparent 70%),radial-gradient(600px 320px at 90% 20%,rgba(164,107,255,.16),transparent 70%),#07070b}
+.tl-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff7,transparent),radial-gradient(1px 1px at 300px 40px,#fff5,transparent),radial-gradient(1px 1px at 380px 200px,#fff6,transparent);background-size:420px 260px;opacity:.6}
+.tl-track{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-behavior:auto;cursor:grab;padding:0 40px;scrollbar-width:thin;scrollbar-color:#3a3a44 transparent;outline:none}
+.tl-track.grabbing{cursor:grabbing}
+.tl-track:focus-visible{box-shadow:inset 0 0 0 2px var(--red)}
+.tg{position:relative;flex:none;padding:0 50px}
+.tg+.tg{border-left:1px dashed rgba(255,255,255,.12)}
+.tg-items{position:relative;display:flex;height:520px}
+.tg-items::before{content:"";position:absolute;left:-50px;right:-50px;top:50%;height:2px;background:linear-gradient(90deg,transparent,var(--pc) 6%,#fff 50%,var(--pc) 94%,transparent);box-shadow:0 0 12px var(--pc);transform:translateY(-1px)}
+.tg-lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.tg-lab span{display:block;padding:6px 18px;background:#07070b;border:1px solid var(--pc);border-radius:999px;font:400 22px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.45em;text-indent:.45em;color:#fff;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--pc) 45%,transparent)}
+.ti{position:relative;flex:none;width:112px}
+.ti .tcard{position:absolute;left:50%;width:172px;transform:translateX(-50%)}
+.ti.up .tcard{bottom:calc(50% + 46px)}.ti.dn .tcard{top:calc(50% + 46px)}
+.tstem{position:absolute;left:50%;width:1px;background:linear-gradient(var(--pc),rgba(255,255,255,.5))}
+.ti.up .tstem{bottom:calc(50% + 24px);height:22px}.ti.dn .tstem{top:calc(50% + 24px);height:22px}
+.tdate{position:absolute;left:50%;transform:translateX(-50%);font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e9e6ee;white-space:nowrap}
+.ti.up .tdate{bottom:calc(50% + 6px)}.ti.dn .tdate{top:calc(50% + 6px)}
+.tbtn{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;text-align:center}
+.tbtn .wposter{display:none;width:96px;height:144px;border-radius:8px;border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.tbtn .wposter.has{display:block}.tbtn .wposter span{display:none}
+.tcard:has(.wposter.has) .ttxt small{display:none}
+.tcard:has(.wposter.has) .ttxt b{font-size:17px}
+.ttxt{display:flex;flex-direction:column;align-items:center;padding:4px 6px}
+.ttxt small{font:700 10.5px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin-bottom:3px}
+.ttxt b{font:400 27px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--pc) 70%,transparent),0 2px 0 rgba(0,0,0,.6)}
+.tbtn:hover .ttxt b,.tbtn:focus-visible .ttxt b{color:var(--pc)}
+.ti.sel .ttxt b{color:var(--pc)}
+.ti.sel .wposter{outline:3px solid var(--pc);outline-offset:2px}
+.tseen{position:absolute;top:-6px;right:14px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:#0b0b0e;cursor:pointer}
+.tseen[aria-pressed=true]{background:#2fa35a;border-color:#2fa35a}
+.tseen[aria-pressed=true]::after{content:"";position:absolute;left:8px;top:6px;width:7px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ti.upc .ttxt b{color:#fff;opacity:.92}
+.tsoon{display:block;margin:4px auto 0;width:max-content;padding:1px 10px;border-radius:999px;border:1px solid var(--red);color:#ff8a93;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tl-arr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:40px;height:64px;border:1px solid var(--line);background:rgba(11,11,14,.85);color:var(--ink);font-size:30px;cursor:pointer}
+.tl-arr.l{left:0;border-radius:0 10px 10px 0}.tl-arr.r{right:0;border-radius:10px 0 0 10px}
+.tl-range{width:100%;margin:14px 0 6px;accent-color:var(--red);height:28px}
+.tl-det{margin-top:10px}
+.tl-det h3{font:400 34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:4px 0 2px}
+.tl-det h4{margin:14px 0 8px;font-size:15px}
+@media(max-width:700px){.timeline .tl-prog{grid-template-columns:1fr}.tg-items{height:460px}.ti{width:96px}.ti .tcard{width:148px}.ttxt b{font-size:22px}.tbtn .wposter{width:80px;height:120px}.tg{padding:0 36px}.tl-arr{display:none}.tl-track{padding:0 10px}.tg-lab span{font-size:18px;letter-spacing:.3em}}
+/* guess + persona */
+.gh-grid{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:start}
+.gh-clues{list-style:none;margin:0;padding:0;counter-reset:c}
+.gh-clues li{display:flex;flex-direction:column;padding:8px 0;border-top:1px solid var(--line)}
+.gh-clues li:first-child{border-top:0}
+.gh-clues small{color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.gh-clues b{font-size:16px}
+.gh-clues li.hid b{color:#3a3a44}
+.gh-in input{width:100%;min-height:48px;padding:0 14px;border-radius:10px;font-size:17px}
+.gh-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:4px}
+.gh-list{list-style:none;margin:0;padding:0}
+.gh-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.gh-list .emb{width:34px;height:34px;flex:none}
+.gh-fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.gh-fb span{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.gh-fb .ok{border-color:#2fa35a;color:#5fd38a}.gh-fb .no{color:var(--muted)}
+.pq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pq-o{min-height:64px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px Archivo,sans-serif;text-align:left;cursor:pointer}
+.pq-o:hover,.pq-o:focus-visible{border-color:var(--red);background:#1a1a21}
+.pq-res{padding:22px;border-radius:14px;border:1px solid var(--line);background:radial-gradient(500px 240px at 0 0,color-mix(in srgb,var(--tc) 35%,transparent),transparent 70%),var(--card);margin-bottom:12px}
+.pq-res small{color:var(--muted)}
+.pq-res h3{font:400 58px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em;margin:4px 0 8px}
+.pq-res .who .emb{width:64px;height:64px}
+.gmodes{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.gh-grid{grid-template-columns:1fr}.pq-opts{grid-template-columns:1fr}.gmodes{grid-template-columns:repeat(2,1fr)}}
+/* reports + coffee */
+.rp-f{display:grid;gap:12px;margin-top:10px}
+.rp-f label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.rp-f small{color:var(--muted);font-weight:400}
+.rp-f select,.rp-f input,.rp-f textarea{min-height:44px;padding:8px 12px;border-radius:10px;font:15px Archivo,sans-serif;background:#0e0e12;border:1px solid var(--line);color:var(--ink)}
+.rp-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rp-msg{margin:0;min-height:1.2em;font-size:14px}
+.coffee{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#ffdd00;color:#101014;font:700 15px Archivo,sans-serif;text-decoration:none}
+.coffee .ico{width:20px;height:20px}
+.coffee:hover{filter:brightness(1.05)}
+.hof li{grid-template-columns:24px minmax(0,220px) 1fr 40px}
+@media(max-width:600px){.rp-2{grid-template-columns:1fr}.hbtns{justify-content:flex-start}}
+
+.ti{pointer-events:none}.ti .tcard{pointer-events:auto}
+.tg{padding:0 40px 0 0}
+.tg-items{height:440px;padding-left:200px}
+.tg-items::before{left:0;right:-40px}
+.tg-lab{left:24px;transform:translateY(-50%)}
+.ti.up .tcard{bottom:calc(50% + 44px)}.ti.dn .tcard{top:calc(50% + 44px)}
+@media(max-width:700px){.tg-items{height:400px;padding-left:150px}.tg-lab{left:12px}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tg{padding:0 56px}
+.tg-items{height:470px;padding-left:0;min-width:560px;justify-content:center}
+.tg-items::before,.tg-items::after{content:"";position:absolute;left:-56px;right:-56px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 8%,rgba(255,255,255,.9) 92%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--pc) 70%,transparent);transform:none}
+.tg-items::before{top:calc(50% - 26px)}.tg-items::after{top:calc(50% + 24px)}
+.tg-lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 30px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.9em;text-indent:.9em;color:#fff;white-space:nowrap;text-shadow:0 0 16px var(--pc);pointer-events:none;z-index:1}
+.ti.up .tdate{bottom:calc(50% + 36px)}.ti.dn .tdate{top:calc(50% + 34px)}
+.ti.up .tstem{bottom:calc(50% + 56px);height:20px}.ti.dn .tstem{top:calc(50% + 54px);height:20px}
+.ti.up .tcard{bottom:calc(50% + 78px)}.ti.dn .tcard{top:calc(50% + 76px)}
+.tdate{font-size:12.5px;color:#fff}
+.tg+.tg{border-left:0}
+.tg+.tg::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.18),transparent)}
+@media(max-width:700px){.tg-items{height:430px;min-width:420px}.tg-lab{font-size:22px;letter-spacing:.6em;text-indent:.6em}.tg{padding:0 30px}}
+.gh-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.gh-ch .sw{min-height:36px;padding:4px 10px}
+.gh-fb span{display:inline-flex;flex-direction:column;align-items:flex-start;padding:4px 10px;border-radius:10px;font-weight:700;font-size:13.5px;border:0}
+.gh-fb span small{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.gh-fb .ok{background:#1f7a3a;color:#fff}.gh-fb .near{background:#b38600;color:#fff}.gh-fb .no{background:#7a1f27;color:#fff}
+.pq-res .hb-pic{width:110px;height:110px}
+.pq-res h3{margin:0}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite"><div class="ld-net" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></div><p>Assembling the heroes…</p></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="p-tech" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></symbol>
 <symbol id="p-size" viewBox="0 0 24 24"><path d="M3 8V3h5M21 8V3h-5M3 16v5h5M21 16v5h-5"/><rect x="9" y="9" width="6" height="6"/></symbol>
@@ -596,20 +823,21 @@ section[hidden]{display:none!important}
 </defs></svg>
 
 <header class="band top"><div class="wrap">
-  <div class="tophead"><h1>MCU Hero Tracker</h1><div id="spBar"></div></div>
+  <div class="tophead"><h1>MCU Hero Tracker</h1><div class="hbtns"><div id="achBar"></div><div id="spBar"></div></div></div>
   <p>Who has really met whom in the MCU, up to the VisionQuest finale, and who is coming in Avengers: Doomsday.</p>
   <div class="stats" id="stats"></div>
   <div class="cast" id="cast" aria-label="Most connected heroes"></div>
 </div></header>
-<nav class="jump" aria-label="Screens"><div class="wrap"><button data-tab-go="map" aria-current="page">Map</button><button data-tab-go="heroes">All heroes</button><button data-tab-go="compare">Compare</button><button data-tab-go="six">Games</button><button data-tab-go="places">Places</button><button data-tab-go="stats">Stats</button><button data-tab-go="doom">Doomsday</button><button data-tab-go="ideas">Dream meetups</button></div></nav>
+<nav class="jump" aria-label="Screens"><div class="wrap"><button data-tab-go="map" aria-current="page">Map</button><button data-tab-go="heroes">All heroes</button><button data-tab-go="timeline">Timeline</button><button data-tab-go="compare">Compare</button><button data-tab-go="six">Games</button><button data-tab-go="places">Places</button><button data-tab-go="stats">Stats</button><button data-tab-go="doom">Doomsday</button><button data-tab-go="ideas">Dream meetups</button><button data-tab-go="about">About</button></div></nav>
 
 <section class="band" id="map-sec"><div class="wrap main">
   <div class="panel mapP" id="mapP">
     <div class="maphead"><h2>Who has met whom</h2>
       <div class="seg" role="group" aria-label="Map mode"><button id="mMet" aria-pressed="true">Has met</button><button id="mNever" aria-pressed="false">Never met</button><button id="mDoom" aria-pressed="false">Doomsday</button></div></div>
     <div class="hint"><span id="hint"></span><button id="deadT" class="sw" role="switch" aria-checked="false"><span class="trk"><span class="knob"></span></span><span>Hide the fallen (<b id="deadN"></b>)</span></button></div>
-    <div class="fig" id="fig"><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zReset">Reset</button><button id="zFull">Expand</button></div><svg id="map" role="img" aria-label="Network of MCU heroes connected by real on-screen interactions"></svg></div>
+    <div class="fig" id="fig"><div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zReset">Reset</button><button id="zFull">Full screen</button></div><svg id="map" role="img" aria-label="Network of MCU heroes connected by real on-screen interactions"></svg></div>
     <div class="legend"><span id="legend" style="display:contents"></span></div>
+    <div class="fsheet" id="fsheet" hidden></div>
   </div>
   <div class="side">
     <div class="panel hero" id="hero" aria-live="polite"></div>
@@ -624,15 +852,22 @@ section[hidden]{display:none!important}
   </div>
 </div></section>
 
+<section class="band timeline" id="timeline-sec"><div class="wrap">
+  <h2>The MCU timeline</h2>
+  <p>Every movie and series in release order, phase by phase. Drag sideways or use the arrows to travel through time. Tap a title for details, and mark what you've seen to track your watch or rewatch.</p>
+  <div id="tline"></div>
+</div></section>
+
 <section class="band compare" id="compare-sec"><div class="wrap">
   <h2>Compare two heroes</h2>
   <p>Pick any two heroes to see them side by side: their facts, whether they have met, and who they both know.</p>
   <div class="cmp-pick"><select id="ca" aria-label="First hero"></select><button class="pbtn" id="cSwap" aria-label="Swap the two heroes">&#8646; Swap</button><select id="cb" aria-label="Second hero"></select><button class="pbtn" id="cRand">Random pair</button></div>
   <div id="cmp"></div>
+  <p class="note" style="margin-top:14px">Something wrong here? <button class="lnk" data-report="cmp">Report a mistake about these two</button></p>
 </div></section>
 
 <section class="band six" id="six-sec"><div class="wrap">
-  <div class="gmodes" role="group" aria-label="Choose a game"><button data-gm="six" aria-pressed="true"><b>Six degrees</b><small>Link two heroes</small></button><button data-gm="quiz" aria-pressed="false"><b>Have they met?</b><small>Yes or no quiz</small></button><button data-gm="team" aria-pressed="false"><b>Team builder</b><small>Test your team's chemistry</small></button></div>
+  <div class="gmodes" role="group" aria-label="Choose a game"><button data-gm="six" aria-pressed="true"><b>Six degrees</b><small>Link two heroes</small></button><button data-gm="quiz" aria-pressed="false"><b>Have they met?</b><small>Yes or no quiz</small></button><button data-gm="team" aria-pressed="false"><b>Team builder</b><small>Test your team's chemistry</small></button><button data-gm="tier" aria-pressed="false"><b>Tier lists</b><small>Rank heroes and movies</small></button><button data-gm="guess" aria-pressed="false"><b>Guess the hero</b><small>A new hero every day</small></button><button data-gm="persona" aria-pressed="false"><b>Which hero are you?</b><small>Your MCU personality</small></button></div>
   <div id="gm-six">
   <h2>Six degrees of Marvel</h2>
   <p>Get from one hero to another using only real meetings. Each step must be a hero the last one has really met. You have six steps. Can you find the shortest route?</p>
@@ -650,6 +885,22 @@ section[hidden]{display:none!important}
   <h2>Team builder</h2>
   <p>Pick five heroes for your own team. The more of them have already met, the better their chemistry.</p>
   <div id="team"></div>
+  </div>
+  <div id="gm-tier" hidden>
+  <h2>Tier lists</h2>
+  <p>Rank the heroes, or every MCU movie and series, from S to D. Your lists are saved in this browser, and you can save them as a picture to share.</p>
+  <div id="tier"></div>
+  </div>
+  <div id="gm-guess" hidden>
+  <h2>Guess the hero</h2>
+  <p>Find the mystery hero in 6 guesses. You start with one clue, and every wrong guess shows another one. Want it harder? Turn the clues off.</p>
+  <div class="six-bar"><div class="seg" role="group" aria-label="Mode"><button data-ghm="daily" aria-pressed="true">Daily hero</button><button data-ghm="free" aria-pressed="false">Free play</button></div><span class="six-stats" id="ghStats"></span></div>
+  <div id="guess"></div>
+  </div>
+  <div id="gm-persona" hidden>
+  <h2>Which hero are you?</h2>
+  <p>Seven quick questions to find the MCU hero most like you.</p>
+  <div id="persona"></div>
   </div>
 </div></section>
 
@@ -723,11 +974,28 @@ section[hidden]{display:none!important}
   <div class="picbar" style="margin-top:14px"><button class="btn" id="spSafe">Hide everything after it</button><button class="pbtn" id="spAll">I'm all caught up, show everything</button></div>
   <p class="note" style="margin:12px 0 0;font-size:13px">Your choice is saved in this browser, so you won't be asked again. You can change it any time at the top of the page.</p>
 </div></div>
-<footer class="band"><div class="wrap">
+<section class="band about" id="about-sec"><div class="wrap">
+  <h2>About</h2>
+  <p>MCU Hero Tracker is a free, unofficial fan project that maps which heroes have really met on screen, up to the VisionQuest finale, and who is coming in Avengers: Doomsday. It was made by a Marvel fan with help from Claude.</p>
+  <h3>What counts as a meeting</h3>
   <p>A meeting counts when two heroes really interact on screen: they talk, fight each other, or are on the same team working together (like the Avengers during the whole Time Heist in Endgame). Just being in the same movie, or somewhere in the same huge battle, does not count. Each meeting lists every title where it happened, with the first one on top.</p>
+  <h3>What's included</h3>
   <p>Counted: Marvel Studios movies and Disney+ series, plus the Netflix Defenders shows, which Marvel now treats as part of the timeline. Not counted: animated shows set in other realities (What If...?, Marvel Zombies, Eyes of Wakanda, Your Friendly Neighborhood Spider-Man) and the older ABC shows. Skrulls pretending to be a hero don't count either. One exception: the X-Men coming in Doomsday are played by the same actors as in Fox's X-Men movies (2000 to 2006), so their meetings from those movies are included, marked "Fox" and drawn as dashed lines. The Wolverine in Deadpool & Wolverine is a different Logan, so he doesn't share those meetings. The Fantastic Four live in a separate universe, so they only connect to each other so far.</p>
-  <p>Emblems are original icons for each kind of power, not character art. Made with help from Claude. Spotted a wrong or missing meeting? Leave a comment on the Reddit post and it will get fixed. Pictures you add here are saved only in your own browser.</p>
-</div></footer>
+  <h3>Pictures and icons</h3>
+  <p>The emblems are original icons for each kind of power, not character art. Hero pictures and movie posters on the public website are added by the site owner and belong to their owners.</p>
+  <h3>Your data</h3>
+  <p>Spoiler settings, games, tier lists and teams are saved only in your own browser. Votes on dream meetups and Doomsday predictions are counted anonymously, with a random ID instead of your name.</p>
+  <h3>Found a mistake?</h3>
+  <p>Spotted a wrong or missing meeting? Send a report. Every fix that gets added puts the reporter's nickname on the Hall of fame.</p>
+  <div class="six-row"><button class="btn" data-report="about">Report a mistake</button><span data-coffee-slot></span></div>
+  <h3>Hall of fame</h3>
+  <p class="note" style="margin-top:0">Fans whose corrections made it into the tracker.</p>
+  <div class="cbox" id="hof"></div>
+  <div class="cbox"><p class="note" style="margin:0">Not affiliated with or endorsed by Marvel Studios or The Walt Disney Company. All characters, names and titles belong to Marvel and Disney.</p></div>
+  <div class="six-row"><button class="btn" data-tour>Show the quick tour again</button></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><div class="foot-mini"><span>Unofficial fan project. Not affiliated with Marvel Studios or Disney.</span><span><button data-report="foot">Report a mistake</button> · <button data-about>About this site</button> · <button data-tour>Quick tour</button></span><span data-coffee-slot></span></div></div></footer>
 
 <script>
 {
@@ -942,7 +1210,9 @@ const MEET=[
 ["Avengers: Infinity War",2018,"The Guardians rescue Thor from space","thor-quill thor-gamora thor-drax thor-rocket thor-groot thor-mantis"],
 ["Avengers: Infinity War",2018,"Rescue Wanda and Vision in Scotland, then defend Wakanda","steve-wanda nat-wanda steve-sam steve-nat"],
 ["Avengers: Infinity War",2018,"Shuri tries to remove the Mind Stone while Wanda guards her","vision-shuri wanda-shuri"],
+["Avengers: Infinity War",2018,"Bruce explains the Mind Stone to Shuri in her lab, and she points out what he missed","bruce-shuri"],
 ["Avengers: Infinity War",2018,"Fight side by side in Wakanda","nat-okoye bruce-okoye steve-tchalla steve-okoye"],
+["Avengers: Infinity War",2018,"T'Challa welcomes Bruce to Wakanda, and they plan the defense against Thanos's army together","bruce-tchalla"],
 ["Avengers: Infinity War",2018,"Thor arrives in Wakanda and greets Steve","thor-steve"],
 ["Avengers: Infinity War",2018,"Rocket asks to buy Bucky's metal arm","rocket-bucky"],
 ["Ant-Man and the Wasp",2018,"Hank and Hope bring Janet back from the Quantum Realm","janet-hank janet-hope"],
@@ -1196,7 +1466,7 @@ franklin:"A baby on Earth-828. Doctor Doom came to see him in the after-credits 
 };
 
 /* Avengers: Doomsday status. c = confirmed, t = teased or glimpsed but not on the official list */
-const DD={kamala:"c",mobius:"c",love:"t",thor:"c",sam:"c",bucky:"c",loki:"c",scott:"c",cassie:"c",shang:"c",reed:"c",sue:"c",johnny:"c",ben:"c",yelena:"c",alexei:"c",walker:"c",sentry:"c",joaquin:"c",ghost:"c",shuri:"c",steve:"c",kate:"c",wanda:"t",bruce:"t",xavier:"c",magneto:"c",cyclops:"c",beast:"c",nightcrawler:"c",mystique:"c",gambit:"c",namor:"c",mbaku:"c"};
+const DD={kamala:"c",mobius:"c",love:"t",thor:"c",sam:"c",bucky:"c",loki:"c",scott:"c",cassie:"c",shang:"c",reed:"c",sue:"c",johnny:"c",ben:"c",yelena:"c",alexei:"c",walker:"c",sentry:"c",joaquin:"c",ghost:"c",shuri:"c",steve:"c",kate:"c",wanda:"t",bruce:"t",xavier:"c",magneto:"c",cyclops:"c",beast:"c",nightcrawler:"c",mystique:"c",gambit:"c",namor:"c",mbaku:"c",strange:"t",wong:"t",carol:"t"};
 const DDG=[
 ["Sam's Avengers","sam joaquin scott thor shang","A team never seen together before."],
 ["New Avengers","yelena bucky alexei ghost walker sentry","The Thunderbolts under a new name."],
@@ -1204,7 +1474,7 @@ const DDG=[
 ["X-Men","cyclops xavier magneto beast nightcrawler mystique gambit","Cyclops leads the team. Most come from the old Fox X-Men movies."],
 ["Wakanda and Talokan","shuri mbaku namor","Former enemies from Wakanda Forever."],
 ["Also confirmed","steve loki mobius kate kamala cassie","Steve was shown in the trailer. Kate Bishop was confirmed in November 2026, and Ms. Marvel on December 10, 2026."],
-["Teased, not confirmed","wanda bruce love","Wanda is hinted at in VisionQuest's after-credits scene, Bruce shows up in promo footage, and Love was mentioned by Chris Hemsworth. None is on Marvel's official cast list."]
+["Teased, not confirmed","wanda bruce love strange wong carol","Wanda is hinted at in VisionQuest's after-credits scene, and Love was mentioned by Chris Hemsworth. Doctor Doom 'collects' Bruce in the Endgame: Encore scene (September 2026). In the Spider-Man: Brand New Day re-release scene (December 2026), Doctor Strange warns Wong about Doom, and Doom is shown hunting Captain Marvel. None is on Marvel's official cast list."]
 ];
 const DDX="Not in this tracker: Doctor Doom (the villain), Namora and Peggy Carter. Jean Grey, Wolverine and X-23 are not confirmed.";
 
@@ -1227,7 +1497,7 @@ const IDEAS=[
 ["ben","bruce","Big guys meet","When the Fantastic Four finally cross into the main universe, the first thing Ben wants to know is how strong the Hulk really is."]
 ];
 
-const ORDER=[["Iron Man",2008],["The Incredible Hulk",2008],["Iron Man 2",2010],["Thor",2011],["Captain America: The First Avenger",2011],["The Avengers",2012],["Iron Man 3",2013],["Thor: The Dark World",2013],["Captain America: The Winter Soldier",2014],["Guardians of the Galaxy",2014],["Daredevil",2015],["Avengers: Age of Ultron",2015],["Ant-Man",2015],["Jessica Jones",2015],["Daredevil (season 2)",2016],["Captain America: Civil War",2016],["Luke Cage",2016],["Doctor Strange",2016],["Iron Fist",2017],["Guardians of the Galaxy Vol. 2",2017],["Spider-Man: Homecoming",2017],["The Defenders",2017],["Thor: Ragnarok",2017],["Black Panther",2018],["Avengers: Infinity War",2018],["Luke Cage (season 2)",2018],["Ant-Man and the Wasp",2018],["Iron Fist (season 2)",2018],["Captain Marvel",2019],["Avengers: Endgame",2019],["Jessica Jones (season 3)",2019],["WandaVision",2021],["The Falcon and the Winter Soldier",2021],["Loki",2021],["Black Widow",2021],["Shang-Chi and the Legend of the Ten Rings",2021],["Eternals",2021],["Hawkeye",2021],["Spider-Man: No Way Home",2021],["Moon Knight",2022],["Doctor Strange in the Multiverse of Madness",2022],["Ms. Marvel",2022],["Thor: Love and Thunder",2022],["She-Hulk: Attorney at Law",2022],["Werewolf by Night",2022],["Black Panther: Wakanda Forever",2022],["Ant-Man and the Wasp: Quantumania",2023],["Guardians of the Galaxy Vol. 3",2023],["Secret Invasion",2023],["Loki (season 2)",2023],["The Marvels",2023],["Echo",2024],["Deadpool & Wolverine",2024],["Agatha All Along",2024],["Captain America: Brave New World",2025],["Daredevil: Born Again",2025],["Thunderbolts*",2025],["Ironheart",2025],["The Fantastic Four: First Steps",2025],["Wonder Man",2026],["Daredevil: Born Again (season 2)",2026],["Spider-Man: Brand New Day",2026],["VisionQuest",2026]];
+const ORDER=[["Iron Man",2008],["The Incredible Hulk",2008],["Iron Man 2",2010],["Thor",2011],["Captain America: The First Avenger",2011],["The Avengers",2012],["Iron Man 3",2013],["Thor: The Dark World",2013],["Captain America: The Winter Soldier",2014],["Guardians of the Galaxy",2014],["Daredevil",2015],["Avengers: Age of Ultron",2015],["Ant-Man",2015],["Jessica Jones",2015],["Daredevil (season 2)",2016],["Captain America: Civil War",2016],["Luke Cage",2016],["Doctor Strange",2016],["Iron Fist",2017],["Guardians of the Galaxy Vol. 2",2017],["Spider-Man: Homecoming",2017],["The Defenders",2017],["Thor: Ragnarok",2017],["Black Panther",2018],["Avengers: Infinity War",2018],["Luke Cage (season 2)",2018],["Ant-Man and the Wasp",2018],["Iron Fist (season 2)",2018],["Captain Marvel",2019],["Avengers: Endgame",2019],["Jessica Jones (season 3)",2019],["Spider-Man: Far From Home",2019],["WandaVision",2021],["The Falcon and the Winter Soldier",2021],["Loki",2021],["Black Widow",2021],["Shang-Chi and the Legend of the Ten Rings",2021],["Eternals",2021],["Hawkeye",2021],["Spider-Man: No Way Home",2021],["Moon Knight",2022],["Doctor Strange in the Multiverse of Madness",2022],["Ms. Marvel",2022],["Thor: Love and Thunder",2022],["She-Hulk: Attorney at Law",2022],["Werewolf by Night",2022],["Black Panther: Wakanda Forever",2022],["The Guardians of the Galaxy Holiday Special",2022],["Ant-Man and the Wasp: Quantumania",2023],["Guardians of the Galaxy Vol. 3",2023],["Secret Invasion",2023],["Loki (season 2)",2023],["The Marvels",2023],["Echo",2024],["Deadpool & Wolverine",2024],["Agatha All Along",2024],["Captain America: Brave New World",2025],["Daredevil: Born Again",2025],["Thunderbolts*",2025],["Ironheart",2025],["The Fantastic Four: First Steps",2025],["Wonder Man",2026],["Daredevil: Born Again (season 2)",2026],["Spider-Man: Brand New Day",2026],["VisionQuest",2026]];
 let SPOIL=null;try{SPOIL=localStorage.getItem("mcuSpoiler")}catch(e){}
 const OIDX=t=>ORDER.findIndex(o=>o[0]===t),CUT=SPOIL&&SPOIL!=="all"?OIDX(SPOIL):-1,SAFE=CUT>=0;
 const seen=t=>!SAFE||t.includes("(Fox film)")||t.startsWith("Avengers: Doomsday")||(OIDX(t)>-1&&OIDX(t)<=CUT);
@@ -1272,10 +1542,14 @@ const pass=h=>(!st.dd||!!DD[h.id])&&(!st.team||h.team===st.team)&&(!st.pw||h.pw=
 const svg=document.getElementById("map"),fig=document.getElementById("fig");
 const view={k:1,tx:0,ty:0};let G={W:0,H:0,r:12,pad:20,padB:40};
 HS.forEach(h=>{h.ox=h.ux;h.oy=h.uy});
-const X=h=>G.pad+h.ux*(G.W-2*G.pad),Y=h=>G.pad+h.uy*(G.H-G.pad-G.padB);
+const X=h=>G.pad+(G.rot?h.uy:h.ux)*(G.W-2*G.pad),Y=h=>G.pad+(G.rot?h.ux:h.uy)*(G.H-G.pad-G.padB);
+let VG=null,zT=0,rafD=0;
+const vT=()=>`translate(${view.tx.toFixed(1)} ${view.ty.toFixed(1)}) scale(${view.k.toFixed(3)})`;
+function applyView(){if(VG)VG.setAttribute("transform",vT());else draw()}
+function drawSoon(){if(!rafD)rafD=requestAnimationFrame(()=>{rafD=0;draw()})}
 function draw(){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
-  const r=Math.max(8,Math.min(16,W/48));G={W,H,r,pad:r+10,padB:r+28};
+  const rot=H>W*1.25,dens=Math.min(W/(rot?540:720),H/(rot?720:540)),r=Math.max(8,Math.min(16,dens*16));G={W,H,r,pad:r+10,padB:r+28,rot};
   const k=view.k,nb=sel?adj[sel]:new Map(),never=mode==="never",doom=mode==="doom";let s="";
   for(const e of edges){const A=by[e.a],B=by[e.b];if(!vis(A)||!vis(B))continue;const on=doom?(DD[e.a]&&DD[e.b]):!never&&(e.a===sel||e.b===sel);s+=`<line x1="${X(A).toFixed(1)}" y1="${Y(A).toFixed(1)}" x2="${X(B).toFixed(1)}" y2="${Y(B).toFixed(1)}" stroke="${on?"var(--red)":"var(--edge)"}" stroke-width="${on?2.4:1}" ${e.fox?'stroke-dasharray="5 4"':""} vector-effect="non-scaling-stroke" opacity="${on?(doom?.8:1):(never||doom)?.25:.6}"/>`}
   const lit=h=>doom?!!DD[h.id]:!sel||h.id===sel||(never?!nb.has(h.id):nb.has(h.id));
@@ -1289,14 +1563,14 @@ function draw(){
     else if(r*k>=11){const g=rr*1.15;s+=`<use href="#p-${h.pw}" x="${(x-g/2).toFixed(1)}" y="${(y-g/2).toFixed(1)}" width="${g.toFixed(1)}" height="${g.toFixed(1)}" style="color:${t[2]};fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none"/>`}
     s+=`</g>`;
     const big=isS||h.id===hover;
-    if(big||(pass(h)&&(k>=1.7||(doom&&L)||(sel&&!never&&!doom&&L&&W>=600&&nb.size<=24))))labels.push([h,x,y,rr,big]);
+    if(big||(pass(h)&&(k*dens>=1.75||(doom&&L)||(sel&&!never&&!doom&&L&&W>=600&&nb.size<=24))))labels.push([h,x,y,rr,big]);
   }
   for(const[h,x,y,rr,big] of labels)s+=`<text x="${x.toFixed(1)}" y="${(y+rr+14/k).toFixed(1)}" text-anchor="middle" font-size="${((big?15:13)/k).toFixed(2)}" font-weight="${big?800:600}" fill="var(--ink)" style="stroke-width:${(4/k).toFixed(2)}px;pointer-events:none">${esc(h.name)}</text>`;
-  svg.innerHTML=`<g transform="translate(${view.tx.toFixed(1)} ${view.ty.toFixed(1)}) scale(${k.toFixed(3)})">${s}</g>`;
+  svg.innerHTML=`<g transform="${vT()}">${s}</g>`;VG=svg.firstChild;if(typeof fSheet==="function")fSheet();
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
 const pt=e=>{const b=svg.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-function zoomAt(f,sx,sy){const k2=Math.min(6,Math.max(.6,view.k*f)),f2=k2/view.k;view.tx=sx-(sx-view.tx)*f2;view.ty=sy-(sy-view.ty)*f2;view.k=k2;draw()}
+function zoomAt(f,sx,sy){const k2=Math.min(6,Math.max(.6,view.k*f)),f2=k2/view.k;view.tx=sx-(sx-view.tx)*f2;view.ty=sy-(sy-view.ty)*f2;view.k=k2;applyView();clearTimeout(zT);zT=setTimeout(draw,140)}
 function centerOn(id){const h=by[id];if(!h||view.k<1.15||!G.W)return;view.tx=G.W/2-X(h)*view.k;view.ty=G.H/2-Y(h)*view.k;draw()}
 const ptrs=new Map();let drag=null,pinch=null;
 svg.addEventListener("pointerdown",e=>{
@@ -1305,15 +1579,14 @@ svg.addEventListener("pointerdown",e=>{
 });
 svg.addEventListener("pointermove",e=>{
   const[x,y]=pt(e);
-  if(!ptrs.has(e.pointerId)){const g=e.target.closest(".node"),id=g?g.dataset.id:null,h2=id===sel?null:id;if(h2!==hover){hover=h2;draw()}return}
+  if(!ptrs.has(e.pointerId)){if(e.pointerType!=="mouse")return;const g=e.target.closest(".node"),id=g?g.dataset.id:null,h2=id===sel?null:id;if(h2!==hover){hover=h2;drawSoon()}return}
   ptrs.set(e.pointerId,{x,y});
   if(ptrs.size===2){const[p,q]=[...ptrs.values()],d=Math.hypot(p.x-q.x,p.y-q.y),mx=(p.x+q.x)/2,my=(p.y+q.y)/2;if(pinch){view.tx+=mx-pinch.mx;view.ty+=my-pinch.my;zoomAt(d/pinch.d,mx,my)}pinch={d,mx,my};return}
   if(!drag)return;
   if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)>5){drag.moved=true;svg.classList.add("grab")}
   if(drag.moved){
-    if(drag.id){const h=by[drag.id],wx=(x-view.tx)/view.k,wy=(y-view.ty)/view.k;h.ux=Math.min(1,Math.max(0,(wx-G.pad)/(G.W-2*G.pad)));h.uy=Math.min(1,Math.max(0,(wy-G.pad)/(G.H-G.pad-G.padB)))}
-    else{view.tx+=x-drag.lx;view.ty+=y-drag.ly}
-    draw();
+    if(drag.id){const h=by[drag.id],wx=(x-view.tx)/view.k,wy=(y-view.ty)/view.k,a=Math.min(1,Math.max(0,(wx-G.pad)/(G.W-2*G.pad))),b=Math.min(1,Math.max(0,(wy-G.pad)/(G.H-G.pad-G.padB)));if(G.rot){h.uy=a;h.ux=b}else{h.ux=a;h.uy=b}drawSoon()}
+    else{view.tx+=x-drag.lx;view.ty+=y-drag.ly;applyView()}
   }
   drag.lx=x;drag.ly=y;
 });
@@ -1331,7 +1604,10 @@ document.getElementById("zIn").addEventListener("click",()=>zoomAt(1.4,G.W/2,G.H
 document.getElementById("zOut").addEventListener("click",()=>zoomAt(1/1.4,G.W/2,G.H/2));
 document.getElementById("zReset").addEventListener("click",()=>{view.k=1;view.tx=0;view.ty=0;HS.forEach(h=>{h.ux=h.ox;h.uy=h.oy});draw()});
 const mapP=document.getElementById("mapP"),zFull=document.getElementById("zFull");
-function setFull(on){mapP.classList.toggle("full",on);document.body.classList.toggle("lock",on);zFull.textContent=on?"Close":"Expand"}
+function setFull(on){mapP.classList.toggle("full",on);document.body.classList.toggle("lock",on);zFull.textContent=on?"Close":"Full screen";view.k=1;view.tx=0;view.ty=0;requestAnimationFrame(draw)}
+function fSheet(){const el=document.getElementById("fsheet");if(!el)return;const on=document.getElementById("mapP").classList.contains("full")&&sel&&by[sel];el.hidden=!on;if(!on)return;const h=by[sel],n=adj[sel].size;
+  el.innerHTML=`${emb(h)}<span><b>${esc(full(h))}</b><small>${mode==="never"?`Never met ${HS.filter(x=>x.id!==sel&&!adj[sel].has(x.id)).length} heroes`:`Met ${n} hero${n===1?"":"es"}`}</small></span><button class="pbtn" id="fsOpen">Open file</button>`}
+document.getElementById("fsheet").addEventListener("click",e=>{if(!e.target.closest("#fsOpen"))return;setFull(false);document.getElementById("hero").scrollIntoView({block:"start",behavior:"smooth"})});
 zFull.addEventListener("click",()=>setFull(!mapP.classList.contains("full")));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mapP.classList.contains("full"))setFull(false)});
 function setMode(m){mode=m;if(m!=="doom")tab=m;for(const[b,v] of [["mMet","met"],["mNever","never"],["mDoom","doom"]])document.getElementById(b).setAttribute("aria-pressed",m===v);hint();panel();draw()}
@@ -1341,7 +1617,7 @@ document.getElementById("mDoom").addEventListener("click",()=>setMode("doom"));
 document.getElementById("deadN").textContent=HS.filter(h=>h.flags.includes("D")).length;
 function setDead(v){hideDead=v;document.getElementById("deadT").setAttribute("aria-checked",v);const k=document.getElementById("pkDead");if(k)k.setAttribute("aria-checked",v);panel();draw()}
 document.getElementById("deadT").addEventListener("click",()=>setDead(!hideDead));
-function hint(){if(!sel&&mode!=="doom"){document.getElementById("hint").textContent="Click a hero to see who they have met (click them again to clear). Drag to move around, scroll or pinch to zoom, drag a hero to move it.";return}const h=by[sel]||{},n=sel?adj[sel].size:0;document.getElementById("hint").textContent=mode==="doom"?`Lit up: heroes confirmed for Avengers: Doomsday (dashed ring = teased only). Red lines show who already knows each other.`:mode==="met"?`Lit up: the ${n} hero${n===1?"":"es"} ${h.name} has really interacted with. Click a hero to switch. Drag to move around, scroll or pinch to zoom, drag a hero to move it.`:`Lit up with dashed rings: the ${N-1-n} heroes ${h.name} has never interacted with. Zoom in to see every name.`}
+function hint(){const tc=matchMedia("(pointer:coarse)").matches,tw=x=>tc?x.replace(/Click/g,"Tap").replace(/click/g,"tap").replace("Drag to move around, scroll or pinch to zoom, drag a hero to move it.","Drag to move around, pinch to zoom, or hold and drag a hero to move it."):x;const H=document.getElementById("hint");if(!sel&&mode!=="doom"){H.textContent=tw("Click a hero to see who they have met (click them again to clear). Drag to move around, scroll or pinch to zoom, drag a hero to move it.");return}const h=by[sel]||{},n=sel?adj[sel].size:0;H.textContent=tw(mode==="doom"?`Lit up: heroes confirmed for Avengers: Doomsday (dashed ring = teased only). Red lines show who already knows each other.`:mode==="met"?`Lit up: the ${n} hero${n===1?"":"es"} ${h.name} has really interacted with. Click a hero to switch. Drag to move around, scroll or pinch to zoom, drag a hero to move it.`:`Lit up with dashed rings: the ${N-1-n} heroes ${h.name} has never interacted with. Zoom in to see every name.`)}
 
 document.getElementById("legend").innerHTML=Object.entries(T).map(([k,t])=>`<button data-team="${k}" aria-pressed="false"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("");
 document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.team=st.team===b.dataset.team?"":b.dataset.team;document.getElementById("team").value=st.team;refresh()});
@@ -1372,7 +1648,7 @@ function guideHTML(id){const g=guide(id),h=by[id],n=g.filter(r=>!r.t.startsWith(
 function panel(){
   if(!sel){const box=document.getElementById("hero");
     if(!box.querySelector("#pkList")){
-      box.innerHTML=`<h2>Pick a hero</h2><p class="note" style="margin-top:8px">Click anyone on the map, or pick from the list.</p>
+      box.innerHTML=`<h2>Pick a hero</h2><p class="note" style="margin-top:8px">${matchMedia("(pointer:coarse)").matches?"Tap":"Click"} anyone on the map, or pick from the list.</p>
       <div class="pk"><input id="pkQ" type="search" placeholder="Search a name" aria-label="Search heroes" value="${esc(pk.q)}">
       <div class="pkrow"><select id="pkTeam" aria-label="Team"><option value="">All teams</option>${Object.entries(T).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join("")}</select>
       <select id="pkPw" aria-label="Power type"><option value="">All power types</option>${Object.entries(PW).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join("")}</select></div>
@@ -1396,8 +1672,8 @@ function panel(){
     :never.map(({h:o,d,c})=>`<button class="row" data-pair="${o.id}">${emb(o)}<span><b>${esc(full(o))}</b><small>${d===99?"Not linked to them at all yet":`${d-1} hero${d-1===1?"":"es"} in between`}</small>${c.length?`<span class="tags">${c.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</span>`:""}</span></button>`).join("");
   document.getElementById("hero").innerHTML=`
   <button class="back" id="heroBack">&larr; ${hist.length?`Back to ${esc(by[hist[hist.length-1]].name)}`:"Back to the list"}</button>
-  <div class="who">${emb(h)}<div><h2>${esc(h.name)}</h2><p>${esc(h.real===h.name?t[0]:h.real+", "+t[0])}</p></div></div>
-  <div class="picbar">${picOK?`<label class="pbtn">${PIC[h.id]?"Change picture":"Add picture"}<input type="file" accept="image/*" id="picIn" hidden></label>${PIC[h.id]?`<button class="pbtn" id="picAdj">Move or zoom</button><button class="pbtn" id="picDel">Remove picture</button>`:""}<button class="pbtn ghost" id="desel">Clear selection</button>`:`<button class="pbtn ghost" id="desel">Clear selection</button>`}<span class="picmsg" id="picMsg">${esc(picNote)}</span></div>
+  <div class="who hb-b">${emb(h,"hb-pic")}<div><span class="hb-team" style="background:${t[1]};color:${t[2]}">${esc(t[0])}</span><h2>${esc(h.name)}</h2>${h.real===h.name?"":`<p>${esc(h.real)}</p>`}<div class="hb-st"><span><b>${adj[h.id].size}</b> hero${adj[h.id].size===1?"":"es"} met</span><span>Since <b>${h.fy}</b></span>${h.flags.includes("D")?`<span>Fallen</span>`:""}</div></div></div>
+  <div class="picbar">${picOK?`<label class="pbtn">${PIC[h.id]?"Change picture":"Add picture"}<input type="file" accept="image/*" id="picIn" hidden></label>${PIC[h.id]?`<button class="pbtn" id="picAdj">Move or zoom</button><button class="pbtn" id="picDel">Remove picture</button>`:""}<button class="pbtn ghost" id="desel">Clear selection</button><button class="pbtn ghost" data-report="hero">Report a mistake</button>`:`<button class="pbtn ghost" id="desel">Clear selection</button><button class="pbtn ghost" data-report="hero">Report a mistake</button>`}<span class="picmsg" id="picMsg">${esc(picNote)}</span></div>
   <dl class="facts"><dt>Power type</dt><dd>${PW[h.pw][0]}</dd><dt>First seen</dt><dd>${esc(h.first)} (${h.fy})</dd>${SAFE?"":`<dt>Latest</dt><dd>${esc(h.last)} (${h.ly})</dd>`}</dl>
   ${h.flags?`<ul class="flags">${[...h.flags].map(f=>`<li>${ico(f)}${F[f][0]}</li>`).join("")}</ul>`:""}
   ${DD[h.id]?`<span class="ddtag ${DD[h.id]}">${DD[h.id]==="c"?"Confirmed for Avengers: Doomsday":"Teased for Avengers: Doomsday"}</span>`:""}
@@ -1461,7 +1737,7 @@ document.getElementById("ideas").addEventListener("click",e=>{const c=e.target.c
 /* pictures: saved with the page (assets + db), or in this browser as a fallback.
    Each picture keeps the original plus a square crop the person positions. */
 let picOK=false,picNote="",dbH=null,asH=null;const PICID={},PICORIG={},ORIGID={};
-function rerenderAll(){panel();draw();roster();renderDoom&&renderDoom();renderIdeas();if(typeof renderCast==="function")renderCast();if(typeof renderCompare==="function")renderCompare();if(typeof renderSix==="function")renderSix();if(typeof renderQuiz==="function"){renderQuiz();renderTeam()}if(typeof renderPlaces==="function"){renderPlaces();renderStats()}}
+function rerenderAll(){panel();draw();roster();renderDoom&&renderDoom();renderIdeas();if(typeof renderCast==="function")renderCast();if(typeof renderCompare==="function")renderCompare();if(typeof renderSix==="function")renderSix();if(typeof renderQuiz==="function"){renderQuiz();renderTeam();if(GM==="tier")renderTier()}if(typeof renderPlaces==="function"){renderPlaces();renderStats()}}
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("read"));i.src=src})}
 function toBlob(c){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("convert")),"image/jpeg",.86))}
 function toData(b){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
@@ -1587,7 +1863,7 @@ function refresh(){document.getElementById("ddChip").setAttribute("aria-pressed"
 let hist=[];
 function goBack(){if(hist.length){const id=hist.pop();select(id,1,true)}else deselect()}
 function deselect(){hist=[];sel=null;hover=null;D={};hint();panel();draw();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-function select(id,go,back){if(!by[id])return;if(!back&&sel&&sel!==id){hist.push(sel);if(hist.length>30)hist.shift()}if(id!==sel)openRow=null;sel=id;hover=null;D=dist(id).d;hint();panel();draw();if(go)centerOn(id);if(pa.value!==id){pb.value=pa.value===id?pb.value:pa.value;pa.value=id;if(pb.value===id)pb.value=HS.find(h=>h.id!==id).id}check();try{history.replaceState(null,"","#"+id)}catch(e){}}
+function select(id,go,back){window.award&&award("first");if(!by[id])return;if(!back&&sel&&sel!==id){hist.push(sel);if(hist.length>30)hist.shift()}if(id!==sel)openRow=null;sel=id;hover=null;D=dist(id).d;hint();panel();draw();if(go)centerOn(id);if(pa.value!==id){pb.value=pa.value===id?pb.value:pa.value;pa.value=id;if(pb.value===id)pb.value=HS.find(h=>h.id!==id).id}check();try{history.replaceState(null,"","#"+id)}catch(e){}}
 
 /* spoiler-safe mode */
 {
@@ -1606,7 +1882,7 @@ function select(id,go,back){if(!by[id])return;if(!back&&sel&&sel!==id){hist.push
 }
 
 
-const TABS={map:"map-sec",heroes:"heroes-sec",compare:"compare-sec",six:"six-sec",places:"places-sec",stats:"stats-sec",doom:"doomsday",ideas:"ideas-sec"};
+const TABS={map:"map-sec",heroes:"heroes-sec",timeline:"timeline-sec",compare:"compare-sec",six:"six-sec",places:"places-sec",stats:"stats-sec",doom:"doomsday",ideas:"ideas-sec",about:"about-sec"};
 function showTab(k){if(!TABS[k]||(k==="ideas"&&SAFE))k="map";for(const[n,id] of Object.entries(TABS)){const el=document.getElementById(id);if(el)el.hidden=n!==k}document.querySelectorAll("[data-tab-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.tabGo===k?"page":"false"));{const on=document.querySelector(`[data-tab-go="${k}"]`),w=on&&on.parentElement;if(w)w.scrollLeft=Math.max(0,on.offsetLeft-w.clientWidth/2+on.offsetWidth/2)}try{sessionStorage.setItem("mcuTab",k)}catch(e){}}
 document.querySelector(".jump").addEventListener("click",e=>{const b=e.target.closest("[data-tab-go]");if(!b)return;showTab(b.dataset.tabGo);scrollTo({top:document.querySelector(".jump").offsetTop})});
 document.addEventListener("click",e=>{if(e.target.closest("#grid .card,#doomsday .dh,#doomsday .dpair,#doomsday .mxn,#ideas .idea-open,#cast .castc"))showTab("map")},true);
@@ -1620,7 +1896,7 @@ renderCast();
 const ca=document.getElementById("ca"),cb=document.getElementById("cb");ca.innerHTML=opts;cb.innerHTML=opts;
 const CMP={a:by.steve?"steve":HS[0].id,b:by.tony?"tony":HS[1].id};
 try{const s=JSON.parse(sessionStorage.getItem("mcuCmp")||"null");if(s&&by[s[0]]&&by[s[1]]&&s[0]!==s[1]){CMP.a=s[0];CMP.b=s[1]}}catch(e){}
-function setCmp(a,b){if(!by[a]||!by[b])return;CMP.a=a;CMP.b=b;try{sessionStorage.setItem("mcuCmp",JSON.stringify([a,b]))}catch(e){}renderCompare()}
+function setCmp(a,b){window.award&&award("compare");if(!by[a]||!by[b])return;CMP.a=a;CMP.b=b;try{sessionStorage.setItem("mcuCmp",JSON.stringify([a,b]))}catch(e){}renderCompare()}
 const cPoster=h=>{const t=T[h.team],u=picUrl(h.id);return`<span class="cmp-poster" style="${u?`background-image:url(&quot;${esc(u)}&quot;)`:`background-color:${t[1]};color:${t[2]}`}">${u?"":`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${h.pw}"/></svg>`}</span>`};
 const cChip=h=>`<button class="cchip" data-cgo="${h.id}">${emb(h)}${esc(h.name)}</button>`;
 function renderCompare(){const el=document.getElementById("cmp");if(!el)return;const A=by[CMP.a],B=by[CMP.b];ca.value=A.id;cb.value=B.id;
@@ -1668,7 +1944,7 @@ function sixStart(a,b){const d=dist(a).d[b];if(!d||a===b)return false;Object.ass
 function sixNew(){const want=SIX.diff,L=HS.filter(h=>adj[h.id].size);
   for(let k=0;k<400;k++){const a=L[Math.floor(Math.random()*L.length)],d=dist(a.id).d,c=L.filter(h=>want===1?d[h.id]===2:want===2?d[h.id]===3:d[h.id]>=4&&d[h.id]<=6);if(c.length){sixStart(a.id,c[Math.floor(Math.random()*c.length)].id);return}}
   for(let k=0;k<400;k++){const a=L[Math.floor(Math.random()*L.length)],d=dist(a.id).d,c=L.filter(h=>d[h.id]>=2);if(c.length){sixStart(a.id,c[Math.floor(Math.random()*c.length)].id);return}}}
-function sixFinish(win){SIX.end=win?"win":"lost";if(!SIX.counted){SIX.counted=true;sixSt.played++;if(win){sixSt.won++;sixSt.streak++;sixSt.best=Math.max(sixSt.best,sixSt.streak);if(SIX.chain.length-1===SIX.par)sixSt.perfect++}else sixSt.streak=0;sixSave()}}
+function sixFinish(win){if(win&&window.award){award("six_win");if(SIX.chain.length-1===SIX.par)award("six_perfect")}SIX.end=win?"win":"lost";if(!SIX.counted){SIX.counted=true;sixSt.played++;if(win){sixSt.won++;sixSt.streak++;sixSt.best=Math.max(sixSt.best,sixSt.streak);if(SIX.chain.length-1===SIX.par)sixSt.perfect++}else sixSt.streak=0;sixSave()}}
 function sixMove(id){if(SIX.end)return;const cur=SIX.chain[SIX.chain.length-1];if(!adj[cur].has(id)||SIX.chain.includes(id))return;SIX.chain.push(id);SIX.q="";SIX.hint=null;if(id===SIX.b)sixFinish(true);else if(SIX.chain.length-1>=6)sixFinish(false);renderSix()}
 const sixNote=(x,y)=>{const e=adj[x].get(y),m=e.m[0];return`${m.f?m.t.replace(" (Fox film)",", Fox film"):m.t} (${m.y}): ${m.n}`};
 function renderSix(){const el=document.getElementById("six");if(!el)return;
@@ -1701,7 +1977,7 @@ sixNew();
 
 /* games: mode switch */
 let GM="six";try{GM=sessionStorage.getItem("mcuGame")||"six"}catch(e){}
-function setGM(m){GM=m;for(const k of ["six","quiz","team"]){document.getElementById("gm-"+k).hidden=k!==m}document.querySelectorAll("[data-gm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gm===m));try{sessionStorage.setItem("mcuGame",m)}catch(e){}if(m==="quiz"&&!QZ.a&&QZ.mode==="free")qzNext();renderQuiz();renderTeam()}
+function setGM(m){GM=m;for(const k of ["six","quiz","team","tier","guess","persona"]){document.getElementById("gm-"+k).hidden=k!==m}document.querySelectorAll("[data-gm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.gm===m));try{sessionStorage.setItem("mcuGame",m)}catch(e){}if(m==="quiz"&&!QZ.a&&QZ.mode==="free")qzNext();try{if(m==="guess")renderGuess()}catch(e){}renderQuiz();renderTeam();if(typeof renderTier==="function"&&m==="tier")renderTier()}
 document.querySelector(".gmodes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b&&b.dataset.gm!==GM)setGM(b.dataset.gm)});
 
 /* have they met quiz */
@@ -1718,7 +1994,7 @@ function dailySet(){const s=today();let h=0;for(const c of s+"|"+HS.length)h=Mat
 let DAILY=null;
 function dayRec(){const k=today();if(!qzSt.days[k])qzSt.days[k]={res:[]};for(const d of Object.keys(qzSt.days))if(d<k&&Object.keys(qzSt.days).length>30)delete qzSt.days[d];return qzSt.days[k]}
 function qzNext(){if(QZ.mode==="free"){const p=qzPair(Math.random);QZ.a=p[0];QZ.b=p[1];QZ.ans=null}else{DAILY=DAILY||dailySet();const r=dayRec(),i=r.res.length;if(i<10){QZ.a=DAILY[i][0];QZ.b=DAILY[i][1]}QZ.ans=null}renderQuiz()}
-function qzAnswer(yes){if(QZ.ans!==null||!QZ.a)return;const met=adj[QZ.a].has(QZ.b),ok=yes===met;QZ.ans={yes,ok};
+function qzAnswer(yes){setTimeout(()=>{if(!window.award)return;if(QZ.streak>=10)award("quiz10");if(QZ.mode==="daily"){const r=dayRec();if(r.res.length>=10&&r.res.every(Boolean))award("daily10")}},0);if(QZ.ans!==null||!QZ.a)return;const met=adj[QZ.a].has(QZ.b),ok=yes===met;QZ.ans={yes,ok};
   if(QZ.mode==="free"){QZ.total++;if(ok){QZ.score++;QZ.streak++;qzSt.best=Math.max(qzSt.best,QZ.streak)}else QZ.streak=0;qzSave()}
   else{const r=dayRec();if(r.res.length<10){r.res.push(ok);qzSave()}}renderQuiz()}
 function qzReveal(){const A=by[QZ.a],B=by[QZ.b],e=adj[A.id].get(B.id),ttl=x=>x.f?x.t.replace(" film)",", "+x.y+")"):x.t+" ("+x.y+")";
@@ -1772,11 +2048,78 @@ function renderTeam(){const el=document.getElementById("team");if(!el)return;TEA
     <h3>${TEAM.length?"Add another hero":"Pick your first hero"}</h3><div class="six-pick" style="margin-top:6px"><input id="tmQ" type="search" placeholder="Search a name" aria-label="Search heroes" value="${esc(TM.q)}"></div>
     <div class="six-opts">${list.length?list.map(h=>`<button class="cchip" data-tmadd="${h.id}">${emb(h)}${esc(h.name)}</button>`).join(""):`<p class="note">No one matches that search.</p>`}</div></div>`:`<p class="note">Your team is full. Remove someone to try a different hero.</p>`;
   el.innerHTML=slots+bar+score+pick}
-function tmSet(t){TEAM=t;tmSave();renderTeam()}
+function tmSet(t){setTimeout(()=>{if(window.award&&TEAM.length===5){let ok=true;for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)if(!adj[TEAM[i]].has(TEAM[j]))ok=false;if(ok)award("team100")}},0);TEAM=t;tmSave();renderTeam()}
 document.getElementById("team").addEventListener("click",e=>{const a=e.target.closest("[data-tmadd]");if(a){if(TEAM.length<5&&!TEAM.includes(a.dataset.tmadd)){TM.q="";tmSet([...TEAM,a.dataset.tmadd])}return}
   const x=e.target.closest("[data-tmx]");if(x){tmSet(TEAM.filter(id=>id!==x.dataset.tmx));return}
   const b=e.target.closest("[data-tma]");if(!b)return;if(b.dataset.tma==="clear")tmSet([]);else{const L=HS.filter(vis);const t=[];while(t.length<5){const h=L[Math.floor(Math.random()*L.length)];if(!t.includes(h.id))t.push(h.id)}tmSet(t)}});
 document.getElementById("team").addEventListener("input",e=>{if(e.target.id!=="tmQ")return;TM.q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderTeam();const q=document.getElementById("tmQ");q.focus();q.setSelectionRange(pos,pos)});
+/* tier lists */
+const TL_T=[["S","#e4202f"],["A","#ff7a1a"],["B","#f2c230"],["C","#3fbf6a"],["D","#3a8dde"]];
+const TLK={kind:"heroes",sel:null,q:""};
+let TLS={heroes:{},movies:{}};try{Object.assign(TLS,JSON.parse(localStorage.getItem("mcuTier")||"{}"))}catch(e){}
+const tlSave=()=>{try{localStorage.setItem("mcuTier",JSON.stringify(TLS))}catch(e){}};
+const TL_SHORT={"Captain America: The First Avenger":"The First Avenger","Captain America: The Winter Soldier":"The Winter Soldier","Captain America: Civil War":"Civil War","Captain America: Brave New World":"Brave New World","Avengers: Age of Ultron":"Age of Ultron","Avengers: Infinity War":"Infinity War","Avengers: Endgame":"Endgame","Guardians of the Galaxy Vol. 2":"Guardians Vol. 2","Guardians of the Galaxy Vol. 3":"Guardians Vol. 3","Spider-Man: Homecoming":"Homecoming","Spider-Man: No Way Home":"No Way Home","Spider-Man: Brand New Day":"Brand New Day","Thor: The Dark World":"The Dark World","Thor: Ragnarok":"Ragnarok","Thor: Love and Thunder":"Love and Thunder","The Falcon and the Winter Soldier":"Falcon and Winter Soldier","Shang-Chi and the Legend of the Ten Rings":"Shang-Chi","Doctor Strange in the Multiverse of Madness":"Multiverse of Madness","She-Hulk: Attorney at Law":"She-Hulk","Black Panther: Wakanda Forever":"Wakanda Forever","Ant-Man and the Wasp: Quantumania":"Quantumania","Daredevil (season 2)":"Daredevil S2","Luke Cage (season 2)":"Luke Cage S2","Iron Fist (season 2)":"Iron Fist S2","Jessica Jones (season 3)":"Jessica Jones S3","Loki (season 2)":"Loki S2","Daredevil: Born Again":"Born Again","Daredevil: Born Again (season 2)":"Born Again S2","The Fantastic Four: First Steps":"Fantastic Four","Spider-Man: Far From Home":"Far From Home","The Guardians of the Galaxy Holiday Special":"Holiday Special"};
+const tlShort=t=>TL_SHORT[t]||t;
+function tlItems(k){return k==="heroes"?HS.filter(vis).map(h=>({id:h.id,name:h.name})):ORDER.filter(([t])=>seen(t)).map(([t,y])=>({id:slugT(t),name:t,y}))}
+function tlState(){const k=TLK.kind,st=TLS[k]=TLS[k]||{},ok=new Set(tlItems(k).map(x=>x.id)),used=new Set();
+  for(const[t] of TL_T){st[t]=(st[t]||[]).filter(id=>ok.has(id)&&!used.has(id)&&used.add(id))}return{st,used}}
+function tlTile(k,it){const sel=TLK.sel===it.id;
+  if(k==="heroes"){const h=by[it.id],t=T[h.team],u=picUrl(h.id);return`<div role="button" tabindex="0" class="tl-t${sel?" sel":""}" draggable="true" data-tl="${h.id}" aria-pressed="${sel}" title="${esc(full(h))}"><span class="tl-img" style="${u?`background-image:url(&quot;${esc(u)}&quot;)`:`background-color:${t[1]};color:${t[2]}`}">${u?"":`<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#p-${h.pw}"/></svg>`}</span><span class="tl-n">${esc(h.name)}</span></div>`}
+  return`<div role="button" tabindex="0" class="tl-t${sel?" sel":""}" draggable="true" data-tl="${it.id}" aria-pressed="${sel}" title="${esc(it.name)} (${it.y})"><span class="tl-img wposter" data-slug="${it.id}"><span>${it.y}</span></span><span class="tl-n">${esc(tlShort(it.name))}</span></div>`}
+function renderTier(){const el=document.getElementById("tier");if(!el)return;const k=TLK.kind,items=tlItems(k),byId=Object.fromEntries(items.map(x=>[x.id,x])),{st,used}=tlState();
+  const pool=items.filter(x=>!used.has(x.id)&&(!TLK.q||x.name.toLowerCase().includes(TLK.q)||(k==="heroes"&&by[x.id].real.toLowerCase().includes(TLK.q))));
+  const left=items.filter(x=>!used.has(x.id)).length;
+  el.innerHTML=`<div class="six-bar"><div class="seg" role="group" aria-label="What to rank"><button data-tlk="heroes" aria-pressed="${k==="heroes"}">Heroes</button><button data-tlk="movies" aria-pressed="${k==="movies"}">Movies and series</button></div><span class="six-stats">${used.size} ranked · ${left} left</span></div>
+  <p class="note tl-help">${TLK.sel?`<b>${esc(byId[TLK.sel]?byId[TLK.sel].name:"")}</b> is picked. Now tap a tier to put it there, or tap another card to put it in front of that card.`:"Tap a card, then tap a tier to place it. On a computer you can also drag and drop."}</p>
+  <div class="tl-board">${TL_T.map(([t,c])=>`<div class="tl-row"><button class="tl-lab" data-tlmove="${t}" style="background:${c}" aria-label="Put the picked card in tier ${t}">${t}</button><div class="tl-drop" data-tier="${t}">${st[t].map(id=>byId[id]?tlTile(k,byId[id]):"").join("")}</div></div>`).join("")}</div>
+  <div class="tl-pool" data-tier=""><div class="tl-ph"><h3>Not ranked yet (${left})</h3><input id="tlQ" type="search" placeholder="Search" aria-label="Search cards" value="${esc(TLK.q)}"></div><div class="tl-drop tl-pooldrop" data-tier="">${pool.map(x=>tlTile(k,x)).join("")||`<p class="note">${left?"No cards match that search.":"Everything is ranked. Nice!"}</p>`}</div></div>
+  <div class="six-row"><button class="btn" data-tla="img">Save as a picture</button><button class="pbtn" data-tla="copy">Copy as text</button><button class="pbtn" data-tla="reset"${used.size?"":" disabled"}>Start over</button></div><div id="tlOut"></div>${TLK.sel?`<div class="tl-dock" role="toolbar" aria-label="Move the picked card"><span>Move <b>${esc(byId[TLK.sel]?byId[TLK.sel].name:"")}</b> to</span>${TL_T.map(([t,c])=>`<button data-tlmove="${t}" style="background:${c}">${t}</button>`).join("")}<button data-tlmove="" class="tl-out">Not ranked</button><button data-tlcancel class="tl-out" aria-label="Cancel">&times;</button></div>`:""}`;
+  if(k==="movies")loadPosters()}
+function tlMove(id,tier,before){setTimeout(()=>{if(!window.award)return;const{used}=tlState();if(used.size&&used.size===tlItems(TLK.kind).length)award("tier_full")},0);const{st}=tlState();for(const[t] of TL_T)st[t]=st[t].filter(x=>x!==id);
+  if(tier){const L=st[tier],i=before?L.indexOf(before):-1;if(i>=0)L.splice(i,0,id);else L.push(id)}
+  TLK.sel=null;tlSave();renderTier();const n=document.querySelector(`.tl-t[data-tl="${id}"]`);if(n)n.focus({preventScroll:true})}
+function tierOf(id){const{st}=tlState();for(const[t] of TL_T)if(st[t].includes(id))return t;return""}
+const tierEl=document.getElementById("tier");
+tierEl.addEventListener("click",e=>{const kb=e.target.closest("[data-tlk]");if(kb){if(kb.dataset.tlk!==TLK.kind){TLK.kind=kb.dataset.tlk;TLK.sel=null;TLK.q="";renderTier()}return}
+  const tile=e.target.closest(".tl-t");
+  if(tile){const id=tile.dataset.tl;if(!TLK.sel||TLK.sel===id){TLK.sel=TLK.sel===id?null:id;renderTier();const n=document.querySelector(`.tl-t[data-tl="${id}"]`);if(n)n.focus({preventScroll:true});return}
+    const t=tile.closest("[data-tier]").dataset.tier;tlMove(TLK.sel,t,t?id:null);return}
+  if(e.target.closest("[data-tlcancel]")){TLK.sel=null;renderTier();return}const mv=e.target.closest("[data-tlmove]");if(mv){if(TLK.sel)tlMove(TLK.sel,mv.dataset.tlmove);return}
+  const dz=e.target.closest(".tl-drop");if(dz&&TLK.sel){tlMove(TLK.sel,dz.dataset.tier);return}
+  const a=e.target.closest("[data-tla]");if(!a)return;
+  if(a.dataset.tla==="reset"){TLS[TLK.kind]={};TLK.sel=null;tlSave();renderTier()}
+  else if(a.dataset.tla==="copy"){const{st}=tlState(),items=Object.fromEntries(tlItems(TLK.kind).map(x=>[x.id,x.name]));const txt=`My MCU ${TLK.kind==="heroes"?"hero":"movie and series"} tier list (MCU Hero Tracker)\n`+TL_T.map(([t])=>`${t}: ${st[t].map(id=>items[id]).join(", ")||"-"}`).join("\n");
+    const out=document.getElementById("tlOut");out.innerHTML=`<div class="qz-share">${esc(txt)}</div>`;try{navigator.clipboard.writeText(txt).then(()=>a.textContent="Copied!",()=>a.textContent="Select the text below and copy it")}catch(err){a.textContent="Select the text below and copy it"}}
+  else if(a.dataset.tla==="img")tlImage(a)});
+tierEl.addEventListener("input",e=>{if(e.target.id!=="tlQ")return;TLK.q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;renderTier();const q=document.getElementById("tlQ");q.focus();q.setSelectionRange(pos,pos)});
+let tlDrag=null;
+tierEl.addEventListener("keydown",e=>{const t=e.target.closest(".tl-t");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click()}});
+tierEl.addEventListener("dragstart",e=>{const t=e.target.closest(".tl-t");if(!t)return;tlDrag=t.dataset.tl;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",tlDrag)}catch(err){}t.classList.add("drag")});
+tierEl.addEventListener("dragend",()=>{tlDrag=null;document.querySelectorAll(".tl-over").forEach(x=>x.classList.remove("tl-over"))});
+tierEl.addEventListener("dragover",e=>{const z=e.target.closest(".tl-drop,.tl-pool,.tl-row");if(!z||!tlDrag)return;e.preventDefault();document.querySelectorAll(".tl-over").forEach(x=>x!==z&&x.classList.remove("tl-over"));z.classList.add("tl-over")});
+tierEl.addEventListener("drop",e=>{if(!tlDrag)return;const z=e.target.closest(".tl-drop,.tl-pool,.tl-row");if(!z)return;e.preventDefault();const d=z.matches(".tl-row")?z.querySelector(".tl-drop"):z.matches(".tl-pool")?z.querySelector(".tl-drop"):z;
+  const over=e.target.closest(".tl-t"),tier=d.dataset.tier;tlMove(tlDrag,tier,tier&&over&&over.dataset.tl!==tlDrag?over.dataset.tl:null);tlDrag=null});
+function tlImage(btn){const k=TLK.kind,{st}=tlState(),items=Object.fromEntries(tlItems(k).map(x=>[x.id,x]));
+  const W=1200,lab=110,tw=78,th=117,gap=8,pad=12,per=Math.floor((W-lab-pad*2)/(tw+gap));
+  const rows=TL_T.map(([t,c])=>({t,c,ids:st[t].filter(id=>items[id])})),rh=r=>Math.max(1,Math.ceil(r.ids.length/per))*(th+gap)+gap;
+  const H=96+rows.reduce((s,r)=>s+rh(r)+6,0)+44;const cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+  const src=id=>k==="heroes"?picUrl(id):(POSTER[id]||"");
+  const load=u=>new Promise(r=>{if(!u)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
+  btn.textContent="Making the picture…";
+  Promise.all(rows.flatMap(r=>r.ids).map(id=>load(src(id)).then(im=>[id,im]))).then(list=>{const IM=Object.fromEntries(list);
+    g.fillStyle="#0b0b0e";g.fillRect(0,0,W,H);g.fillStyle="#f3f0ea";g.font="400 48px 'Bebas Neue',Impact,sans-serif";g.textBaseline="middle";g.fillText(k==="heroes"?"MY MCU HERO TIER LIST":"MY MCU MOVIE AND SERIES TIER LIST",pad+4,50);
+    let y=96;
+    const cover=(im,x,yy,w,h)=>{const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,yy,w,h)};
+    const wrap=(txt,x,yy,w)=>{const words=txt.split(" ");let line="",ly=yy;const out=[];for(const wd of words){const t=line?line+" "+wd:wd;if(g.measureText(t).width>w&&line){out.push(line);line=wd}else line=t}out.push(line);out.slice(0,4).forEach((l,i)=>g.fillText(l,x,ly+i*15))};
+    for(const r of rows){const h=rh(r);g.fillStyle="#16161c";g.fillRect(pad,y,W-pad*2,h);g.fillStyle=r.c;g.fillRect(pad,y,lab-pad,h);g.fillStyle="#101014";g.font="400 64px 'Bebas Neue',Impact,sans-serif";g.textAlign="center";g.fillText(r.t,pad+(lab-pad)/2,y+h/2);g.textAlign="left";
+      r.ids.forEach((id,i)=>{const x=lab+pad+(i%per)*(tw+gap),yy=y+gap+Math.floor(i/per)*(th+gap),im=IM[id];
+        if(im)cover(im,x,yy,tw,th);else{g.fillStyle=k==="heroes"?T[by[id].team][1]:"#24242b";g.fillRect(x,yy,tw,th);g.fillStyle=k==="heroes"?T[by[id].team][2]:"#f3f0ea";g.font="600 12px Archivo,sans-serif";wrap(k==="heroes"?by[id].name:tlShort(items[id].name),x+6,yy+18,tw-12)}
+        if(im&&k==="heroes"){g.fillStyle="rgba(0,0,0,.72)";g.fillRect(x,yy+th-22,tw,22);g.fillStyle="#fff";g.font="600 11px Archivo,sans-serif";g.fillText(by[id].name.length>13?by[id].name.slice(0,12)+"…":by[id].name,x+4,yy+th-11)}});
+      y+=h+6}
+    g.fillStyle="#a8a5ad";g.font="400 16px Archivo,sans-serif";g.fillText("Made with MCU Hero Tracker",pad+4,H-22);
+    let url;try{url=cv.toDataURL("image/png")}catch(err){btn.textContent="Save as a picture";document.getElementById("tlOut").innerHTML=`<p class="note">Your browser blocked the picture. Try "Copy as text" instead.</p>`;return}
+    btn.textContent="Save as a picture";document.getElementById("tlOut").innerHTML=`<div class="tl-img-out"><a class="btn" href="${url}" download="mcu-${k}-tier-list.png">Download the picture</a><p class="note">On a phone, you can also press and hold the picture to save it.</p><img src="${url}" alt="Your tier list as a picture"></div>`})}
+
 setGM(GM);
 const PL=[
 ["asgard","Asgard","realm","Thor's home, the throne world of the Nine Realms, until Surtur destroyed it.",[["Thor",2011,"thor loki"],["Thor: Ragnarok",2017,"bruce valk"],["Avengers: Endgame",2019,"rocket"]]],
@@ -1855,7 +2198,7 @@ function renderPlaces(){const map=document.getElementById("plMap");if(!map)retur
 document.getElementById("places-sec").addEventListener("click",e=>{
   const g=e.target.closest("[data-plgo]");if(g){showTab("map");select(g.dataset.plgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
   const hh=e.target.closest("[data-plhero]");if(hh){plSel.hero=hh.dataset.plhero;plSel.place=null;plHeroSel.value=plSel.hero;renderPlaces();return}
-  const p=e.target.closest("[data-pl],[data-plpick]");if(p){const id=p.dataset.pl||p.dataset.plpick;plSel.place=plSel.place===id&&p.dataset.pl?null:id;renderPlaces();if(p.dataset.plpick&&matchMedia("(max-width:900px)").matches)document.getElementById("plSide").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  const p=e.target.closest("[data-pl],[data-plpick]");if(p){const id=p.dataset.pl||p.dataset.plpick;plSel.place=plSel.place===id&&p.dataset.pl?null:id;if(plSel.place&&window.award){let v={};try{v=JSON.parse(localStorage.getItem("mcuPlaces")||"{}")}catch(e){}v[plSel.place]=1;try{localStorage.setItem("mcuPlaces",JSON.stringify(v))}catch(e){}if(Object.keys(v).length>=10)award("places10")}renderPlaces();if(p.dataset.plpick&&matchMedia("(max-width:900px)").matches)document.getElementById("plSide").scrollIntoView({block:"nearest",behavior:"smooth"});return}
   if(e.target.closest("#plClear")){plSel.hero="";plSel.place=null;plHeroSel.value="";renderPlaces()}});
 document.getElementById("plMap").addEventListener("keydown",e=>{const p=e.target.closest("[data-pl]");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();p.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 plHeroSel.addEventListener("change",()=>{plSel.hero=plHeroSel.value;plSel.place=null;renderPlaces()});
@@ -1910,7 +2253,7 @@ function renderPred(){const box=document.getElementById("predList");if(!box)retu
   const txt=`My Avengers: Doomsday predictions (MCU Hero Tracker):\n${mine.map(nm).filter(Boolean).map(x=>"• "+x).join("\n")}`;
   pb.innerHTML=mine.length?`<h3>You predict ${mine.length} first meeting${mine.length===1?"":"s"}</h3><div class="qz-share" id="predShare">${esc(txt)}</div><div class="six-row"><button class="btn" id="predCopy">Copy my predictions</button><button class="pbtn" id="predClear">Clear all</button></div>`:`<h3>No predictions yet</h3><p class="note" style="margin:0">Tap a pair above to predict they'll meet.</p>`}
 document.getElementById("pred").addEventListener("click",e=>{const s=e.target.closest("[data-pshow]");if(s){PS.show=s.dataset.pshow;renderPred();return}
-  const c=e.target.closest("[data-pred]");if(c&&!DOOMREAL){const k=c.dataset.pred,on=!PRED[k];if(on)PRED[k]=Date.now();else delete PRED[k];if(typeof sendVote==="function")sendVote("pred",k,on);try{localStorage.setItem("mcuPred",JSON.stringify(PRED))}catch(err){}const y=document.getElementById("predList").scrollTop;renderPred();document.getElementById("predList").scrollTop=y;const nb=document.querySelector(`[data-pred="${k}"]`);if(nb)nb.focus({preventScroll:true});return}
+  const c=e.target.closest("[data-pred]");if(c&&!DOOMREAL){const k=c.dataset.pred,on=!PRED[k];if(on)PRED[k]=Date.now();else delete PRED[k];if(window.award&&Object.keys(PRED).length>=5)award("predict5");if(typeof sendVote==="function")sendVote("pred",k,on);try{localStorage.setItem("mcuPred",JSON.stringify(PRED))}catch(err){}const y=document.getElementById("predList").scrollTop;renderPred();document.getElementById("predList").scrollTop=y;const nb=document.querySelector(`[data-pred="${k}"]`);if(nb)nb.focus({preventScroll:true});return}
   if(e.target.closest("#predClear")){if(typeof sendVote==="function")Object.keys(PRED).forEach(k=>sendVote("pred",k,false));PRED={};try{localStorage.setItem("mcuPred","{}")}catch(err){}renderPred();return}
   if(e.target.closest("#predCopy")){const b=e.target.closest("#predCopy"),t=document.getElementById("predShare").textContent;try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copied!",()=>b.textContent="Select the text above and copy it")}catch(err){b.textContent="Select the text above and copy it"}}});
 document.getElementById("predQ").addEventListener("input",e=>{PS.q=e.target.value.trim().toLowerCase();renderPred()});
@@ -1935,8 +2278,203 @@ loadPub();
   if(adj[a].has(b)){m.textContent=`${by[a].name} and ${by[b].name} have already met, so they can't be a dream meetup.`;return}
   const k=[a,b].sort().join("-"),had=!!VOTE.mine[k],exists=IDEAS.some(x=>[x[0],x[1]].sort().join("-")===k)||(VOTE.pub&&VOTE.pub[k]>0);
   if(!had){VOTE.mine[k]=1;try{localStorage.setItem("mcuVotes",JSON.stringify(VOTE.mine))}catch(e){}if(typeof sendVote==="function")sendVote("idea",k,true)}
-  m.style.color="#5fd38a";m.textContent=had?"You already voted for this pair.":exists?"That pair is already on the list, so your vote was added to it.":"Your pair was added, with your vote!";
+  if(!had&&!exists&&window.award)award("matchmaker");m.style.color="#5fd38a";m.textContent=had?"You already voted for this pair.":exists?"That pair is already on the list, so your vote was added to it.":"Your pair was added, with your vote!";
   ideaShow="all";ideaSort="most";renderIdeas();const c=document.querySelector(`.idea[data-key="${k}"]`);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1600)}});}
+
+/* first-visit tour */
+{const TOUCH=matchMedia("(pointer:coarse)").matches,tap=TOUCH?"Tap":"Click";
+ const STEPS=[[".jump .wrap","Everything has its own tab",`Start with the Map, then try Compare, Games, Places and Stats.${TOUCH?" Swipe the tabs sideways to see them all.":""}`],
+  ["#fig",`${tap} any hero`,`${tap} a hero on the map to light up everyone they have really met. ${tap} them again to clear. Use Full screen for a bigger map.`],
+  ['[data-tab-go="six"]',"Play with the data","Six degrees, a daily “Have they met?” quiz, a team builder and tier lists."],
+  ["#spBar","No spoilers","Haven't seen everything yet? Spoiler-safe mode hides anything after the last title you've watched."]];
+ let i=0,box=null;
+ function place(){if(!box)return;const t=document.querySelector(STEPS[i][0]);if(!t){next();return}const r=t.getBoundingClientRect(),hl=box.querySelector(".tr-hl"),card=box.querySelector(".tr-card"),m=6;
+   hl.style.cssText=`left:${r.left-m}px;top:${r.top-m}px;width:${r.width+2*m}px;height:${Math.min(r.height+2*m,innerHeight-16)}px`;
+   const cw=Math.min(340,innerWidth-24),below=r.bottom+14+card.offsetHeight<innerHeight||r.top<innerHeight/2;
+   card.style.width=cw+"px";card.style.left=Math.max(12,Math.min(innerWidth-cw-12,r.left+r.width/2-cw/2))+"px";
+   card.style.top=(below?Math.min(r.bottom+14,innerHeight-card.offsetHeight-12):Math.max(12,r.top-card.offsetHeight-14))+"px"}
+ function show(){const[sel,h,p]=STEPS[i],t=document.querySelector(sel);if(!t){next();return}
+   if(sel==="#fig")t.scrollIntoView({block:"center"});else if(t.getBoundingClientRect().top<0||t.getBoundingClientRect().bottom>innerHeight)t.scrollIntoView({block:"center"});
+   box.querySelector(".tr-card").innerHTML=`<small>${i+1} of ${STEPS.length}</small><h3>${h}</h3><p>${p}</p><div class="tr-btns"><button class="pbtn" data-tr="skip">Skip</button>${i?`<button class="pbtn" data-tr="back">Back</button>`:""}<button class="btn" data-tr="next">${i===STEPS.length-1?"Done":"Next"}</button></div>`;
+   requestAnimationFrame(place);box.querySelector('[data-tr="next"]').focus({preventScroll:true})}
+ function end(){if(box){box.remove();box=null}removeEventListener("resize",place);removeEventListener("scroll",place,true);try{localStorage.setItem("mcuTour","1")}catch(e){}}
+ function next(){i++;if(i>=STEPS.length){end();window.award&&award("tour");return}else show()}
+ window.startTour=()=>{if(box)return;i=0;showTab("map");scrollTo({top:0});box=document.createElement("div");box.className="tour";box.setAttribute("role","dialog");box.setAttribute("aria-label","Quick tour");box.innerHTML=`<div class="tr-hl"></div><div class="tr-card"></div>`;document.body.appendChild(box);
+   box.addEventListener("click",e=>{const b=e.target.closest("[data-tr]");if(!b)return;const k=b.dataset.tr;if(k==="skip")end();else if(k==="back"){i=Math.max(0,i-1);show()}else next()});
+   box.addEventListener("keydown",e=>{if(e.key==="Escape")end()});addEventListener("resize",place);addEventListener("scroll",place,true);show()};
+ let done=false;try{done=!!localStorage.getItem("mcuTour")}catch(e){}
+ if(!done&&SPOIL!==null)setTimeout(()=>window.startTour(),700);
+ document.addEventListener("click",e=>{if(e.target.closest("[data-tour]"))window.startTour()});}
+
+document.addEventListener("click",e=>{if(e.target.closest("[data-about]")){showTab("about");scrollTo({top:document.querySelector(".jump").offsetTop})}});
+if(matchMedia("(pointer:coarse)").matches)document.querySelectorAll(".band .wrap>p").forEach(el=>{if(!el.firstElementChild&&/Click/.test(el.textContent))el.textContent=el.textContent.replace(/Click/g,"Tap").replace(/ click/g," tap")});
+requestAnimationFrame(()=>{const L=document.getElementById("loader");if(L){L.classList.add("done");setTimeout(()=>L.remove(),450)}});
+
+/* ===== shared: modal + toast ===== */
+function openModal(html,label){closeModal();const m=document.createElement("div");m.className="mdl";m.id="mdl";m.innerHTML=`<div class="mdl-bg" data-mclose></div><div class="mdl-box" role="dialog" aria-modal="true" aria-label="${esc(label||"Window")}"><button class="mdl-x" data-mclose aria-label="Close">&times;</button>${html}</div>`;document.body.appendChild(m);document.body.classList.add("lock");m.addEventListener("click",e=>{if(e.target.closest("[data-mclose]"))closeModal()});m.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});const f=m.querySelector("input,select,textarea,button:not(.mdl-x)")||m.querySelector(".mdl-x");f&&f.focus();return m}
+function closeModal(){const m=document.getElementById("mdl");if(m){m.remove();if(!document.querySelector(".mapP.full"))document.body.classList.remove("lock")}}
+function toast(html){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.innerHTML=html;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),3800)}
+
+/* ===== achievements ===== */
+const ACH=[["tour","Welcome aboard","Finish the quick tour"],["first","First look","Open a hero's file"],["compare","Side by side","Compare two heroes"],["explorer","Explorer","Visit every tab"],["six_win","Connected","Win a game of Six degrees"],["six_perfect","Shortest path","Find the shortest route in Six degrees"],["quiz10","On a roll","Get 10 right in a row in Have they met?"],["daily10","Flawless","Get 10 of 10 in the daily challenge"],["guess_win","Detective","Win Guess the hero"],["guess_one","Mind reader","Guess the hero from the first clue"],["team100","Family reunion","Build a team with 100% chemistry"],["tier_full","Ranked it all","Rank every hero or every title in a tier list"],["persona","Know yourself","Find out which hero you are"],["places10","Traveler","Open 10 different places"],["seen_half","Halfway there","Mark half of the MCU as seen"],["seen_all","Completionist","Mark every title as seen"],["rewatch","One more time","Finish a full rewatch"],["predict5","Prophet","Make 5 Doomsday predictions"],["matchmaker","Matchmaker","Add your own dream meetup"],["report","Fact checker","Send a correction"]];
+let ACHS={};try{ACHS=JSON.parse(localStorage.getItem("mcuAch")||"{}")}catch(e){}
+const TROPHY='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 13v4M8 21h8M9 17h6"/></svg>';
+function renderAchBtn(){const el=document.getElementById("achBar");if(!el)return;const n=ACH.filter(a=>ACHS[a[0]]).length;el.innerHTML=`<button class="spbtn achbtn" id="achOpen" aria-label="Achievements: ${n} of ${ACH.length}">${TROPHY}<span><b>${n} / ${ACH.length}</b><small>Achievements</small></span></button>`}
+window.award=k=>{const a=ACH.find(x=>x[0]===k);if(!a||ACHS[k])return;ACHS[k]=Date.now();try{localStorage.setItem("mcuAch",JSON.stringify(ACHS))}catch(e){}renderAchBtn();toast(`${TROPHY}<span><small>Achievement unlocked</small><b>${esc(a[1])}</b></span>`)};
+function openAch(){const n=ACH.filter(a=>ACHS[a[0]]).length;openModal(`<h2>Achievements</h2><p class="note">${n} of ${ACH.length} unlocked. They are saved in this browser.</p><div class="achg">${ACH.map(([k,t,d])=>`<div class="ach${ACHS[k]?" on":""}">${TROPHY}<span><b>${esc(t)}</b><small>${esc(d)}</small></span></div>`).join("")}</div>`,"Achievements")}
+renderAchBtn();
+document.addEventListener("click",e=>{if(e.target.closest("#achOpen"))openAch()});
+{const tv=()=>{let v={};try{v=JSON.parse(localStorage.getItem("mcuTabsSeen")||"{}")}catch(e){}return v};document.addEventListener("click",e=>{const b=e.target.closest("[data-tab-go]");if(!b)return;const v=tv();v[b.dataset.tabGo]=1;try{localStorage.setItem("mcuTabsSeen",JSON.stringify(v))}catch(err){}if(Object.keys(TABS).filter(k=>!(k==="ideas"&&SAFE)).every(k=>v[k]||k==="map"))award("explorer")})}
+
+/* ===== timeline + rewatch tracker ===== */
+const TLD={"Iron Man":["May 2008",1],"The Incredible Hulk":["Jun 2008",1],"Iron Man 2":["May 2010",1],"Thor":["May 2011",1],"Captain America: The First Avenger":["Jul 2011",1],"The Avengers":["May 2012",1],"Iron Man 3":["May 2013",2],"Thor: The Dark World":["Nov 2013",2],"Captain America: The Winter Soldier":["Apr 2014",2],"Guardians of the Galaxy":["Aug 2014",2],"Daredevil":["Apr 2015",2,1],"Avengers: Age of Ultron":["May 2015",2],"Ant-Man":["Jul 2015",2],"Jessica Jones":["Nov 2015",2,1],"Daredevil (season 2)":["Mar 2016",2,1],"Captain America: Civil War":["May 2016",3],"Luke Cage":["Sep 2016",3,1],"Doctor Strange":["Nov 2016",3],"Iron Fist":["Mar 2017",3,1],"Guardians of the Galaxy Vol. 2":["May 2017",3],"Spider-Man: Homecoming":["Jul 2017",3],"The Defenders":["Aug 2017",3,1],"Thor: Ragnarok":["Nov 2017",3],"Black Panther":["Feb 2018",3],"Avengers: Infinity War":["Apr 2018",3],"Luke Cage (season 2)":["Jun 2018",3,1],"Ant-Man and the Wasp":["Jul 2018",3],"Iron Fist (season 2)":["Sep 2018",3,1],"Captain Marvel":["Mar 2019",3],"Avengers: Endgame":["Apr 2019",3],"Jessica Jones (season 3)":["Jun 2019",3,1],"Spider-Man: Far From Home":["Jul 2019",3],"WandaVision":["Jan 2021",4],"The Falcon and the Winter Soldier":["Mar 2021",4],"Loki":["Jun 2021",4],"Black Widow":["Jul 2021",4],"Shang-Chi and the Legend of the Ten Rings":["Sep 2021",4],"Eternals":["Nov 2021",4],"Hawkeye":["Nov 2021",4],"Spider-Man: No Way Home":["Dec 2021",4],"Moon Knight":["Mar 2022",4],"Doctor Strange in the Multiverse of Madness":["May 2022",4],"Ms. Marvel":["Jun 2022",4],"Thor: Love and Thunder":["Jul 2022",4],"She-Hulk: Attorney at Law":["Aug 2022",4],"Werewolf by Night":["Oct 2022",4],"Black Panther: Wakanda Forever":["Nov 2022",4],"The Guardians of the Galaxy Holiday Special":["Nov 2022",4],"Ant-Man and the Wasp: Quantumania":["Feb 2023",5],"Guardians of the Galaxy Vol. 3":["May 2023",5],"Secret Invasion":["Jun 2023",5],"Loki (season 2)":["Oct 2023",5],"The Marvels":["Nov 2023",5],"Echo":["Jan 2024",5],"Deadpool & Wolverine":["Jul 2024",5],"Agatha All Along":["Sep 2024",5],"Captain America: Brave New World":["Feb 2025",5],"Daredevil: Born Again":["Mar 2025",5],"Thunderbolts*":["May 2025",5],"Ironheart":["Jun 2025",5],"The Fantastic Four: First Steps":["Jul 2025",6],"Wonder Man":["Jan 2026",6],"Daredevil: Born Again (season 2)":["Mar 2026",6],"Spider-Man: Brand New Day":["Jul 2026",6],"VisionQuest":["Oct 2026",6]};
+const TL_SER=new Set(["Daredevil","Jessica Jones","Daredevil (season 2)","Luke Cage","Iron Fist","The Defenders","Luke Cage (season 2)","Iron Fist (season 2)","Jessica Jones (season 3)","WandaVision","The Falcon and the Winter Soldier","Loki","Hawkeye","Moon Knight","Ms. Marvel","She-Hulk: Attorney at Law","Secret Invasion","Loki (season 2)","Echo","Agatha All Along","Daredevil: Born Again","Ironheart","Wonder Man","Daredevil: Born Again (season 2)","VisionQuest"]),TL_SP=new Set(["Werewolf by Night","The Guardians of the Galaxy Holiday Special"]);
+const PHN=["","One","Two","Three","Four","Five","Six"],PHC=["","#ffb000","#29b6f6","#e4202f","#a46bff","#3fbf6a","#ff7a1a"];
+const TLI=ORDER.map(([t,y],i)=>{const d=TLD[t]||[String(y),0];return{t,y,i,d:d[0],ph:d[1],nf:!!d[2],kind:d[2]||TL_SER.has(t)?"Series":TL_SP.has(t)?"Special":"Movie",slug:slugT(t)}});
+const TL_UP=[{t:"Avengers: Doomsday",d:"Dec 18, 2026",ph:6,up:1,kind:"Movie",slug:"avengers-doomsday"},{t:"Avengers: Secret Wars",d:"Dec 2027",ph:6,up:1,kind:"Movie",slug:"avengers-secret-wars"}];
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("mcuSeen")||"{}")}catch(e){}
+let RWS={on:0,done:0};try{Object.assign(RWS,JSON.parse(localStorage.getItem("mcuRewatch")||"{}"))}catch(e){}
+const TLS2={f:"all",sel:null,arm:false};
+const tlSaveSeen=()=>{try{localStorage.setItem("mcuSeen",JSON.stringify(SEEN));localStorage.setItem("mcuRewatch",JSON.stringify(RWS))}catch(e){}};
+function tlHeroes(t){const s=new Set();edges.forEach(e=>{if(e.m.some(x=>x.t===t)){s.add(e.a);s.add(e.b)}});HS.forEach(h=>{if(h.first===t||h.last===t)s.add(h.id)});return[...s].map(id=>by[id]).filter(Boolean).sort((a,b)=>adj[b.id].size-adj[a.id].size)}
+function tlCard(it,k,side){const on=!it.up&&!!SEEN[it.t],nm=tlShort(it.t);return`<div class="ti ${side}${it.up?" upc":""}${TLS2.sel===it.t?" sel":""}" style="--pc:${PHC[it.ph]||"#888"}"><span class="tstem" aria-hidden="true"></span><span class="tdate">${esc(it.d)}</span><div class="tcard"><button class="tbtn" data-tli="${esc(it.t)}" aria-label="${esc(it.t)}, ${esc(it.d)}"><span class="wposter" data-slug="${it.slug}"></span><span class="ttxt"><small>${it.kind}</small><b>${esc(nm)}</b></span></button>${it.up?`<span class="tsoon">Coming</span>`:""}</div></div>`}
+function renderTimeline(){const el=document.getElementById("tline");if(!el)return;const f=TLS2.f,pass=it=>f==="all"||(f==="movies"?it.kind==="Movie"||it.kind==="Special":it.kind!=="Movie"&&it.kind!=="Special");
+  const all=TLI.filter(pass),n=TLI.length,s=TLI.filter(it=>SEEN[it.t]).length,pct=Math.round(s/n*100),next=TLI.find(it=>!SEEN[it.t]);
+  if(s*2>=n)award("seen_half");if(s===n){award("seen_all");if(RWS.on){RWS.on=0;RWS.done++;tlSaveSeen();award("rewatch")}}
+  let k=0;const groups=[1,2,3,4,5,6].map(ph=>{const L=all.filter(it=>it.ph===ph);if(ph===6)L.push(...TL_UP.filter(()=>f!=="series"));if(!L.length)return"";return`<div class="tg" data-tph="${ph}" style="--pc:${PHC[ph]}"><div class="tg-lab" aria-hidden="true">Phase ${PHN[ph]}</div><h3 class="sr-only">Phase ${PHN[ph]}</h3><div class="tg-items">${L.map(it=>tlCard(it,k,(k++)%2?"dn":"up")).join("")}</div></div>`}).join("");
+  el.innerHTML=`<div class="tl-prog"><div><b>${RWS.on?"Rewatch progress":"You've seen"}: ${s} of ${n}</b> <span class="note">(${pct}%)</span>${RWS.done?` <span class="note">· Rewatches finished: ${RWS.done}</span>`:""}<div class="tm-meter" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><div class="tl-next">${next?`Up next: <button class="lnk" data-tli="${esc(next.t)}">${esc(next.t)}</button>`:"You've seen everything!"}</div><div class="six-row" style="margin:0"><button class="pbtn" data-tla2="rw">${TLS2.arm?"Sure? This clears your marks":RWS.on?"Restart the rewatch":"Start a rewatch"}</button>${TLS2.arm?`<button class="pbtn" data-tla2="no">Cancel</button>`:""}</div></div>
+  <div class="tl-bar"><div class="seg" role="group" aria-label="Show"><button data-tlf="all" aria-pressed="${f==="all"}">Everything</button><button data-tlf="movies" aria-pressed="${f==="movies"}">Movies</button><button data-tlf="series" aria-pressed="${f==="series"}">Series</button></div><div class="tl-ph" role="group" aria-label="Jump to a phase">${[1,2,3,4,5,6].map(p=>`<button data-tlj="${p}" style="--pc:${PHC[p]}">${p}</button>`).join("")}</div></div>
+  <div class="tl-wrap"><button class="tl-arr l" data-tlstep="-1" aria-label="Back">&#8249;</button><div class="tl-track" id="tlTrack" tabindex="0" aria-label="Timeline, scroll sideways">${groups}</div><button class="tl-arr r" data-tlstep="1" aria-label="Forward">&#8250;</button></div>
+  <div id="tlDet" class="cbox tl-det"${TLS2.sel?"":" hidden"}></div>`;
+  loadPosters();if(TLS2.sel)tlDetail(TLS2.sel)}
+function tlDetail(t){const box=document.getElementById("tlDet");const it=TLI.find(x=>x.t===t)||TL_UP.find(x=>x.t===t);if(!box||!it)return;TLS2.sel=t;box.hidden=false;
+  const hs=it.up?[...Object.keys(DD)].filter(id=>by[id]&&DD[id]==="c").map(id=>by[id]):tlHeroes(t),mc=it.up?0:edges.filter(e=>e.m.some(x=>x.t===t)).length,on=!!SEEN[t];
+  box.innerHTML=`<div class="tl-dh"><span class="pl-kind" style="background:${PHC[it.ph]};color:#101014">Phase ${PHN[it.ph]}</span><h3>${esc(t)}</h3><p class="note" style="margin:0">${esc(it.d)} · ${it.kind}${it.up?" · coming soon":mc?` · ${mc} hero meeting${mc===1?"":"s"} in the tracker`:""}</p></div>
+  ${hs.length?`<h4>${it.up?"Confirmed heroes":"Heroes in it"} (${hs.length})</h4><div class="cchips">${hs.map(h=>`<button class="cchip" data-tlgo="${h.id}">${emb(h)}${esc(h.name)}</button>`).join("")}</div>`:`<p class="note">No tracked heroes meet in this one.</p>`}
+  ${it.up?"":`<div class="six-row"><button class="btn" data-tlseen="${esc(t)}">${on?"Seen ✓ (tap to unmark)":"Mark as seen"}</button><button class="pbtn" data-tlseenupto="${esc(t)}">Mark everything up to here as seen</button><button class="pbtn" data-tlsafe="${esc(t)}">Hide spoilers after this</button></div>`}`;
+  document.querySelectorAll(".ti.sel").forEach(x=>x.classList.remove("sel"));const c=document.querySelector(`.tbtn[data-tli="${CSS.escape(t)}"]`);if(c)c.closest(".ti").classList.add("sel")}
+function tlScrollTo(i,smooth){const tr=document.getElementById("tlTrack");if(!tr)return;const items=tr.querySelectorAll(".ti");const it=items[Math.max(0,Math.min(items.length-1,i))];if(!it)return;const r=it.getBoundingClientRect(),R0=tr.getBoundingClientRect();tr.scrollTo({left:tr.scrollLeft+(r.left-R0.left)-tr.clientWidth/2+r.width/2,behavior:smooth?"smooth":"auto"})}
+function tlNear(){const tr=document.getElementById("tlTrack");if(!tr)return 0;const mid=tr.scrollLeft+tr.clientWidth/2;let best=0,bd=1e9;tr.querySelectorAll(".ti").forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});return best}
+{const sec=document.getElementById("timeline-sec");let drag=null,moved=false,raf=0;
+ sec.addEventListener("click",e=>{if(moved){moved=false;e.preventDefault();return}
+  const sn=e.target.closest("[data-tlseen]");if(sn){const t=sn.dataset.tlseen;if(SEEN[t])delete SEEN[t];else SEEN[t]=1;tlSaveSeen();const x=document.getElementById("tlTrack").scrollLeft;renderTimeline();document.getElementById("tlTrack").scrollLeft=x;return}
+  const up=e.target.closest("[data-tlseenupto]");if(up){const i=TLI.findIndex(x=>x.t===up.dataset.tlseenupto);TLI.forEach((x,j)=>{if(j<=i)SEEN[x.t]=1});tlSaveSeen();const x=document.getElementById("tlTrack").scrollLeft;renderTimeline();document.getElementById("tlTrack").scrollLeft=x;return}
+  const sf=e.target.closest("[data-tlsafe]");if(sf){try{localStorage.setItem("mcuSpoiler",sf.dataset.tlsafe)}catch(err){}location.reload();return}
+  const g=e.target.closest("[data-tlgo]");if(g){showTab("map");select(g.dataset.tlgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+  const c=e.target.closest("[data-tli]");if(c){const t=c.dataset.tli;tlDetail(t);const i=[...document.querySelectorAll("#tlTrack .tbtn")].findIndex(b=>b.dataset.tli===t);if(i>=0)tlScrollTo(i,true);document.getElementById("tlDet").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  const ff=e.target.closest("[data-tlf]");if(ff){TLS2.f=ff.dataset.tlf;renderTimeline();return}
+  const j=e.target.closest("[data-tlj]");if(j){const gp=document.querySelector(`.tg[data-tph="${j.dataset.tlj}"]`),tr=document.getElementById("tlTrack");if(gp)tr.scrollTo({left:gp.offsetLeft-12,behavior:"smooth"});return}
+  const st=e.target.closest("[data-tlstep]");if(st){const tr=document.getElementById("tlTrack");tr.scrollBy({left:+st.dataset.tlstep*tr.clientWidth*.8,behavior:"smooth"});return}
+  const a=e.target.closest("[data-tla2]");if(a){if(a.dataset.tla2==="no"){TLS2.arm=false;renderTimeline();return}if(!TLS2.arm){TLS2.arm=true;renderTimeline();return}TLS2.arm=false;SEEN={};RWS.on=1;tlSaveSeen();renderTimeline();toast("Rewatch started. Mark each title as you watch it.");return}});
+  sec.addEventListener("pointerdown",e=>{const tr=e.target.closest("#tlTrack");if(!tr||e.pointerType!=="mouse"||e.button)return;drag={x:e.clientX,s:tr.scrollLeft,tr};moved=false});
+ addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6){moved=true;drag.tr.classList.add("grabbing")}if(moved)drag.tr.scrollLeft=drag.s-dx});
+ addEventListener("pointerup",()=>{if(drag){drag.tr.classList.remove("grabbing");drag=null}});
+ sec.addEventListener("keydown",e=>{if(e.target.id==="tlTrack"&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();e.target.scrollBy({left:(e.key==="ArrowRight"?1:-1)*240,behavior:"smooth"})}});
+}
+renderTimeline();
+{const nx=TLI.findIndex(it=>!SEEN[it.t]);if(nx>0)requestAnimationFrame(()=>{tlScrollTo(nx,false)})}
+
+/* ===== guess the hero ===== */
+const GH={mode:"daily",id:null,g:[],q:""};const FEM=new Set("nat wanda hope janet carol gamora mantis nebula shuri okoye sylvie agatha layla elsa jess echo jen kate cassie kamala america monica riri yelena ghost valk sersi thena makkari sue jean laura mystique hill sprite ajak surfer misty colleen trish angela love clea elektra elektradd cosmo".split(" "));const gOf=h=>FEM.has(h.id)?"Female":"Male";let GHHARD=false;try{GHHARD=localStorage.getItem("mcuGuessHard")==="1"}catch(e){}
+let ghSt={played:0,won:0,streak:0,best:0,days:{}};try{Object.assign(ghSt,JSON.parse(localStorage.getItem("mcuGuess")||"{}"))}catch(e){}
+const ghSave=()=>{try{localStorage.setItem("mcuGuess",JSON.stringify(ghSt))}catch(e){}};
+const ghPool=()=>HS.filter(h=>adj[h.id].size>=3);
+function ghDailyId(){const s="gh|"+today()+"|"+HS.length;let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;const L=ghPool(),r=rngOf(h);r();return L[Math.floor(r()*L.length)].id}
+function ghClues(id){const h=by[id],fl=Object.keys(F).filter(f=>h.flags.includes(f)).map(f=>F[f][1]);const fr=[...adj[id].keys()].map(x=>by[x]).sort((a,b)=>adj[a.id].size-adj[b.id].size||a.name.localeCompare(b.name));const f1=fr[Math.floor(fr.length/2)];
+  return[["First appeared",String(h.fy)],["Power type",PW[h.pw][0]],["Heroes met",String(adj[id].size)],["Their story",fl.length?fl.join(", "):"Never went to space, blipped or held a Stone"],["Gender",gOf(h)],["Has met",f1?f1.name:"Nobody yet"],["First seen in",h.first]]}
+function ghStart(mode){GH.mode=mode;GH.q="";GH.gave=0;if(mode==="daily"){const d=ghSt.days[today()];GH.id=ghDailyId();GH.g=d?d.g.slice():[]}else{const L=ghPool();let id;do{id=L[Math.floor(Math.random()*L.length)].id}while(id===GH.id&&L.length>1);GH.id=id;GH.g=[]}renderGuess()}
+const ghWon=()=>GH.g.includes(GH.id),ghOver=()=>ghWon()||GH.g.length>=6||!!GH.gave;
+function ghGuess(id){if(ghOver()||GH.g.includes(id)||!by[id])return;GH.g.push(id);GH.q="";
+  if(GH.mode==="daily"){ghSt.days[today()]={g:GH.g.slice()};const ks=Object.keys(ghSt.days).sort();while(ks.length>40)delete ghSt.days[ks.shift()]}
+  if(ghOver()){ghSt.played++;if(ghWon()){ghSt.won++;ghSt.streak++;ghSt.best=Math.max(ghSt.best,ghSt.streak);award("guess_win");if(GH.g.length===1)award("guess_one")}else ghSt.streak=0}
+  ghSave();renderGuess()}
+function renderGuess(){const el=document.getElementById("guess");if(!el)return;if(!GH.id){ghStart("daily");return}
+  const A=by[GH.id],cl=ghClues(GH.id),shown=ghOver()?cl.length:GHHARD?0:Math.min(cl.length,GH.g.length+1),done=ghOver(),won=ghWon();
+  document.querySelectorAll("[data-ghm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ghm===GH.mode));
+  document.getElementById("ghStats").textContent=ghSt.played?`Won ${ghSt.won} of ${ghSt.played} · Streak ${ghSt.streak} (best ${ghSt.best})`:"";
+  const fb=id=>{const h=by[id],c=(ok,lab,val)=>`<span class="${ok}"><small>${lab}</small>${val}</span>`;const dy=h.fy-A.fy,dm=adj[id].size-adj[A.id].size,sp=h.flags.includes("S")===A.flags.includes("S");
+    return c(gOf(h)===gOf(A)?"ok":"no","Gender",gOf(h))+c(h.pw===A.pw?"ok":"no","Power",PW[h.pw][0])+c(!dy?"ok":Math.abs(dy)<=2?"near":"no","Debut",`${h.fy}${dy?(dy<0?" ↑":" ↓"):""}`)+c(!dm?"ok":Math.abs(dm)<=3?"near":"no","Met",`${adj[id].size}${dm?(dm<0?" ↑":" ↓"):""}`)+c(sp?"ok":"no","Space",h.flags.includes("S")?"Yes":"No")};
+  const sug=GH.q?HS.filter(h=>!GH.g.includes(h.id)&&(h.name+" "+h.real).toLowerCase().includes(GH.q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,6):[];
+  const share=`MCU Hero Tracker: Guess the hero${GH.mode==="daily"?" "+today():""}\n${won?GH.g.length:"X"}/6 ${GH.g.map(g=>g===GH.id?"🟩":"🟥").join("")}`;
+  el.innerHTML=`<div class="gh-grid"><div class="cbox"><div class="gh-ch"><h3>Clues</h3><button class="sw" role="switch" data-ghhard aria-checked="${!GHHARD}"><span class="trk"><span class="knob"></span></span><span>Clues</span></button></div><ol class="gh-clues">${cl.map(([k,v],i)=>`<li class="${i<shown?"":"hid"}"><small>${k}</small><b>${i<shown?esc(v):GHHARD?"Off":"???"}</b></li>`).join("")}</ol></div>
+   <div>${done?`<div class="cmp-verdict${won?"":" no"}"><strong>${won?(GH.g.length===1?"Incredible, first try!":`Got it in ${GH.g.length}!`):GH.gave?`It was ${esc(A.name)}`:"Out of guesses"}</strong><div class="who" style="margin-top:6px">${emb(A)}<div><b>${esc(full(A))}</b><p class="note" style="margin:0">${esc(T[A.team][0])}</p></div></div>${GH.mode==="daily"?`<div class="qz-share" id="ghShare">${esc(share)}</div><div class="six-row"><button class="btn" id="ghCopy">Copy my result</button><button class="pbtn" data-ghm="free">Play free mode</button></div><p class="note">A new hero tomorrow.</p>`:`<div class="six-row"><button class="btn" data-ghnew>Next hero</button><button class="pbtn" data-ghgo="${A.id}">Open ${esc(A.name)}'s file</button></div>`}</div>`
+   :`<p class="qz-q" style="text-align:left;margin:0 0 10px">Guess ${GH.g.length+1} of 6</p><div class="gh-in"><input id="ghQ" type="search" placeholder="Type a hero's name" aria-label="Type a hero's name" autocomplete="off" value="${esc(GH.q)}"><div class="gh-sug" role="listbox">${sug.map(h=>`<button class="cchip" data-gh="${h.id}" role="option">${emb(h)}${esc(full(h))}</button>`).join("")}</div></div><p class="note">${GHHARD?"No clues: use the colors under each guess to find the hero.":"Every wrong guess shows one more clue."} Green means it matches the mystery hero, yellow means close, red means no. Arrows: ↑ the mystery hero debuted later or met more heroes, ↓ earlier or fewer.</p>${GH.mode==="free"?`<button class="pbtn" data-ghgive>Show the answer</button>`:""}`}
+   ${GH.g.length?`<h3 style="margin-top:16px">Your guesses</h3><ul class="gh-list">${GH.g.map(id=>`<li>${emb(by[id])}<span><b>${esc(by[id].name)}</b><span class="gh-fb">${fb(id)}</span></span></li>`).join("")}</ul>`:""}</div></div>`}
+{const sec=document.getElementById("gm-guess");
+ sec.addEventListener("click",e=>{const m=e.target.closest("[data-ghm]");if(m){if(m.dataset.ghm!==GH.mode)ghStart(m.dataset.ghm);return}
+  const g=e.target.closest("[data-gh]");if(g){ghGuess(g.dataset.gh);const q=document.getElementById("ghQ");q&&q.focus();return}
+  if(e.target.closest("[data-ghhard]")){GHHARD=!GHHARD;try{localStorage.setItem("mcuGuessHard",GHHARD?"1":"0")}catch(err){}renderGuess();return}
+  if(e.target.closest("[data-ghnew]")){ghStart("free");return}
+  if(e.target.closest("[data-ghgive]")){GH.gave=1;ghSt.played++;ghSt.streak=0;ghSave();renderGuess();return}
+  const go=e.target.closest("[data-ghgo]");if(go){showTab("map");select(go.dataset.ghgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(e.target.closest("#ghCopy")){const b=e.target.closest("#ghCopy"),t=document.getElementById("ghShare").textContent;try{navigator.clipboard.writeText(t).then(()=>b.textContent="Copied!",()=>b.textContent="Select the text above and copy it")}catch(err){b.textContent="Select the text above and copy it"}}});
+ sec.addEventListener("input",e=>{if(e.target.id!=="ghQ")return;GH.q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;renderGuess();const q=document.getElementById("ghQ");q.focus();q.setSelectionRange(p,p)});
+ sec.addEventListener("keydown",e=>{if(e.target.id==="ghQ"&&e.key==="Enter"){const f=sec.querySelector("[data-gh]");if(f){e.preventDefault();ghGuess(f.dataset.gh);const q=document.getElementById("ghQ");q&&q.focus()}}});}
+
+/* ===== MCU personality ===== */
+const PQ=[["Your perfect weekend?",[["Training so you're ready for anything","AT"],["A road trip with weird friends and loud music","G"],["Family time and old traditions","WF"],["Reading strange old books","MY"]]],
+ ["A fight starts. You…",[["Lead from the front","A"],["Crack a joke, then fight","GS"],["Protect the people around you","WF"],["Fight smart, from the shadows","ST"]]],
+ ["Your biggest strength?",[["Always doing the right thing","AW"],["Loyalty to the people you love","GF"],["Knowledge and curiosity","MF"],["Never giving up, even after big mistakes","TS"]]],
+ ["Pick a place to live.",[["A big city skyline","SA"],["A spaceship among the stars","G"],["A hidden kingdom","W"],["A school for people who are different","Y"]]],
+ ["Your team needs a plan. You…",[["Make the plan","AF"],["Bring the snacks and the music","G"],["Bring a secret weapon nobody knew about","WM"],["Show up even though nobody invited you","TS"]]],
+ ["What scares you most?",[["Failing the people who count on you","A"],["Being alone again","GT"],["Losing who you are","M"],["The world never accepting you","YS"]]],
+ ["Pick a power.",[["Super strength or a suit of armor","AS","strength tech size"],["Magic","M","magic mystic asgard"],["Speed and skill","ST","skill speed soldier wings senses"],["Mind powers or energy","YF","mind energy teleport shift heal synth"]]]];
+const PQT={A:["The Avengers","You step up when it matters. People trust you to lead, and you carry the weight so others don't have to."],G:["The Guardians","Loud, loyal and a little chaotic. Your friends are your family, and you'd fly across the galaxy for them."],W:["Wakanda","Proud, wise and protective. You honor where you come from and keep your people safe."],M:["The mystic side","Curious about everything strange. You see things other people miss, and you're not afraid of other worlds."],S:["Street level","Your neighborhood comes first. No capes needed: you show up, do the work and keep your city safe."],T:["The Thunderbolts","You've made mistakes, but you keep fighting for a second chance. Underdogs win too."],F:["The Fantastic Four","Brainy and family-first. You solve problems with science, and you never leave anyone behind."],Y:["The X-Men","Different and proud of it. You stand up for people the world doesn't understand."]};
+const PQS={i:0,a:[]};
+function renderPersona(){const el=document.getElementById("persona");if(!el)return;
+  if(PQS.i<PQ.length){const[q,opts]=PQ[PQS.i];el.innerHTML=`<div class="six-steps" aria-label="Question ${PQS.i+1} of ${PQ.length}">${PQ.map((_,i)=>`<i class="${i<=PQS.i?"on":""}"></i>`).join("")}</div><p class="qz-q" style="text-align:left">${esc(q)}</p><div class="pq-opts">${opts.map((o,i)=>`<button class="pq-o" data-pq="${i}">${esc(o[0])}</button>`).join("")}</div>${PQS.i?`<button class="pbtn" data-pqback style="margin-top:12px">Back</button>`:""}`;return}
+  const sc={};PQS.a.forEach((ai,qi)=>{for(const t of PQ[qi][1][ai][1])sc[t]=(sc[t]||0)+1});const order=Object.keys(PQT).sort((a,b)=>(sc[b]||0)-(sc[a]||0));const top=order[0];
+  const pw=(PQ[6][1][PQS.a[6]][2]||"").split(" "),seed=PQS.a.reduce((x,a,i)=>x*5+a+i,7);
+  const pick=team=>{const L=HS.filter(h=>h.team===team).sort((a,b)=>adj[b.id].size-adj[a.id].size||a.id.localeCompare(b.id));const M=L.filter(h=>pw.includes(h.pw)),C=(M.length?M:L).slice(0,4);return C.length?C[seed%C.length]:null};
+  const hero=pick(top)||HS[0],alt=pick(order[1]);
+  award("persona");const t=T[hero.team];
+  el.innerHTML=`<div class="pq-res" style="--tc:${t[1]}"><small>You are</small><div class="who" style="margin:8px 0 10px">${emb(hero,"hb-pic")}<div><h3>${esc(hero.name)}</h3><p class="note" style="margin:0">${esc(hero.real===hero.name?t[0]:hero.real+" · "+t[0])}</p></div></div><p>${esc(PQT[top][1])}</p><p class="note">${esc(hero.note||"")}</p>${alt?`<p class="note" style="margin-top:10px">You're also a bit like <b>${esc(alt.name)}</b>.</p>`:""}</div>
+  <div class="six-row"><button class="btn" data-pqimg>Save as a picture</button><button class="pbtn" data-pqagain>Take it again</button><button class="pbtn" data-pqgo="${hero.id}">Open ${esc(hero.name)}'s file</button></div><div id="pqOut"></div>`;
+  el.dataset.team=top;el.dataset.hero=hero?hero.id:""}
+{const el=document.getElementById("persona");el.addEventListener("click",e=>{const o=e.target.closest("[data-pq]");if(o){PQS.a[PQS.i]=+o.dataset.pq;PQS.i++;renderPersona();return}
+  if(e.target.closest("[data-pqback]")){PQS.i=Math.max(0,PQS.i-1);renderPersona();return}
+  if(e.target.closest("[data-pqagain]")){PQS.i=0;PQS.a=[];renderPersona();return}
+  const g=e.target.closest("[data-pqgo]");if(g){showTab("map");select(g.dataset.pqgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
+  if(e.target.closest("[data-pqimg]")){const top=el.dataset.team,h=by[el.dataset.hero],tn=h?h.name:PQT[top][0],td=PQT[top][1],cv=document.createElement("canvas");cv.width=1080;cv.height=1080;const g2=cv.getContext("2d"),tc=h?T[h.team][1]:"#e4202f";
+    const draw=im=>{g2.fillStyle="#0b0b0e";g2.fillRect(0,0,1080,1080);const gr=g2.createRadialGradient(200,0,50,200,0,900);gr.addColorStop(0,tc+"aa");gr.addColorStop(1,"transparent");g2.fillStyle=gr;g2.fillRect(0,0,1080,1080);
+      g2.fillStyle="#a8a5ad";g2.font="600 38px Archivo,sans-serif";g2.fillText("Which MCU hero am I?",80,140);const fit=(txt,max,w)=>{let z=max;do{g2.font=`400 ${z}px 'Bebas Neue',Impact,sans-serif`;z-=4}while(g2.measureText(txt).width>w&&z>30)};g2.fillStyle="#f3f0ea";fit(tn.toUpperCase(),150,920);g2.fillText(tn.toUpperCase(),80,300);
+      g2.font="400 34px Archivo,sans-serif";g2.fillStyle="#d8d4dc";const words=td.split(" ");let line="",y=380;for(const w of words){const tt=line?line+" "+w:w;if(g2.measureText(tt).width>920){g2.fillText(line,80,y);line=w;y+=50}else line=tt}g2.fillText(line,80,y);
+      if(h){const x=80,yy=y+90;if(im){g2.save();g2.beginPath();g2.roundRect?g2.roundRect(x,yy,300,300,30):g2.rect(x,yy,300,300);g2.clip();const s=Math.max(300/im.width,300/im.height);g2.drawImage(im,x+(300-im.width*s)/2,yy+(300-im.height*s)/2,im.width*s,im.height*s);g2.restore()}else{g2.fillStyle=tc;g2.fillRect(x,yy,300,300);g2.fillStyle=T[h.team][2];g2.font="400 200px 'Bebas Neue',Impact,sans-serif";g2.textAlign="center";g2.fillText(h.name[0],x+150,yy+225);g2.textAlign="left"}
+        if(h.real&&h.real!==h.name){g2.fillStyle="#a8a5ad";g2.font="600 32px Archivo,sans-serif";g2.fillText("Real name",420,yy+110);g2.fillStyle="#f3f0ea";fit(h.real.toUpperCase(),80,580);g2.fillText(h.real.toUpperCase(),420,yy+195)}}
+      g2.fillStyle="#a8a5ad";g2.font="400 28px Archivo,sans-serif";g2.fillText("Take the quiz: MCU Hero Tracker",80,1020);
+      let url;try{url=cv.toDataURL("image/png")}catch(err){document.getElementById("pqOut").innerHTML=`<p class="note">Your browser blocked the picture.</p>`;return}
+      document.getElementById("pqOut").innerHTML=`<div class="tl-img-out"><a class="btn" href="${url}" download="my-mcu-personality.png">Download the picture</a><p class="note">On a phone, you can also press and hold the picture to save it.</p><img src="${url}" alt="Your MCU personality result"></div>`};
+    const u=h&&picUrl(h.id);if(u){const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src=u}else draw(null)}})}
+renderPersona();
+if(GM==="guess")renderGuess();
+
+/* ===== reports, hall of fame, coffee ===== */
+const COFFEE="https://buymeacoffee.com/thekingazteka"; /* your Buy Me a Coffee link, e.g. https://buymeacoffee.com/yourname */
+const SITE="https://thekingazteka.github.io/mcu-hero-tracker/";
+const CUP='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3"/></svg>';
+function coffeeBtns(){document.querySelectorAll("[data-coffee-slot]").forEach(el=>{el.innerHTML=COFFEE?`<a class="coffee" href="${esc(COFFEE)}" target="_blank" rel="noopener">${CUP}<span>Buy me a coffee</span></a>`:""})}
+coffeeBtns();
+function openReport(pre){pre=pre||{};let nick="";try{nick=localStorage.getItem("mcuNick")||""}catch(e){}
+  const heroOpts=`<option value="">(none)</option>`+[...HS].sort((a,b)=>a.name.localeCompare(b.name)).map(h=>`<option value="${h.id}">${esc(full(h))}</option>`).join("");
+  const titleOpts=`<option value="">(not sure / none)</option>`+ORDER.map(([t,y])=>`<option value="${esc(t)}">${esc(t)} (${y})</option>`).join("");
+  const m=openModal(`<h2>Report a mistake</h2><p class="note">Found a missing meeting, a wrong fact or something else? Tell us and it will be checked. Fixes that get added put your nickname on the Hall of fame.</p>
+  <form id="rpF" class="rp-f"><label>What kind of mistake?<select name="kind"><option value="missing">Missing meeting</option><option value="wrong">Wrong meeting</option><option value="fact">Wrong fact about a hero</option><option value="place">Places</option><option value="other">Something else</option></select></label>
+  <div class="rp-2"><label>Hero<select name="a">${heroOpts}</select></label><label>Other hero<select name="b">${heroOpts}</select></label></div>
+  <label>Movie or series<select name="title">${titleOpts}</select></label>
+  <label>What happened? <small>(required)</small><textarea name="details" rows="4" maxlength="600" required placeholder="Example: Hulk and Shuri talk in her lab in Infinity War."></textarea></label>
+  <label>Nickname for the Hall of fame <small>(optional)</small><input name="nick" maxlength="24" value="${esc(nick)}" placeholder="Your Reddit name or any nickname"></label>
+  <p class="rp-msg" id="rpMsg" aria-live="polite"></p><div class="six-row"><button class="btn" type="submit">Send report</button><button class="pbtn" type="button" data-mclose>Cancel</button></div></form>`,"Report a mistake");
+  const f=m.querySelector("#rpF");if(pre.a)f.a.value=pre.a;if(pre.b)f.b.value=pre.b;
+  f.addEventListener("submit",e=>{e.preventDefault();const msg=document.getElementById("rpMsg"),d=f.details.value.trim();msg.style.color="";
+    if(d.length<5){msg.textContent="Please write a few words about the mistake.";return}
+    const nk=f.nick.value.trim().slice(0,24);try{localStorage.setItem("mcuNick",nk)}catch(err){}
+    if(!DB.url||!DB.key){msg.innerHTML=`Reports are sent from the public website. <a href="${SITE}" target="_blank" rel="noopener">Open it here</a>.`;return}
+    const b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent="Sending…";
+    rpc("submit_report",{p_voter:VOTER,p_nick:nk,p_kind:f.kind.value,p_a:f.a.value,p_b:f.b.value,p_title:f.title.value,p_details:d}).then(()=>{award("report");m.querySelector(".mdl-box").innerHTML=`<button class="mdl-x" data-mclose aria-label="Close">&times;</button><h2>Thank you!</h2><p>Your report was sent. If the fix gets added${nk?`, <b>${esc(nk)}</b> will show up in the Hall of fame`:""}.</p><div class="six-row"><button class="btn" data-mclose>Close</button></div>`}).catch(()=>{b.disabled=false;b.textContent="Send report";msg.style.color="#ff8a93";msg.textContent="It couldn't be sent. You may have sent too many today, or the connection failed. Please try again later."})})}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-report]");if(!r)return;const k=r.dataset.report;openReport(k==="hero"&&sel?{a:sel}:k==="cmp"?{a:CMP.a,b:CMP.b}:{})});
+function loadHof(){const el=document.getElementById("hof");if(!el)return;if(!DB.url||!DB.key){el.innerHTML=`<p class="note" style="margin:0">The Hall of fame lives on the <a href="${SITE}" target="_blank" rel="noopener">public website</a>.</p>`;return}
+  rpc("report_leaderboard").then(L=>{L=Array.isArray(L)?L:[];el.innerHTML=L.length?`<ol class="bars hof">${L.map((x,i)=>`<li><i>${i+1}</i><span class="bl"><span>${esc(x.nickname)}</span></span><span class="tr"><i style="width:${Math.max(6,x.n/L[0].n*100)}%"></i></span><b>${x.n}</b></li>`).join("")}</ol>`:`<p class="note" style="margin:0">No fixes added yet. Yours could be the first!</p>`}).catch(()=>{el.innerHTML=`<p class="note" style="margin:0">The Hall of fame couldn't load right now.</p>`})}
+loadHof();
 
 const start=location.hash.slice(1);
 const alt=(x,f)=>by[x]?x:f;pa.value=alt("matt",HS[0].id);pb.value=alt("thor",HS[1].id);
