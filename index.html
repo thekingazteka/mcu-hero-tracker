@@ -826,10 +826,9 @@ section[hidden]{display:none!important}
 /* map: timeline style */
 #mapP .fig{background:radial-gradient(600px 320px at 18% 28%,rgba(41,182,246,.14),transparent 70%),radial-gradient(520px 300px at 58% 78%,rgba(228,32,47,.16),transparent 70%),radial-gradient(600px 320px at 88% 22%,rgba(164,107,255,.15),transparent 70%),#07070b;overflow:hidden}
 #mapP .fig::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff7,transparent),radial-gradient(1px 1px at 300px 40px,#fff5,transparent),radial-gradient(1px 1px at 380px 200px,#fff6,transparent);background-size:420px 260px;opacity:.55}
-#map text{stroke:#07070b;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.07em}
-#mapP .maphead h2{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.32em}
+#map text{stroke:#07070b}
 #mapP .seg{border:0;gap:8px}
-#mapP .seg button,#mapP .seg button+button{border:1px solid var(--line);border-radius:999px;padding:4px 16px;font:400 19px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.16em;color:var(--muted);background:transparent}
+#mapP .seg button,#mapP .seg button+button{border:1px solid var(--line);border-radius:999px;padding:4px 16px;color:var(--muted);background:transparent}
 #mapP .seg button[aria-pressed=true]{background:#07070b;color:#fff;border-color:var(--red);box-shadow:0 0 16px rgba(228,32,47,.5),inset 0 0 10px rgba(228,32,47,.22)}
 #mapP .legend i{border:0;box-shadow:0 0 8px var(--c)}
 #mapP .zoom button{border-radius:999px;background:rgba(7,7,11,.8);backdrop-filter:blur(4px)}
@@ -837,7 +836,7 @@ section[hidden]{display:none!important}
 #map,#map .node{-webkit-tap-highlight-color:transparent}
 #map .node:focus,#map .node:focus-visible{outline:none}
 #map .node:focus-visible circle{stroke:#fff}
-@media(max-width:700px){#mapP .maphead h2{font-size:22px;letter-spacing:.16em}#mapP .seg{gap:6px}#mapP .seg button,#mapP .seg button+button{padding:4px 12px;font-size:17px;letter-spacing:.08em}}
+@media(max-width:700px){#mapP .seg{gap:6px}#mapP .seg button,#mapP .seg button+button{padding:4px 12px}}
 </style>
 </head>
 <body>
@@ -1629,9 +1628,9 @@ function draw(){
     const big=isS||h.id===hover;
     if(big||(pass(h)&&(k*dens>=1.75||(doom&&L)||(sel&&!never&&!doom&&L&&W>=600&&nb.size<=24))))labels.push([h,x,y,rr,big]);
   }
-  for(const[h,x,y,rr,big] of labels){const fs=(big?19:15.5)/k,ty=y+rr+(big?19:15)/k;
-    if(big){const w=h.name.length*fs*.5+22/k,hh=fs+10/k,tc=T[h.team][1];s+=`<rect x="${(x-w/2).toFixed(1)}" y="${(ty-fs*.82-5/k).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}" fill="#07070b" stroke="${tc}" stroke-width="1.2" vector-effect="non-scaling-stroke" style="pointer-events:none;filter:drop-shadow(0 0 6px ${tc})"/>`}
-    s+=`<text x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(2)}" fill="${big?"#fff":"#d9d7e2"}" style="stroke-width:${(big?0:3.5/k).toFixed(2)}px;letter-spacing:${big?".14em":".07em"};pointer-events:none">${esc(h.name)}</text>`}
+  for(const[h,x,y,rr,big] of labels){const fs=(big?15:13)/k,ty=y+rr+(big?18:14)/k;
+    if(big){const w=h.name.length*fs*.6+22/k,hh=fs+10/k,tc=T[h.team][1];s+=`<rect x="${(x-w/2).toFixed(1)}" y="${(ty-fs*.82-5/k).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}" fill="#07070b" stroke="${tc}" stroke-width="1.2" vector-effect="non-scaling-stroke" style="pointer-events:none;filter:drop-shadow(0 0 6px ${tc})"/>`}
+    s+=`<text x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(2)}" fill="${big?"#fff":"#d9d7e2"}" font-weight="${big?800:600}" style="stroke-width:${(big?0:4/k).toFixed(2)}px;pointer-events:none">${esc(h.name)}</text>`}
   svg.innerHTML=`<g transform="${vT()}">${s}</g>`;VG=svg.firstChild;if(typeof fSheet==="function")fSheet();
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
