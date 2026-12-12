@@ -1210,6 +1210,22 @@ const MEET=[
 ["Captain America: Civil War",2016,"Clint breaks Wanda out and fights Vision","clint-vision"],
 ["Captain America: Civil War",2016,"Vision accidentally shoots Rhodey out of the sky","vision-rhodey"],
 ["Captain America: Civil War",2016,"On Team Cap together","sam-wanda sam-clint"],
+["Captain America: Civil War",2016,"Steve protects Bucky from the police in Bucharest and fights beside him to the end","bucky-steve"],
+["Captain America: Civil War",2016,"Squeezed into the tiny car together, they bicker all the way to the airport","bucky-sam"],
+["Captain America: Civil War",2016,"Sam stands by Steve against the Accords and joins him on the run","sam-steve"],
+["Captain America: Civil War",2016,"Steve comforts Wanda after the accident in Lagos","steve-wanda"],
+["Captain America: Civil War",2016,"Clint comes out of retirement to join Steve","clint-steve"],
+["Captain America: Civil War",2016,"Clint breaks Wanda out of the Avengers compound","clint-wanda"],
+["Captain America: Civil War",2016,"Sam brings Scott in to join Steve's team","sam-scott"],
+["Captain America: Civil War",2016,"Nat backs Tony on the Accords and fights on his side","nat-tony"],
+["Captain America: Civil War",2016,"Rhodey signs the Accords with Tony, and Tony rushes to him when he falls","rhodey-tony"],
+["Captain America: Civil War",2016,"Fight side by side for Tony at the airport","nat-rhodey"],
+["Captain America: Civil War",2016,"Vision sides with Tony on the Accords","tony-vision"],
+["Captain America: Civil War",2016,"Nat warns Steve about the Accords, then lets him and Bucky escape at the airport","nat-steve"],
+["Captain America: Civil War",2016,"Nat stuns T'Challa so Steve and Bucky can get away","tchalla-nat"],
+["Captain America: Civil War",2016,"The brainwashed Bucky fights Nat and Tony in Berlin","nat-bucky tony-bucky"],
+["Captain America: Civil War",2016,"Vision keeps Wanda at the compound, then she slams him into the ground at the airport","vision-wanda"],
+["Captain America: Civil War",2016,"Rhodey and Tony knock down the giant-sized Scott","scott-rhodey"],
 ["Doctor Strange",2016,"Wong guards the library at Kamar-Taj","strange-wong"],
 ["Guardians of the Galaxy Vol. 2",2017,"Mantis joins the Guardians on Ego's planet","mantis-quill mantis-gamora mantis-drax mantis-rocket mantis-groot"],
 ["Guardians of the Galaxy Vol. 2",2017,"Fight, then make peace as sisters","gamora-nebula"],
@@ -1327,6 +1343,7 @@ const MEET=[
 ["Avengers: Age of Ultron",2015,"On the Avengers team that fights Ultron in Sokovia","*tony steve thor bruce nat clint wanda vision pietro"],
 ["Captain America: Civil War",2016,"On Team Cap together","*steve bucky sam wanda clint scott"],
 ["Captain America: Civil War",2016,"On Team Iron Man together","*tony rhodey nat vision tchalla peter"],
+["Captain America: Civil War",2016,"Faced each other on opposite sides in the airport battle","^steve bucky sam wanda clint scott|tony rhodey nat vision tchalla peter"],
 ["Avengers: Infinity War",2018,"Travel and fight together as Cap's team","*steve nat sam wanda vision rhodey bruce"],
 ["Avengers: Infinity War",2018,"Travel to Nidavellir together to make Thor's new axe","*thor rocket groot"],
 ["Avengers: Endgame",2019,"On the Avengers team for the whole Time Heist","*steve nat bruce thor tony clint rhodey rocket nebula scott"],
@@ -1534,8 +1551,8 @@ const by={};HS.forEach(h=>by[h.id]=h);
 const full=h=>h.name===h.real?h.name:`${h.name} (${h.real})`;
 const adj={};HS.forEach(h=>adj[h.id]=new Map());
 const edges=[];
-const pairs=ps=>{if(ps[0]!=="*")return ps.split(" ");const ids=ps.slice(1).split(" "),o=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)o.push(ids[i]+"-"+ids[j]);return o};
-for(const[t,y,n,ps] of MEET)if(seen(t))for(const p of pairs(ps)){const[a,b]=p.split("-");if(!by[a]||!by[b]){if(!SAFE)console.warn("bad id",p);continue}let e=adj[a].get(b);if(!e){e={a,b,m:[]};adj[a].set(b,e);adj[b].set(a,e);edges.push(e)}if(!e.m.some(x=>x.t===t&&x.n===n))e.m.push({t,y,n,f:t.includes("(Fox film)")})}
+const pairs=ps=>{if(ps[0]==="^"){const[x,y]=ps.slice(1).split("|").map(z=>z.trim().split(" ")),o=[];for(const a of x)for(const b of y)o.push(a+"-"+b);return o}if(ps[0]!=="*")return ps.split(" ");const ids=ps.slice(1).split(" "),o=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)o.push(ids[i]+"-"+ids[j]);return o};
+for(const[t,y,n,ps] of MEET)if(seen(t)){const team=ps[0]==="*"||ps[0]==="^";for(const p of pairs(ps)){const[a,b]=p.split("-");if(!by[a]||!by[b]){if(!SAFE)console.warn("bad id",p);continue}let e=adj[a].get(b);if(!e){e={a,b,m:[]};adj[a].set(b,e);adj[b].set(a,e);edges.push(e)}const same=e.m.filter(x=>x.t===t);if(team&&same.length)continue;if(!team){const tm=same.find(x=>x.team);if(tm){tm.n=n;tm.team=false;continue}}if(!same.some(x=>x.n===n))e.m.push({t,y,n,f:t.includes("(Fox film)"),team})}}
 edges.forEach(e=>{e.m.sort((p,q)=>p.y-q.y);e.fox=e.m.every(x=>x.f)});
 
 const PIC={};const picUrl=id=>PIC[id]||"";
