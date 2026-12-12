@@ -822,6 +822,22 @@ section[hidden]{display:none!important}
 @media(max-width:700px){.tl-full.on .tl-bar{flex-wrap:nowrap}.tl-full.on .tl-ph{gap:4px}.tl-full.on .tl-ph button{width:34px;height:34px;font-size:18px}.tl-full.on .tl-fsb{margin-left:auto;flex:none;padding:0 10px}}
 
 @media(max-width:700px){.tl-full.on .tl-ph{flex-wrap:nowrap;gap:3px}.tl-full.on .tl-ph button{width:31px;height:31px;font-size:17px;border-width:1.5px}}
+
+/* map: timeline style */
+#mapP .fig{background:radial-gradient(600px 320px at 18% 28%,rgba(41,182,246,.14),transparent 70%),radial-gradient(520px 300px at 58% 78%,rgba(228,32,47,.16),transparent 70%),radial-gradient(600px 320px at 88% 22%,rgba(164,107,255,.15),transparent 70%),#07070b;overflow:hidden}
+#mapP .fig::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 200px 160px,#fff7,transparent),radial-gradient(1px 1px at 300px 40px,#fff5,transparent),radial-gradient(1px 1px at 380px 200px,#fff6,transparent);background-size:420px 260px;opacity:.55}
+#map text{stroke:#07070b;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.07em}
+#mapP .maphead h2{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.32em}
+#mapP .seg{border:0;gap:8px}
+#mapP .seg button,#mapP .seg button+button{border:1px solid var(--line);border-radius:999px;padding:4px 16px;font:400 19px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.16em;color:var(--muted);background:transparent}
+#mapP .seg button[aria-pressed=true]{background:#07070b;color:#fff;border-color:var(--red);box-shadow:0 0 16px rgba(228,32,47,.5),inset 0 0 10px rgba(228,32,47,.22)}
+#mapP .legend i{border:0;box-shadow:0 0 8px var(--c)}
+#mapP .zoom button{border-radius:999px;background:rgba(7,7,11,.8);backdrop-filter:blur(4px)}
+#mapP .seg button{white-space:nowrap}
+#map,#map .node{-webkit-tap-highlight-color:transparent}
+#map .node:focus,#map .node:focus-visible{outline:none}
+#map .node:focus-visible circle{stroke:#fff}
+@media(max-width:700px){#mapP .maphead h2{font-size:22px;letter-spacing:.16em}#mapP .seg{gap:6px}#mapP .seg button,#mapP .seg button+button{padding:4px 12px;font-size:17px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -1595,21 +1611,27 @@ function draw(){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
   const rot=H>W*1.25,dens=Math.min(W/(rot?540:720),H/(rot?720:540)),r=Math.max(8,Math.min(16,dens*16));G={W,H,r,pad:r+10,padB:r+28,rot};
   const k=view.k,nb=sel?adj[sel]:new Map(),never=mode==="never",doom=mode==="doom";let s="";
-  for(const e of edges){const A=by[e.a],B=by[e.b];if(!vis(A)||!vis(B))continue;const on=doom?(DD[e.a]&&DD[e.b]):!never&&(e.a===sel||e.b===sel);s+=`<line x1="${X(A).toFixed(1)}" y1="${Y(A).toFixed(1)}" x2="${X(B).toFixed(1)}" y2="${Y(B).toFixed(1)}" stroke="${on?"var(--red)":"var(--edge)"}" stroke-width="${on?2.4:1}" ${e.fox?'stroke-dasharray="5 4"':""} vector-effect="non-scaling-stroke" opacity="${on?(doom?.8:1):(never||doom)?.25:.6}"/>`}
+  let hi="";const sc=doom?"#e4202f":sel?T[by[sel].team][1]:"#e4202f";
+  for(const e of edges){const A=by[e.a],B=by[e.b];if(!vis(A)||!vis(B))continue;const on=doom?(DD[e.a]&&DD[e.b]):!never&&(e.a===sel||e.b===sel);const c=`x1="${X(A).toFixed(1)}" y1="${Y(A).toFixed(1)}" x2="${X(B).toFixed(1)}" y2="${Y(B).toFixed(1)}" vector-effect="non-scaling-stroke"`,d=e.fox?'stroke-dasharray="5 4"':"";
+    if(on)hi+=`<line ${c} stroke="${sc}" stroke-width="8" stroke-linecap="round" opacity=".16"/><line ${c} stroke="${sc}" stroke-width="2.6" ${d} opacity="${doom?.8:1}"/><line ${c} stroke="#fff" stroke-width=".9" ${d} opacity=".8"/>`;
+    else s+=`<line ${c} stroke="#c3cbff" stroke-width="1" ${d} opacity="${(never||doom)?.07:sel?.07:.17}"/>`}
+  s+=hi;
   const lit=h=>doom?!!DD[h.id]:!sel||h.id===sel||(never?!nb.has(h.id):nb.has(h.id));
   const order=HS.filter(vis).sort((a,b)=>(a.id===sel)-(b.id===sel)||lit(a)-lit(b));
   const labels=[];
   for(const h of order){
     const t=T[h.team],isS=h.id===sel,L=lit(h),op=!pass(h)?.12:L?1:.35,rr=isS?r+5:r,x=X(h),y=Y(h);
-    s+=`<g class="node" data-id="${h.id}" tabindex="0" role="button" aria-label="${esc(full(h))}" opacity="${op}"><title>${esc(full(h))}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${t[1]}" stroke="var(--ink)" vector-effect="non-scaling-stroke" stroke-width="${isS?3.5:L?2:1}" ${((sel&&never&&L&&!isS)||(doom&&DD[h.id]==="t"))?'stroke-dasharray="3 2.5"':""}/>`;
+    const tc=t[1],lc=`color-mix(in srgb,${tc} 72%,#fff)`;s+=`<g class="node" data-id="${h.id}" tabindex="0" role="button" aria-label="${esc(full(h))}" opacity="${op}"><title>${esc(full(h))}</title>${L&&pass(h)?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr+(isS?10:5)/Math.sqrt(k)).toFixed(1)}" fill="${tc}" opacity="${isS?.32:(sel||doom)?.2:.1}" style="pointer-events:none"/>`:""}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#0c0c14" stroke="${lc}" vector-effect="non-scaling-stroke" stroke-width="${isS?3:L?2:1.2}" ${((sel&&never&&L&&!isS)||(doom&&DD[h.id]==="t"))?'stroke-dasharray="3 2.5"':""}/>`;
     const u=picUrl(h.id);
-    if(u){s+=`<clipPath id="cp-${h.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr-.5).toFixed(1)}"/></clipPath><image href="${esc(u)}" x="${(x-rr).toFixed(1)}" y="${(y-rr).toFixed(1)}" width="${(2*rr).toFixed(1)}" height="${(2*rr).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${h.id})" style="pointer-events:none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="var(--ink)" vector-effect="non-scaling-stroke" stroke-width="${isS?3.5:L?2:1}" style="pointer-events:none"/>`}
-    else if(r*k>=11){const g=rr*1.15;s+=`<use href="#p-${h.pw}" x="${(x-g/2).toFixed(1)}" y="${(y-g/2).toFixed(1)}" width="${g.toFixed(1)}" height="${g.toFixed(1)}" style="color:${t[2]};fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none"/>`}
+    if(u){s+=`<clipPath id="cp-${h.id}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr-.5).toFixed(1)}"/></clipPath><image href="${esc(u)}" x="${(x-rr).toFixed(1)}" y="${(y-rr).toFixed(1)}" width="${(2*rr).toFixed(1)}" height="${(2*rr).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp-${h.id})" style="pointer-events:none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${lc}" vector-effect="non-scaling-stroke" stroke-width="${isS?3.5:L?2:1}" style="pointer-events:none"/>`}
+    else if(r*k>=11){const g=rr*1.15;s+=`<use href="#p-${h.pw}" x="${(x-g/2).toFixed(1)}" y="${(y-g/2).toFixed(1)}" width="${g.toFixed(1)}" height="${g.toFixed(1)}" style="color:${lc};fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none"/>`}
     s+=`</g>`;
     const big=isS||h.id===hover;
     if(big||(pass(h)&&(k*dens>=1.75||(doom&&L)||(sel&&!never&&!doom&&L&&W>=600&&nb.size<=24))))labels.push([h,x,y,rr,big]);
   }
-  for(const[h,x,y,rr,big] of labels)s+=`<text x="${x.toFixed(1)}" y="${(y+rr+14/k).toFixed(1)}" text-anchor="middle" font-size="${((big?15:13)/k).toFixed(2)}" font-weight="${big?800:600}" fill="var(--ink)" style="stroke-width:${(4/k).toFixed(2)}px;pointer-events:none">${esc(h.name)}</text>`;
+  for(const[h,x,y,rr,big] of labels){const fs=(big?19:15.5)/k,ty=y+rr+(big?19:15)/k;
+    if(big){const w=h.name.length*fs*.5+22/k,hh=fs+10/k,tc=T[h.team][1];s+=`<rect x="${(x-w/2).toFixed(1)}" y="${(ty-fs*.82-5/k).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${(hh/2).toFixed(1)}" fill="#07070b" stroke="${tc}" stroke-width="1.2" vector-effect="non-scaling-stroke" style="pointer-events:none;filter:drop-shadow(0 0 6px ${tc})"/>`}
+    s+=`<text x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(2)}" fill="${big?"#fff":"#d9d7e2"}" style="stroke-width:${(big?0:3.5/k).toFixed(2)}px;letter-spacing:${big?".14em":".07em"};pointer-events:none">${esc(h.name)}</text>`}
   svg.innerHTML=`<g transform="${vT()}">${s}</g>`;VG=svg.firstChild;if(typeof fSheet==="function")fSheet();
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
@@ -1663,7 +1685,7 @@ function setDead(v){hideDead=v;document.getElementById("deadT").setAttribute("ar
 document.getElementById("deadT").addEventListener("click",()=>setDead(!hideDead));
 function hint(){const tc=matchMedia("(pointer:coarse)").matches,tw=x=>tc?x.replace(/Click/g,"Tap").replace(/click/g,"tap").replace("Drag to move around, scroll or pinch to zoom, drag a hero to move it.","Drag to move around, pinch to zoom, or hold and drag a hero to move it."):x;const H=document.getElementById("hint");if(!sel&&mode!=="doom"){H.textContent=tw("Click a hero to see who they have met (click them again to clear). Drag to move around, scroll or pinch to zoom, drag a hero to move it.");return}const h=by[sel]||{},n=sel?adj[sel].size:0;H.textContent=tw(mode==="doom"?`Lit up: heroes confirmed for Avengers: Doomsday (dashed ring = teased only). Red lines show who already knows each other.`:mode==="met"?`Lit up: the ${n} hero${n===1?"":"es"} ${h.name} has really interacted with. Click a hero to switch. Drag to move around, scroll or pinch to zoom, drag a hero to move it.`:`Lit up with dashed rings: the ${N-1-n} heroes ${h.name} has never interacted with. Zoom in to see every name.`)}
 
-document.getElementById("legend").innerHTML=Object.entries(T).map(([k,t])=>`<button data-team="${k}" aria-pressed="false"><i style="background:${t[1]}"></i>${t[0]}</button>`).join("");
+document.getElementById("legend").innerHTML=Object.entries(T).map(([k,t])=>`<button data-team="${k}" aria-pressed="false"><i style="background:${t[1]};--c:${t[1]}"></i>${t[0]}</button>`).join("");
 document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.team=st.team===b.dataset.team?"":b.dataset.team;document.getElementById("team").value=st.team;refresh()});
 
 
