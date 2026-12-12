@@ -803,6 +803,25 @@ section[hidden]{display:none!important}
 .tl-track:has(.wposter.has) .tg-items{height:660px}
 .tbtn .wposter{width:104px;height:156px}
 @media(max-width:700px){.tl-track:has(.wposter.has) .tg-items{height:560px}.tbtn .wposter{width:84px;height:126px}}
+
+.tl-bar{gap:10px}
+.tl-fsb{margin-left:auto}
+.tl-full.on{position:fixed;inset:0;z-index:450;display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:#07070b;overflow:hidden}
+.tl-full.on .tl-bar{margin:0}
+.tl-full.on .tl-wrap{flex:1;min-height:0;border-radius:12px}
+.tl-full.on .tl-track{height:100%}
+.tl-full.on .tg-items,.tl-full.on .tl-track:has(.wposter.has) .tg-items{height:max(520px,calc(100dvh - 90px))}
+.tl-full.on .tl-det{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));max-height:42dvh;overflow:auto;margin:0;z-index:5;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.tl-full.on .tl-det::before{content:"";display:block}
+#tline:fullscreen{background:#07070b}
+#tline:fullscreen .tl-prog{display:none}
+@media(max-width:700px){.tl-fsb{margin-left:0}.tl-full.on .tl-bar .seg{display:none}.tl-full.on .tl-ph::before{display:none}}
+
+.tl-det{position:relative}.tl-det .tl-dh{padding-right:44px}
+
+@media(max-width:700px){.tl-full.on .tl-bar{flex-wrap:nowrap}.tl-full.on .tl-ph{gap:4px}.tl-full.on .tl-ph button{width:34px;height:34px;font-size:18px}.tl-full.on .tl-fsb{margin-left:auto;flex:none;padding:0 10px}}
+
+@media(max-width:700px){.tl-full.on .tl-ph{flex-wrap:nowrap;gap:3px}.tl-full.on .tl-ph button{width:31px;height:31px;font-size:17px;border-width:1.5px}}
 </style>
 </head>
 <body>
@@ -2341,7 +2360,10 @@ const TLI=ORDER.map(([t,y],i)=>{const d=TLD[t]||[String(y),0];return{t,y,i,d:d[0
 const TL_UP=[{t:"Avengers: Doomsday",d:"Dec 18, 2026",ph:6,up:1,kind:"Movie",slug:"avengers-doomsday",dd:1},{t:"Daredevil: Born Again (season 3)",d:"2027",ph:6,up:1,kind:"Series",slug:"daredevil-born-again-season-3",n:"The final season. Jessica Jones, Luke Cage and Iron Fist return to face Fisk with Matt.",h:"matt jess luke danny"},{t:"Avengers: Secret Wars",d:"Dec 17, 2027",ph:6,up:1,kind:"Movie",slug:"avengers-secret-wars",n:"The final chapter of the Multiverse Saga."},{t:"X-Men",d:"May 5, 2028",ph:7,up:1,kind:"Movie",slug:"x-men",n:"A brand-new X-Men team joins the MCU, directed by Jake Schreier. The title isn't announced yet."},{t:"Ghost Rider",d:"Jul 28, 2028",ph:7,up:1,kind:"Movie",slug:"ghost-rider",n:"Ryan Gosling stars as the Spirit of Vengeance, directed by Shawn Levy."},{t:"Black Panther 3",d:"Dec 15, 2028",ph:7,up:1,kind:"Movie",slug:"black-panther-3",n:"Ryan Coogler returns to Wakanda.",h:"shuri mbaku"},{t:"Zodiac",d:"2028",ph:7,up:1,kind:"Series",slug:"zodiac",n:"A Disney+ spy series about two agents hunting people with special abilities."}];
 let SEEN={};try{SEEN=JSON.parse(localStorage.getItem("mcuSeen")||"{}")}catch(e){}
 let RWS={on:0,done:0};try{Object.assign(RWS,JSON.parse(localStorage.getItem("mcuRewatch")||"{}"))}catch(e){}
-const TLS2={f:"all",sel:null,arm:false};
+const TLS2={f:"all",sel:null,arm:false,fs:false};
+function tlSetFs(on){TLS2.fs=on;const x=document.getElementById("tlTrack"),sl=x?x.scrollLeft/(x.scrollWidth||1):0;document.body.classList.toggle("lock",on);const el=document.getElementById("tline");if(on&&el&&el.requestFullscreen&&!document.fullscreenElement){el.requestFullscreen().catch(()=>{})}if(!on&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}renderTimeline();requestAnimationFrame(()=>{const t=document.getElementById("tlTrack");if(t)t.scrollLeft=sl*t.scrollWidth})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&TLS2.fs)tlSetFs(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TLS2.fs&&!document.fullscreenElement)tlSetFs(false)});
 const tlSaveSeen=()=>{try{localStorage.setItem("mcuSeen",JSON.stringify(SEEN));localStorage.setItem("mcuRewatch",JSON.stringify(RWS))}catch(e){}};
 function tlHeroes(t){const s=new Set();edges.forEach(e=>{if(e.m.some(x=>x.t===t)){s.add(e.a);s.add(e.b)}});HS.forEach(h=>{if(h.first===t||h.last===t)s.add(h.id)});return[...s].map(id=>by[id]).filter(Boolean).sort((a,b)=>adj[b.id].size-adj[a.id].size)}
 function tlCard(it,k,side){const on=!it.up&&!!SEEN[it.t],nm=tlShort(it.t);return`<div class="ti ${side}${it.up?" upc":""}${TLS2.sel===it.t?" sel":""}" style="--pc:${PHC[it.ph]||"#888"}"><span class="tstem" aria-hidden="true"></span><span class="tdate">${esc(it.d)}</span><div class="tcard"><button class="tbtn" data-tli="${esc(it.t)}" aria-label="${esc(it.t)}, ${esc(it.d)}"><span class="wposter" data-slug="${it.slug}"></span><span class="ttxt"><small>${it.kind}</small><b>${esc(nm)}</b></span></button>${it.up?`<span class="tsoon">Coming</span>`:""}</div></div>`}
@@ -2350,13 +2372,13 @@ function renderTimeline(){const el=document.getElementById("tline");if(!el)retur
   if(s*2>=n)award("seen_half");if(s===n){award("seen_all");if(RWS.on){RWS.on=0;RWS.done++;tlSaveSeen();award("rewatch")}}
   let k=0;const groups=[1,2,3,4,5,6,7].map(ph=>{const L=all.filter(it=>it.ph===ph);L.push(...TL_UP.filter(u=>u.ph===ph&&pass(u)));if(!L.length)return"";return`<div class="tg" data-tph="${ph}" style="--pc:${PHC[ph]}"><div class="tg-lab" aria-hidden="true">Phase ${PHN[ph]}</div><h3 class="sr-only">Phase ${PHN[ph]}</h3><div class="tg-items">${L.map(it=>tlCard(it,k,(k++)%2?"dn":"up")).join("")}</div></div>`}).join("");
   el.innerHTML=`<div class="tl-prog"><div><b>${RWS.on?"Rewatch progress":"You've seen"}: ${s} of ${n}</b> <span class="note">(${pct}%)</span>${RWS.done?` <span class="note">· Rewatches finished: ${RWS.done}</span>`:""}<div class="tm-meter" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><div class="tl-next">${next?`Up next: <button class="lnk" data-tli="${esc(next.t)}">${esc(next.t)}</button>`:"You've seen everything!"}</div><div class="six-row" style="margin:0"><button class="pbtn" data-tla2="rw">${TLS2.arm?"Sure? This clears your marks":RWS.on?"Restart the rewatch":"Start a rewatch"}</button>${TLS2.arm?`<button class="pbtn" data-tla2="no">Cancel</button>`:""}</div></div>
-  <div class="tl-bar"><div class="seg" role="group" aria-label="Show"><button data-tlf="all" aria-pressed="${f==="all"}">Everything</button><button data-tlf="movies" aria-pressed="${f==="movies"}">Movies</button><button data-tlf="series" aria-pressed="${f==="series"}">Series</button></div><div class="tl-ph" role="group" aria-label="Jump to a phase">${[1,2,3,4,5,6,7].map(p=>`<button data-tlj="${p}" style="--pc:${PHC[p]}">${p}</button>`).join("")}</div></div>
+  <div class="tl-full${TLS2.fs?" on":""}" id="tlFull"><div class="tl-bar"><div class="seg" role="group" aria-label="Show"><button data-tlf="all" aria-pressed="${f==="all"}">Everything</button><button data-tlf="movies" aria-pressed="${f==="movies"}">Movies</button><button data-tlf="series" aria-pressed="${f==="series"}">Series</button></div><div class="tl-ph" role="group" aria-label="Jump to a phase">${[1,2,3,4,5,6,7].map(p=>`<button data-tlj="${p}" style="--pc:${PHC[p]}">${p}</button>`).join("")}</div><button class="pbtn tl-fsb" data-tlfs aria-pressed="${!!TLS2.fs}">${TLS2.fs?"&times; Close":"Full screen"}</button></div>
   <div class="tl-wrap"><button class="tl-arr l" data-tlstep="-1" aria-label="Back">&#8249;</button><div class="tl-track" id="tlTrack" tabindex="0" aria-label="Timeline, scroll sideways">${groups}</div><button class="tl-arr r" data-tlstep="1" aria-label="Forward">&#8250;</button></div>
-  <div id="tlDet" class="cbox tl-det"${TLS2.sel?"":" hidden"}></div>`;
+  <div id="tlDet" class="cbox tl-det"${TLS2.sel?"":" hidden"}></div></div>`;
   loadPosters();if(TLS2.sel)tlDetail(TLS2.sel)}
 function tlDetail(t){const box=document.getElementById("tlDet");const it=TLI.find(x=>x.t===t)||TL_UP.find(x=>x.t===t);if(!box||!it)return;TLS2.sel=t;box.hidden=false;
   const hs=it.up?(it.dd?[...Object.keys(DD)].filter(id=>by[id]&&DD[id]==="c").map(id=>by[id]):(it.h||"").split(" ").filter(id=>by[id]).map(id=>by[id])):tlHeroes(t),mc=it.up?0:edges.filter(e=>e.m.some(x=>x.t===t)).length,on=!!SEEN[t];
-  box.innerHTML=`<div class="tl-dh"><span class="pl-kind" style="background:${PHC[it.ph]};color:#101014">Phase ${PHN[it.ph]}</span><h3>${esc(t)}</h3><p class="note" style="margin:0">${esc(it.d)} · ${it.kind}${it.up?" · coming soon":mc?` · ${mc} hero meeting${mc===1?"":"s"} in the tracker`:""}</p>${it.n?`<p style="margin:8px 0 0">${esc(it.n)}</p>`:""}</div>
+  box.innerHTML=`<button class="mdl-x" data-tldclose aria-label="Close details">&times;</button><div class="tl-dh"><span class="pl-kind" style="background:${PHC[it.ph]};color:#101014">Phase ${PHN[it.ph]}</span><h3>${esc(t)}</h3><p class="note" style="margin:0">${esc(it.d)} · ${it.kind}${it.up?" · coming soon":mc?` · ${mc} hero meeting${mc===1?"":"s"} in the tracker`:""}</p>${it.n?`<p style="margin:8px 0 0">${esc(it.n)}</p>`:""}</div>
   ${hs.length?`<h4>${it.up?"Confirmed tracked heroes":"Heroes in it"} (${hs.length})</h4><div class="cchips">${hs.map(h=>`<button class="cchip" data-tlgo="${h.id}">${emb(h)}${esc(h.name)}</button>`).join("")}</div>`:it.up?"":`<p class="note">No tracked heroes meet in this one.</p>`}
   ${it.up?"":`<div class="six-row"><button class="btn" data-tlseen="${esc(t)}">${on?"Seen ✓ (tap to unmark)":"Mark as seen"}</button><button class="pbtn" data-tlseenupto="${esc(t)}">Mark everything up to here as seen</button><button class="pbtn" data-tlsafe="${esc(t)}">Hide spoilers after this</button></div>`}`;
   document.querySelectorAll(".ti.sel").forEach(x=>x.classList.remove("sel"));const c=document.querySelector(`.tbtn[data-tli="${CSS.escape(t)}"]`);if(c)c.closest(".ti").classList.add("sel")}
@@ -2369,6 +2391,8 @@ function tlNear(){const tr=document.getElementById("tlTrack");if(!tr)return 0;co
   const sf=e.target.closest("[data-tlsafe]");if(sf){try{localStorage.setItem("mcuSpoiler",sf.dataset.tlsafe)}catch(err){}location.reload();return}
   const g=e.target.closest("[data-tlgo]");if(g){showTab("map");select(g.dataset.tlgo,1);document.getElementById("fig").scrollIntoView({block:"start",behavior:"smooth"});return}
   const c=e.target.closest("[data-tli]");if(c){const t=c.dataset.tli;tlDetail(t);const i=[...document.querySelectorAll("#tlTrack .tbtn")].findIndex(b=>b.dataset.tli===t);if(i>=0)tlScrollTo(i,true);document.getElementById("tlDet").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  if(e.target.closest("[data-tldclose]")){TLS2.sel=null;const d=document.getElementById("tlDet");d.hidden=true;document.querySelectorAll(".ti.sel").forEach(x=>x.classList.remove("sel"));return}
+  if(e.target.closest("[data-tlfs]")){tlSetFs(!TLS2.fs);return}
   const ff=e.target.closest("[data-tlf]");if(ff){TLS2.f=ff.dataset.tlf;renderTimeline();return}
   const j=e.target.closest("[data-tlj]");if(j){const gp=document.querySelector(`.tg[data-tph="${j.dataset.tlj}"]`),tr=document.getElementById("tlTrack");if(gp)tr.scrollTo({left:gp.offsetLeft-12,behavior:"smooth"});return}
   const st=e.target.closest("[data-tlstep]");if(st){const tr=document.getElementById("tlTrack");tr.scrollBy({left:+st.dataset.tlstep*tr.clientWidth*.8,behavior:"smooth"});return}
