@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Picture Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE small helper tool, same comic look as the tracker
+   IDEA a cutting mat: pick a hero or a title, place the image in the frame, download it with the right name
+   PICTURE the large crop frame with the image under it
+   COLOUR white, black ink, process yellow header, red action button
+   TYPE Bangers titles, Archivo text
+   LAYOUT laptop: crop area left, list right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#121212,#f3f1ea);--muted:light-dark(#555249,#aaa79f);--soft:light-dark(#f5f2e9,#1d2029);--hdr:light-dark(#ffd23f,#8f1520);--hdrink:light-dark(#121212,#fff);--red:#e4202f;--edge:light-dark(#cfc9b8,#3b404d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:28px}
+.top{background:var(--hdr);color:var(--hdrink);border-bottom:3px solid var(--ink);padding:24px max(5vw,16px)}
+.top p{margin:6px 0 0;max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1100px;margin:0 auto;padding:24px max(4vw,16px)}
+.panel{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px;background:var(--bg)}
+.seg{display:inline-flex;border:2px solid var(--ink);margin:0 0 14px}
+.seg button{min-height:42px;padding:4px 18px;border:0;background:var(--bg);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label.l{display:block;font-weight:600;margin:0 0 6px}
+select,input[type=search]{font:16px Archivo,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+.drop{display:grid;place-items:center;text-align:center;margin:14px 0;padding:18px;border:2px dashed var(--ink);background:var(--soft);cursor:pointer;min-height:70px}
+.drop.over{background:color-mix(in srgb,var(--red) 18%,var(--soft))}
+.box{position:relative;width:min(300px,100%);aspect-ratio:1;margin:0 auto;overflow:hidden;background:var(--soft);border:3px solid var(--ink);touch-action:none;cursor:grab;user-select:none}
+.box.poster{width:min(240px,100%);aspect-ratio:2/3}
+.box img{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none}
+.box .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.45);pointer-events:none}
+.box.poster .ring{display:none}
+.box .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);padding:20px;text-align:center}
+.box .empty[hidden]{display:none}
+.zl{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:600}
+.zl input{flex:1;accent-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:6px 16px;border:2px solid var(--ink);background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn2{min-height:44px;padding:6px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.msg{margin:10px 0 0;color:var(--muted);font-size:14px;min-height:1.4em}
+.prog{height:12px;border:2px solid var(--ink);margin:8px 0 14px}
+.prog i{display:block;height:100%;background:var(--red);width:0}
+.list{max-height:520px;overflow-y:auto;border-top:2px solid var(--ink)}
+.h{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:8px 2px;border:0;border-bottom:1px solid var(--edge);background:none;color:var(--ink);font:15px Archivo,sans-serif;text-align:left;cursor:pointer}
+.h code{font-size:12px;color:var(--muted)}
+.h.cur{background:var(--soft);font-weight:800}
+.ck{width:18px;height:18px;border:2px solid var(--ink);border-radius:50%}
+.done .ck{background:var(--red);border-color:var(--red)}
+.steps{margin:0;padding-left:20px}
+.steps li{margin:0 0 6px}
+button:focus-visible,select:focus-visible,input:focus-visible,.box:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Hero Picture Maker</h1>
+  <p>Make pictures with the right file names for your MCU Hero Tracker: square pictures for heroes, and posters for the watch guide.</p>
+</header>
+<main>
+  <section class="panel">
+    <div class="seg" role="group" aria-label="What to make"><button id="mHero" aria-pressed="true">Heroes</button><button id="mPoster" aria-pressed="false">Posters</button></div>
+    <label class="l" for="pick" id="pickL">1. Pick a hero</label>
+    <select id="pick"></select>
+    <label class="drop" id="drop" for="file"><span>2. Drop a picture here, or click to choose one</span></label>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="box" id="box" tabindex="0" aria-label="Picture position. Drag, or use the arrow keys."><img id="img" alt="" hidden><div class="ring"></div><div class="empty" id="empty">3. Drag the picture into place</div></div>
+    <label class="zl">Zoom <input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+    <div class="row"><button class="btn" id="save" disabled>Download</button><button class="btn2" id="next">Next one without a picture</button></div>
+    <p class="msg" id="msg"></p>
+  </section>
+  <section class="panel">
+    <h2>Your progress</h2>
+    <p style="margin:6px 0 0" id="count"></p>
+    <div class="prog"><i id="bar"></i></div>
+    <input type="search" id="q" placeholder="Search" aria-label="Search">
+    <div class="list" id="list"></div>
+  </section>
+  <section class="panel" style="grid-column:1/-1">
+    <h2>Then</h2>
+    <ol class="steps">
+      <li>Move the downloaded files into your site folder on GitHub, next to <b>index.html</b>, or into a <b>pics</b> folder for heroes and a <b>posters</b> folder for posters.</li>
+      <li>Keep the names exactly as they are, like <code>thor.jpg</code> or <code>poster-thor.jpg</code>. The name tells the site what the picture belongs to.</li>
+      <li>Upload them to GitHub (Add file, Upload files, Commit changes). Remember GitHub takes at most 100 files per upload.</li>
+    </ol>
+    <p class="msg">The checkmarks are remembered in this browser only. Use pictures you have the right to share.</p>
+  </section>
+</main>
+<script>
+{
+const HE=[["tony", "Iron Man (Tony Stark)"], ["steve", "Steve Rogers"], ["thor", "Thor (Thor Odinson)"], ["bruce", "Hulk (Bruce Banner)"], ["nat", "Black Widow (Natasha Romanoff)"], ["clint", "Hawkeye (Clint Barton)"], ["rhodey", "War Machine (James Rhodes)"], ["vision", "Vision"], ["wanda", "Scarlet Witch (Wanda Maximoff)"], ["sam", "Captain America (Sam Wilson)"], ["bucky", "Winter Soldier (Bucky Barnes)"], ["scott", "Ant-Man (Scott Lang)"], ["hope", "Wasp (Hope van Dyne)"], ["hank", "Hank Pym"], ["janet", "Janet van Dyne"], ["tchalla", "T'Challa"], ["peter", "Spider-Man (Peter Parker)"], ["strange", "Doctor Strange (Stephen Strange)"], ["carol", "Captain Marvel (Carol Danvers)"], ["fury", "Nick Fury"], ["quill", "Star-Lord (Peter Quill)"], ["gamora", "Gamora"], ["drax", "Drax"], ["rocket", "Rocket"], ["groot", "Groot"], ["mantis", "Mantis"], ["nebula", "Nebula"], ["shuri", "Black Panther (Shuri)"], ["okoye", "Okoye"], ["mbaku", "M'Baku"], ["namor", "Namor (K'uk'ulkan)"], ["wong", "Wong"], ["loki", "Loki"], ["sylvie", "Sylvie"], ["agatha", "Agatha Harkness"], ["shang", "Shang-Chi"], ["moon", "Moon Knight (Marc Spector)"], ["layla", "Scarlet Scarab (Layla El-Faouly)"], ["jack", "Werewolf by Night (Jack Russell)"], ["elsa", "Elsa Bloodstone"], ["matt", "Daredevil (Matt Murdock)"], ["jess", "Jessica Jones"], ["luke", "Luke Cage"], ["danny", "Iron Fist (Danny Rand)"], ["frank", "Punisher (Frank Castle)"], ["echo", "Echo (Maya Lopez)"], ["jen", "She-Hulk (Jennifer Walters)"], ["kate", "Kate Bishop"], ["cassie", "Cassie Lang"], ["kamala", "Ms. Marvel (Kamala Khan)"], ["america", "America Chavez"], ["billy", "Wiccan (Billy Maximoff)"], ["tommy", "Speed (Tommy Maximoff)"], ["joaquin", "Falcon (Joaquin Torres)"], ["monica", "Photon (Monica Rambeau)"], ["riri", "Ironheart (Riri Williams)"], ["yelena", "Yelena Belova"], ["alexei", "Red Guardian (Alexei Shostakov)"], ["walker", "U.S. Agent (John Walker)"], ["ghost", "Ghost (Ava Starr)"], ["sentry", "Sentry (Bob Reynolds)"], ["valk", "Valkyrie (Brunnhilde)"], ["sersi", "Sersi"], ["thena", "Thena"], ["kingo", "Kingo"], ["makkari", "Makkari"], ["phastos", "Phastos"], ["druig", "Druig"], ["deadpool", "Deadpool (Wade Wilson)"], ["wolverine", "Wolverine (Logan)"], ["reed", "Mister Fantastic (Reed Richards)"], ["sue", "Invisible Woman (Sue Storm)"], ["johnny", "Human Torch (Johnny Storm)"], ["ben", "The Thing (Ben Grimm)"], ["simon", "Wonder Man (Simon Williams)"], ["jean", "Jean Grey"], ["laura", "X-23 (Laura)"], ["gambit", "Gambit (Remy LeBeau)"], ["xavier", "Professor X (Charles Xavier)"], ["beast", "Beast (Hank McCoy)"], ["magneto", "Magneto (Erik Lehnsherr)"], ["cyclops", "Cyclops (Scott Summers)"], ["nightcrawler", "Nightcrawler (Kurt Wagner)"], ["mystique", "Mystique (Raven Darkh\u00f6lme)"], ["tobey", "Tobey's Spider-Man (Peter Parker)"], ["andrew", "Andrew's Spider-Man (Peter Parker)"], ["pietro", "Quicksilver (Pietro Maximoff)"], ["hill", "Maria Hill"], ["coulson", "Phil Coulson"], ["mobius", "Mobius (Mobius M. Mobius)"], ["warlock", "Adam Warlock"], ["kraglin", "Kraglin (Kraglin Obfonteri)"], ["cosmo", "Cosmo"], ["ikaris", "Ikaris"], ["sprite", "Sprite"], ["ajak", "Ajak"], ["gilgamesh", "Gilgamesh"], ["surfer", "Silver Surfer (Shalla-Bal)"], ["misty", "Misty Knight"], ["colleen", "Colleen Wing"], ["trish", "Hellcat (Trish Walker)"], ["angela", "Angela del Toro"], ["love", "Love"], ["skaar", "Skaar"], ["clea", "Clea"], ["franklin", "Franklin Richards"], ["blade", "Blade (Eric Brooks)"], ["elektra", "Garner's Elektra (Elektra Natchios)"], ["elektradd", "Elektra (Elektra Natchios)"]].map(([id,label])=>({id,label})).sort((a,b)=>a.label.localeCompare(b.label));
+const PO=[["poster-x-men-fox", "X-Men (2000, Fox film)"], ["poster-x2-fox", "X2 (2003, Fox film)"], ["poster-x-men-the-last-stand-fox", "X-Men: The Last Stand (2006, Fox film)"], ["poster-iron-man", "Iron Man (2008)"], ["poster-the-incredible-hulk", "The Incredible Hulk (2008)"], ["poster-iron-man-2", "Iron Man 2 (2010)"], ["poster-thor", "Thor (2011)"], ["poster-captain-america-the-first-avenger", "Captain America: The First Avenger (2011)"], ["poster-the-avengers", "The Avengers (2012)"], ["poster-iron-man-3", "Iron Man 3 (2013)"], ["poster-thor-the-dark-world", "Thor: The Dark World (2013)"], ["poster-captain-america-the-winter-soldier", "Captain America: The Winter Soldier (2014)"], ["poster-guardians-of-the-galaxy", "Guardians of the Galaxy (2014)"], ["poster-daredevil", "Daredevil (2015)"], ["poster-avengers-age-of-ultron", "Avengers: Age of Ultron (2015)"], ["poster-ant-man", "Ant-Man (2015)"], ["poster-jessica-jones", "Jessica Jones (2015)"], ["poster-daredevil-season-2", "Daredevil (season 2) (2016)"], ["poster-captain-america-civil-war", "Captain America: Civil War (2016)"], ["poster-luke-cage", "Luke Cage (2016)"], ["poster-doctor-strange", "Doctor Strange (2016)"], ["poster-iron-fist", "Iron Fist (2017)"], ["poster-guardians-of-the-galaxy-vol-2", "Guardians of the Galaxy Vol. 2 (2017)"], ["poster-spider-man-homecoming", "Spider-Man: Homecoming (2017)"], ["poster-the-defenders", "The Defenders (2017)"], ["poster-thor-ragnarok", "Thor: Ragnarok (2017)"], ["poster-the-punisher", "The Punisher (2017)"], ["poster-black-panther", "Black Panther (2018)"], ["poster-jessica-jones-season-2", "Jessica Jones (season 2) (2018)"], ["poster-avengers-infinity-war", "Avengers: Infinity War (2018)"], ["poster-luke-cage-season-2", "Luke Cage (season 2) (2018)"], ["poster-ant-man-and-the-wasp", "Ant-Man and the Wasp (2018)"], ["poster-iron-fist-season-2", "Iron Fist (season 2) (2018)"], ["poster-daredevil-season-3", "Daredevil (season 3) (2018)"], ["poster-the-punisher-season-2", "The Punisher (season 2) (2019)"], ["poster-captain-marvel", "Captain Marvel (2019)"], ["poster-avengers-endgame", "Avengers: Endgame (2019)"], ["poster-jessica-jones-season-3", "Jessica Jones (season 3) (2019)"], ["poster-spider-man-far-from-home", "Spider-Man: Far From Home (2019)"], ["poster-wandavision", "WandaVision (2021)"], ["poster-the-falcon-and-the-winter-soldier", "The Falcon and the Winter Soldier (2021)"], ["poster-loki", "Loki (2021)"], ["poster-black-widow", "Black Widow (2021)"], ["poster-shang-chi-and-the-legend-of-the-ten-rings", "Shang-Chi and the Legend of the Ten Rings (2021)"], ["poster-eternals", "Eternals (2021)"], ["poster-hawkeye", "Hawkeye (2021)"], ["poster-spider-man-no-way-home", "Spider-Man: No Way Home (2021)"], ["poster-moon-knight", "Moon Knight (2022)"], ["poster-doctor-strange-in-the-multiverse-of-madness", "Doctor Strange in the Multiverse of Madness (2022)"], ["poster-ms-marvel", "Ms. Marvel (2022)"], ["poster-thor-love-and-thunder", "Thor: Love and Thunder (2022)"], ["poster-she-hulk-attorney-at-law", "She-Hulk: Attorney at Law (2022)"], ["poster-werewolf-by-night", "Werewolf by Night (2022)"], ["poster-black-panther-wakanda-forever", "Black Panther: Wakanda Forever (2022)"], ["poster-the-guardians-of-the-galaxy-holiday-special", "The Guardians of the Galaxy Holiday Special (2022)"], ["poster-ant-man-and-the-wasp-quantumania", "Ant-Man and the Wasp: Quantumania (2023)"], ["poster-guardians-of-the-galaxy-vol-3", "Guardians of the Galaxy Vol. 3 (2023)"], ["poster-secret-invasion", "Secret Invasion (2023)"], ["poster-loki-season-2", "Loki (season 2) (2023)"], ["poster-the-marvels", "The Marvels (2023)"], ["poster-echo", "Echo (2024)"], ["poster-deadpool-and-wolverine", "Deadpool & Wolverine (2024)"], ["poster-agatha-all-along", "Agatha All Along (2024)"], ["poster-captain-america-brave-new-world", "Captain America: Brave New World (2025)"], ["poster-daredevil-born-again", "Daredevil: Born Again (2025)"], ["poster-thunderbolts", "Thunderbolts* (2025)"], ["poster-ironheart", "Ironheart (2025)"], ["poster-the-fantastic-four-first-steps", "The Fantastic Four: First Steps (2025)"], ["poster-wonder-man", "Wonder Man (2026)"], ["poster-daredevil-born-again-season-2", "Daredevil: Born Again (season 2) (2026)"], ["poster-the-punisher-one-last-kill", "The Punisher: One Last Kill (2026)"], ["poster-spider-man-brand-new-day", "Spider-Man: Brand New Day (2026)"], ["poster-visionquest", "VisionQuest (2026)"], ["poster-avengers-doomsday", "Avengers: Doomsday (coming Dec 18, 2026)"], ["poster-daredevil-born-again-season-3", "Daredevil: Born Again (season 3) (coming 2027)"], ["poster-avengers-secret-wars", "Avengers: Secret Wars (coming Dec 17, 2027)"], ["poster-x-men", "X-Men (coming May 5, 2028)"], ["poster-ghost-rider", "Ghost Rider (coming Jul 28, 2028)"], ["poster-black-panther-3", "Black Panther 3 (coming Dec 15, 2028)"], ["poster-zodiac", "Zodiac (coming 2028)"]].map(([id,label])=>({id,label}));
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let done={};try{done=JSON.parse(localStorage.getItem("picMakerDone")||"{}")}catch(e){}
+const saveDone=()=>{try{localStorage.setItem("picMakerDone",JSON.stringify(done))}catch(e){}};
+let MODE="hero",L=HE,ed=null;
+const pick=$("pick"),box=$("box"),img=$("img"),zoom=$("zoom");
+const OUT=()=>MODE==="hero"?[400,400]:[400,600];
+function fill(){pick.innerHTML=L.map(h=>`<option value="${h.id}">${esc(h.label)}</option>`).join("");$("pickL").textContent=MODE==="hero"?"1. Pick a hero":"1. Pick a movie or show";box.classList.toggle("poster",MODE==="poster");$("q").value="";reset();list()}
+function list(){const q=$("q").value.trim().toLowerCase(),n=L.filter(h=>done[h.id]).length;
+  $("count").textContent=`${n} of ${L.length} ${MODE==="hero"?"heroes":"titles"} have a picture`;$("bar").style.width=(100*n/L.length)+"%";
+  $("list").innerHTML=L.filter(h=>!q||h.label.toLowerCase().includes(q)||h.id.includes(q)).map(h=>`<button class="h${done[h.id]?" done":""}${h.id===pick.value?" cur":""}" data-id="${h.id}"><span class="ck" aria-hidden="true"></span><span>${esc(h.label)}</span><code>${h.id}.jpg</code></button>`).join("");
+  $("save").textContent=`Download ${pick.value}.jpg`}
+function place(){const W=box.clientWidth,Hh=box.clientHeight,s=Math.max(W/ed.w,Hh/ed.h)*ed.z,w=ed.w*s,h=ed.h*s;
+  ed.left=Math.min(0,Math.max(W-w,ed.fx*W-ed.u*w));ed.top=Math.min(0,Math.max(Hh-h,ed.fy*Hh-ed.v*h));
+  ed.u=(ed.fx*W-ed.left)/w;ed.v=(ed.fy*Hh-ed.top)/h;
+  img.style.width=w+"px";img.style.height=h+"px";img.style.transform=`translate(${ed.left}px,${ed.top}px)`;return{W,Hh,w,h}}
+function load(file){if(!file){$("msg").textContent="No file came through. Try clicking the dashed box and choosing the file instead.";return}if(/\.heic$|\.heif$/i.test(file.name)){$("msg").textContent="That is an iPhone .heic photo, which browsers can't open. Save it as .jpg first.";return}
+  const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{ed={w:i.width,h:i.height,z:1,u:.5,v:.5,fx:.5,fy:.5};img.src=u;img.hidden=false;$("empty").hidden=true;zoom.value=1;$("save").disabled=false;$("msg").textContent="Drag to move, zoom with the slider or mouse wheel.";place()};i.onerror=()=>{$("msg").textContent=`Couldn't open ${file.name}. Try saving it as .jpg or .png.`};i.src=u}
+const fromDrop=e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)return load(f);$("msg").textContent="That picture came straight from a web page. Save it to your computer first (right-click it, then \"Save image as\"), then drop the saved file here or click the box above to choose it."};
+$("file").addEventListener("change",e=>{load(e.target.files[0]);e.target.value=""});
+const drop=$("drop");["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",fromDrop);
+window.addEventListener("dragover",e=>e.preventDefault());window.addEventListener("drop",e=>{e.preventDefault();if(!e.target.closest("#drop"))fromDrop(e)});
+zoom.addEventListener("input",()=>{if(!ed)return;ed.z=+zoom.value;place()});
+{let d=null;box.addEventListener("pointerdown",e=>{if(!ed)return;d={x:e.clientX,y:e.clientY};try{box.setPointerCapture(e.pointerId)}catch(_){}});
+box.addEventListener("pointermove",e=>{if(!d||!ed)return;const{w,h}=place();ed.u-=(e.clientX-d.x)/w;ed.v-=(e.clientY-d.y)/h;d={x:e.clientX,y:e.clientY};place()});
+const end=()=>{d=null};box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
+box.addEventListener("wheel",e=>{if(!ed)return;e.preventDefault();zoom.value=Math.min(4,Math.max(1,+zoom.value*Math.exp(-e.deltaY*.0015)));zoom.dispatchEvent(new Event("input"))},{passive:false});
+box.addEventListener("keydown",e=>{const m={ArrowLeft:[-.02,0],ArrowRight:[.02,0],ArrowUp:[0,-.02],ArrowDown:[0,.02]}[e.key];if(m&&ed){e.preventDefault();ed.u+=m[0]/ed.z;ed.v+=m[1]/ed.z;place()}});}
+new ResizeObserver(()=>{if(ed)place()}).observe(box);
+$("save").addEventListener("click",()=>{if(!ed)return;const{W,Hh,w,h}=place(),[ow,oh]=OUT(),k=ow/W,c=document.createElement("canvas");c.width=ow;c.height=oh;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,ow,oh);x.drawImage(img,ed.left*k,ed.top*k,w*k,h*k);
+  c.toBlob(b=>{if(!b){$("msg").textContent="Couldn't make the file.";return}const a=document.createElement("a"),id=pick.value;a.href=URL.createObjectURL(b);a.download=id+".jpg";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);done[id]=1;saveDone();$("msg").textContent=`Downloaded ${id}.jpg.`;list()},"image/jpeg",.88)});
+function reset(){ed=null;img.hidden=true;img.removeAttribute("src");$("empty").hidden=false;$("save").disabled=true;$("msg").textContent=""}
+pick.addEventListener("change",()=>{reset();list()});
+$("next").addEventListener("click",()=>{const i=L.findIndex(h=>h.id===pick.value),n=[...L.slice(i+1),...L.slice(0,i+1)].find(h=>!done[h.id]);if(n){pick.value=n.id;reset();list()}else $("msg").textContent="Everything has a picture!"});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".h");if(!b)return;pick.value=b.dataset.id;reset();list()});
+$("q").addEventListener("input",list);
+const setMode=m=>{MODE=m;L=m==="hero"?HE:PO;$("mHero").setAttribute("aria-pressed",m==="hero");$("mPoster").setAttribute("aria-pressed",m==="poster");fill()};
+$("mHero").addEventListener("click",()=>setMode("hero"));$("mPoster").addEventListener("click",()=>setMode("poster"));
+fill();
+}
+</script>
+</body>
+</html>

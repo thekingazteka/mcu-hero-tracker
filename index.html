@@ -1632,7 +1632,7 @@ const slugT=t=>t.toLowerCase().replace(/&/g,"and").replace(/\(fox film\)/,"fox")
 const POSTER={};
 function loadPosters(){document.querySelectorAll(".wposter[data-slug]").forEach(el=>{const s=el.dataset.slug;
   if(POSTER[s]){el.style.backgroundImage=`url("${POSTER[s]}")`;el.classList.add("has");return}if(POSTER[s]===false)return;
-  const ex=["jpg","png","webp","jpeg"],urls=[...ex.map(e=>"poster-"+s+"."+e),...ex.map(e=>"posters/"+s+"."+e)];
+  const ex=["jpg","png","webp","jpeg"],urls=[...ex.map(e=>"posters/poster-"+s+"."+e),...ex.map(e=>"poster-"+s+"."+e),...ex.map(e=>"posters/"+s+"."+e)];
   const tryU=i=>{if(i>=urls.length){POSTER[s]=false;return}const im=new Image();im.onload=()=>{POSTER[s]=urls[i];document.querySelectorAll(`.wposter[data-slug="${s}"]`).forEach(x=>{x.style.backgroundImage=`url("${urls[i]}")`;x.classList.add("has")})};im.onerror=()=>tryU(i+1);im.src=urls[i]};
   POSTER[s]=null;tryU(0)})}
 function guide(id){const h=by[id],m=new Map(),add=(t,y)=>{if(!m.has(t))m.set(t,{t,y,first:[],again:[]})};
