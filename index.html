@@ -2754,36 +2754,55 @@ const SHR={
   shBrand(g,W,H,u)},
  async timeline(g,W,H,u,o){const ph=+o.a||0,phs=ph?[ph]:[1,2,3,4,5,6,7].filter(p=>TLI.some(it=>it.ph===p)),items=TLI.filter(it=>phs.includes(it.ph));
   const P={};await Promise.all(items.map(async it=>{P[it.t]=await shPoster(it.slug)}));
-  let top;if(ph){shText(g,"THE MCU TIMELINE",W/2,92*u,34*u,{a:"center",c:"#a8a5ad",ls:8*u});shPill(g,W/2,148*u,"PHASE "+PHN[ph].toUpperCase(),PHC[ph],46*u,40*u,W-40*u);top=200*u}
-  else{shText(g,"THE MCU TIMELINE",W/2,104*u,76*u,{a:"center",ls:6*u,glow:"rgba(228,32,47,.6)"});shText(g,`${TLI.length} MOVIES AND SERIES IN RELEASE ORDER`,W/2,146*u,20*u,{a:"center",c:"#a8a5ad",w:700,ls:3*u});top=180*u}
-  const aw=W-60*u,ah=H-100*u-top,groups=phs.map(p=>items.filter(it=>it.ph===p));
-  const geo=pw=>{const s=pw*.64,per=Math.max(2,Math.floor((aw-pw)/s)+1),tf=pw*.2,half=pw*1.5+pw*.06+tf*2.1+pw*.2+pw*.16+pw*.06,rowH=2*half+pw*.12,head=ph?0:Math.max(30*u,pw*.42);
-   return{pw,s,per,tf,half,rowH,head,tot:groups.reduce((a,L)=>a+head+Math.ceil(L.length/per)*rowH,0)}};
-  let lo=10*u,hi=260*u;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(geo(m).tot<=ah)lo=m;else hi=m}const G=geo(lo);let y=top+Math.max(0,(ah-G.tot)/2);
-  for(let gi=0;gi<phs.length;gi++){const p=phs[gi],L=groups[gi],pc=PHC[p];
-   if(!ph){shPill(g,W/2,y+G.head*.5,"PHASE "+PHN[p].toUpperCase(),pc,Math.min(26*u,G.head*.46),30*u,W-30*u);y+=G.head}
-   for(let r=0;r*G.per<L.length;r++){const row=L.slice(r*G.per,(r+1)*G.per),ly=y+G.half,used=(row.length-1)*G.s+G.pw,x0=(W-used)/2+G.pw/2;
-    g.save();const gr=g.createLinearGradient(x0-G.pw,0,x0+used,0);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.08,pc);gr.addColorStop(.5,"#fff");gr.addColorStop(.92,pc);gr.addColorStop(1,"rgba(0,0,0,0)");g.strokeStyle=gr;g.lineWidth=Math.max(2,2.2*u);g.shadowColor=pc;g.shadowBlur=12*u;g.beginPath();g.moveTo(x0-G.pw,ly);g.lineTo(x0+used,ly);g.stroke();g.restore();
-    row.forEach((it,i)=>{const x=x0+i*G.s,up=i%2===0,im=P[it.t],pw=G.pw,phh=pw*1.5,df=Math.max(8,pw*.1),sl=pw*.2;
-     const dY=up?ly-pw*.06:ly+pw*.06+df;shText(g,it.d.toUpperCase(),x,dY,df,{a:"center",w:700,c:"#e9e6ee",ls:df*.08});
-     const s0=up?ly-pw*.06-df*1.1:ly+pw*.06+df*1.25,s1=up?s0-sl:s0+sl;g.save();const sg=g.createLinearGradient(0,s0,0,s1);sg.addColorStop(0,"rgba(255,255,255,.5)");sg.addColorStop(1,pc);g.strokeStyle=sg;g.lineWidth=Math.max(1,u);g.beginPath();g.moveTo(x,s0);g.lineTo(x,s1);g.stroke();g.restore();
-     const tLines=2,tH=G.tf*1.05*tLines;let py,ty;if(up){ty=s1-pw*.06-tH+G.tf*.9;py=ty-G.tf*.9-pw*.06-phh}else{py=s1+pw*.06;ty=py+phh+pw*.06+G.tf*.9}
-     if(im){g.save();g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=14*u;shRR(g,x-pw/2,py,pw,phh,pw*.07);g.fillStyle="#111";g.fill();g.restore();g.save();shRR(g,x-pw/2,py,pw,phh,pw*.07);g.clip();shCover(g,im,x-pw/2,py,pw,phh);g.restore();g.save();shRR(g,x-pw/2,py,pw,phh,pw*.07);g.strokeStyle="rgba(255,255,255,.22)";g.lineWidth=Math.max(1,u);g.stroke();g.restore()}
-     else{const k=it.kind.toUpperCase();shText(g,k,x,up?py+phh-G.tf*2.6:py+G.tf*1.2,Math.max(7,pw*.08),{a:"center",w:700,c:pc,ls:pw*.012})}
-     g.save();g.font=shF(G.tf);const words=tlShort(it.t).split(" "),lines=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>G.s*1.9&&line){lines.push(line);line=w}else line=t}lines.push(line);g.restore();
-     const big=!im,tf2=big?G.tf*1.35:G.tf,LL=lines.slice(0,big?3:2);LL.forEach((l,j)=>shText(g,l,x,(im?ty:(up?ly-pw*.5-(LL.length-1-j)*tf2*1.05:ly+pw*.62+j*tf2*1.05))+(im?j*G.tf*1.05:0),tf2,{a:"center",max:G.s*1.95,glow:pc}))});
-    y+=G.rowH}}
+  const poster=(it,x,y,w,h,pc)=>{const im=P[it.t];g.save();g.shadowColor="rgba(0,0,0,.7)";g.shadowBlur=16*u;shRR(g,x,y,w,h,w*.08);g.fillStyle="#15151c";g.fill();g.restore();
+   g.save();shRR(g,x,y,w,h,w*.08);g.clip();if(im)shCover(g,im,x,y,w,h);else{const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,pc);gr.addColorStop(1,"#15151c");g.globalAlpha=.35;g.fillStyle=gr;g.fillRect(x,y,w,h);g.globalAlpha=1;shWrap(g,tlShort(it.t).toUpperCase(),x+w*.1,y+w*.32,w*.8,w*.2,w*.22,4,{c:"#fff"})}g.restore();
+   g.save();shRR(g,x,y,w,h,w*.08);g.strokeStyle="rgba(255,255,255,.25)";g.lineWidth=Math.max(1,u);g.stroke();g.restore()};
+  const glowLine=(x1,y1,x2,y2,pc,lw)=>{g.save();const gr=g.createLinearGradient(x1,y1,x2,y2);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(.06,pc);gr.addColorStop(.5,"#fff");gr.addColorStop(.94,pc);gr.addColorStop(1,"rgba(0,0,0,0)");g.strokeStyle=gr;g.lineWidth=lw;g.shadowColor=pc;g.shadowBlur=14*u;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore()};
+  const dot=(x,y,pc)=>{g.save();g.fillStyle="#fff";g.shadowColor=pc;g.shadowBlur=10*u;g.beginPath();g.arc(x,y,4*u,0,7);g.fill();g.restore()};
+  if(!ph){/* all phases: one glowing band per phase, posters only */
+   shText(g,"THE MCU TIMELINE",W/2,96*u,72*u,{a:"center",ls:6*u,glow:"rgba(228,32,47,.6)"});shText(g,`${TLI.length} MOVIES AND SERIES IN RELEASE ORDER`,W/2,136*u,19*u,{a:"center",c:"#a8a5ad",w:700,ls:3*u});
+   const top=165*u,bot=H-95*u,bh=(bot-top)/phs.length,padx=36*u;
+   phs.forEach((p,bi)=>{const L=items.filter(it=>it.ph===p),pc=PHC[p],ly=top+bh*bi+bh/2,pill=Math.min(22*u,bh*.16),gapY=pill*1.15,aw=W-2*padx,n=L.length,
+     ph2=Math.min(bh/2-gapY-6*u,1.8*aw/(n-1+1.8)*1.5),pw=ph2/1.5,used=Math.min(aw,(n-1)*pw/0.9+pw),x0=(W-used)/2+pw/2,step=n>1?(used-pw)/(n-1):0;glowLine(padx-20*u,ly,W-padx+20*u,ly,pc,Math.max(2,2*u));
+     L.forEach((it,i)=>{const x=x0+step*i,up=i%2===0;g.save();g.strokeStyle=pc;g.globalAlpha=.6;g.lineWidth=Math.max(1,u);g.beginPath();g.moveTo(x,ly);g.lineTo(x,up?ly-gapY:ly+gapY);g.stroke();g.restore();
+      poster(it,x-pw/2,up?ly-gapY-ph2:ly+gapY,pw,ph2,pc)});
+     shPill(g,W/2,ly,"PHASE "+PHN[p].toUpperCase(),pc,pill,0,0)});
+   return shBrand(g,W,H,u)}
+  const pc=PHC[ph],L=items;
+  if(H>W*1.05){/* one phase, tall picture: vertical line, posters alternate left and right */
+   shText(g,"THE MCU TIMELINE",W/2,84*u,30*u,{a:"center",c:"#a8a5ad",ls:8*u});shPill(g,W/2,140*u,"PHASE "+PHN[ph].toUpperCase(),pc,44*u,40*u,W-40*u);
+   const top=200*u,bot=H-100*u,cx=W/2,n=L.length,step=(bot-top)/(n+1),phh=Math.min(2*step*.9,300*u),pw=phh/1.5,gap=34*u,tw=cx-gap-pw-50*u;
+   glowLine(cx,top-10*u,cx,bot+10*u,pc,Math.max(2,2.4*u));
+   L.forEach((it,i)=>{const y=top+step*(i+1),left=i%2===0,px=left?cx-gap-pw:cx+gap,py=y-phh/2;
+    g.save();g.strokeStyle=pc;g.globalAlpha=.7;g.lineWidth=Math.max(1,1.2*u);g.beginPath();g.moveTo(cx,y);g.lineTo(left?px+pw:px,y);g.stroke();g.restore();dot(cx,y,pc);
+    poster(it,px,py,pw,phh,pc);
+    const tx=left?px-22*u:px+pw+22*u,al=left?"right":"left",tf=Math.min(44*u,phh*.2),df=Math.max(11*u,Math.min(18*u,phh*.09));
+    g.save();g.font=shF(tf);const words=tlShort(it.t).toUpperCase().split(" "),lines=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>tw&&line){lines.push(line);line=w}else line=t}lines.push(line);g.restore();
+    const LL=lines.slice(0,3),bh=df*1.6+LL.length*tf*1.02,y0=y-bh/2+df;
+    shText(g,it.d.toUpperCase(),tx,y0,df,{a:al,w:700,c:pc,ls:2*u});LL.forEach((l,j)=>shText(g,l,tx,y0+df*.6+tf*(j+1)*1.0,tf,{a:al,glow:pc,max:tw}))});
+   return shBrand(g,W,H,u)}
+  /* one phase, wide picture: the site's look, one horizontal line */
+  shPill(g,W/2,70*u,"PHASE "+PHN[ph].toUpperCase(),pc,34*u,40*u,W-40*u);
+  const top=110*u,bot=H-80*u,ly=(top+bot)/2,n=L.length,padx=30*u,aw=W-2*padx,half=(bot-top)/2,st0=aw/n,df=Math.max(10*u,Math.min(15*u,st0*.22)),tf=Math.min(26*u,st0*.4),stem=12*u,
+   phh=Math.min(half-df*1.6-stem-tf*2.2-8*u,1.8*aw/(n-1+1.8)*1.5),pw=phh/1.5,used=Math.min(aw,(n-1)*pw/0.9+pw),x0=(W-used)/2+pw/2,step=n>1?(used-pw)/(n-1):0;
+  glowLine(padx-20*u,ly,W-padx+20*u,ly,pc,Math.max(2,2.2*u));
+  L.forEach((it,i)=>{const x=x0+step*i,up=i%2===0,s=up?-1:1;
+   shText(g,it.d.toUpperCase(),x,up?ly-df*.6:ly+df*1.5,df,{a:"center",w:700,c:"#e9e6ee",max:2*step*.95});
+   g.save();g.strokeStyle=pc;g.globalAlpha=.7;g.lineWidth=Math.max(1,u);g.beginPath();g.moveTo(x,ly+s*df*1.9);g.lineTo(x,ly+s*(df*1.9+stem));g.stroke();g.restore();
+   const py=up?ly-df*1.9-stem-4*u-tf*2.1-phh:ly+df*1.9+stem+4*u;poster(it,x-pw/2,py,pw,phh,pc);
+   g.save();g.font=shF(tf);const words=tlShort(it.t).split(" "),lines=[];let line="";for(const w of words){const t=line?line+" "+w:w;if(g.measureText(t).width>2*step*.92&&line){lines.push(line);line=w}else line=t}lines.push(line);g.restore();
+   lines.slice(0,2).forEach((l,j)=>shText(g,l,x,py+phh+tf*(j+1)*1.02+2*u,tf,{a:"center",glow:pc,max:2*step*.95}))});
   shBrand(g,W,H,u)},
  async watch(g,W,H,u,o){const ph=+o.a||0,phs=ph?[ph]:[1,2,3,4,5,6,7].filter(p=>TLI.some(it=>it.ph===p)),items=TLI.filter(it=>phs.includes(it.ph)),seenMode=o.c==="seen";
   const P={};await Promise.all(items.map(async it=>{P[it.t]=await shPoster(it.slug)}));
   const s=seenMode?TLI.filter(it=>SEEN[it.t]).length:0;
   if(seenMode){shText(g,"MY MCU WATCHLIST",W/2,100*u,70*u,{a:"center",ls:5*u,glow:"rgba(228,32,47,.6)"});shText(g,`${s} OF ${TLI.length} SEEN  ·  ${Math.round(s/TLI.length*100)}%`,W/2,146*u,24*u,{a:"center",c:"#a8a5ad",w:700,ls:4*u})}
   else if(ph)shText(g,"THE MCU TIMELINE",W/2,100*u,40*u,{a:"center",c:"#a8a5ad",ls:8*u});else{shText(g,"THE MCU TIMELINE",W/2,104*u,76*u,{a:"center",ls:6*u,glow:"rgba(228,32,47,.6)"});shText(g,`${TLI.length} MOVIES AND SERIES · PHASE ONE TO ${PHN[phs[phs.length-1]].toUpperCase()}`,W/2,148*u,20*u,{a:"center",c:"#a8a5ad",w:700,ls:3*u})}
-  const pad=44*u,top=(ph&&!seenMode?190:180)*u,ah=H-110*u-top,gap=10*u,head=ph?0:54*u,lab=ph?36*u:0;
+  const pad=44*u,top=(ph&&!seenMode?190:180)*u,ah=H-110*u-top,gap=10*u,head=(ph||W>H)?0:54*u,lab=ph?36*u:0;
   if(ph&&!seenMode)shPill(g,W/2,150*u,"PHASE "+PHN[ph].toUpperCase(),PHC[ph],44*u,40*u,W-40*u);
   const counts=phs.map(p=>items.filter(it=>it.ph===p).length),f=shFitGroups(counts,W-2*pad,ah,1.5,gap,lab,head);let y=top;
   const total=counts.reduce((a,n)=>a+head+Math.ceil(n/f.cols)*(f.th+lab+gap),0);y+=Math.max(0,(ah-total)/2);
-  for(const p of phs){const L=items.filter(it=>it.ph===p);if(!ph){shPill(g,W/2,y+head*.45,"PHASE "+PHN[p].toUpperCase(),PHC[p],Math.min(24*u,head*.42),pad,W-pad);y+=head}
+  for(const p of phs){const L=items.filter(it=>it.ph===p);if(!ph&&W<=H){shPill(g,W/2,y+head*.45,"PHASE "+PHN[p].toUpperCase(),PHC[p],Math.min(24*u,head*.42),pad,W-pad);y+=head}
    L.forEach((it,i)=>{const r=Math.floor(i/f.cols),inRow=Math.min(f.cols,L.length-r*f.cols),ox=(W-(inRow*f.tw+(inRow-1)*gap))/2,x=ox+(i%f.cols)*(f.tw+gap),yy=y+r*(f.th+lab+gap),im=P[it.t],on=!seenMode||SEEN[it.t];
     g.save();g.globalAlpha=on?1:.22;shRR(g,x,yy,f.tw,f.th,f.tw*.08);g.fillStyle="#1a1a22";g.fill();g.clip();if(im)shCover(g,im,x,yy,f.tw,f.th);else{g.fillStyle=PHC[p];g.globalAlpha=on?.25:.06;g.fillRect(x,yy,f.tw,f.th);g.globalAlpha=on?1:.3;if(!lab)shWrap(g,tlShort(it.t),x+f.tw*.08,yy+f.tw*.2,f.tw*.84,Math.max(9,f.tw*.11),Math.max(11,f.tw*.13),5,{w:700,c:"#fff"})}g.restore();
     if(seenMode&&on){g.save();g.strokeStyle=PHC[p];g.lineWidth=Math.max(2,3*u);g.shadowColor=PHC[p];g.shadowBlur=10*u;shRR(g,x,yy,f.tw,f.th,f.tw*.08);g.stroke();g.restore()}
